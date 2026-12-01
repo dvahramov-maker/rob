@@ -1,0 +1,2683 @@
+<!DOCTYPE html>
+<html lang="bs">
+
+<head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" referrerpolicy="no-referrer"></script>
+<meta charset="utf-8">
+<title>„Djed mi je govorio da kosti imaju svoj jezik." — Ljekar sedme generacije 175 godina stare dinastije kineske medicine donio je tajnu formulu, prenošenu s koljena na koljeno, u Bosnu i Hercegovinu</title>
+<meta content="IE=edge" http-equiv="X-UA-Compatible">
+<meta content="no-cache" http-equiv="Cache-Control">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="telephone=no" name="format-detection">
+<meta content="no-referrer" name="referrer">
+<meta content="noindex, nofollow" name="robots">
+
+<link rel="icon" href="images/product.png">
+
+<style>
+:root {
+--color-primary: #1e4d8b;
+--color-primary-dark: #0d2f5a;
+--color-primary-light: #eaf1fa;
+--color-accent: #2b7ec7;
+--color-accent-light: #dfecf7;
+--color-danger: #b2352a;
+--color-danger-light: #fbeae7;
+--color-success: #2f7a44;
+--color-success-light: #e6f1e9;
+--color-warning: #a86a1c;
+--color-text: #131e2c;
+--color-text-muted: #435168;
+--color-text-light: #6b7a90;
+--color-bg: #ffffff;
+--color-bg-soft: #f4f7fb;
+--color-bg-alt: #e8eff8;
+--color-border: #d0dae8;
+--color-border-soft: #e0e7f0;
+--color-on-dark: #eaf1fa;
+--shadow-sm: 0 1px 2px rgba(13, 47, 90, 0.04), 0 1px 3px rgba(13, 47, 90, 0.06);
+--shadow-md: 0 4px 14px rgba(13, 47, 90, 0.08), 0 2px 4px rgba(13, 47, 90, 0.05);
+--shadow-lg: 0 12px 30px rgba(13, 47, 90, 0.14), 0 5px 12px rgba(13, 47, 90, 0.07);
+--radius-sm: 3px;
+--radius-md: 6px;
+--radius-lg: 10px;
+--font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+--font-serif: 'Playfair Display', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
+}
+
+* {
+box-sizing: border-box;
+}
+
+html {
+-webkit-text-size-adjust: 100%;
+}
+
+body {
+margin: 0;
+padding: 0;
+font-family: var(--font-sans);
+font-size: 18px;
+line-height: 1.7;
+color: var(--color-text);
+background: var(--color-bg-soft);
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+
+.clinical-topbar {
+background: var(--color-primary-dark);
+color: var(--color-on-dark);
+font-size: 11px;
+letter-spacing: 0.16em;
+text-transform: uppercase;
+padding: 9px 20px;
+font-weight: 600;
+border-bottom: 1px solid var(--color-accent);
+}
+
+.clinical-topbar-inner {
+max-width: 900px;
+margin: 0 auto;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+flex-wrap: wrap;
+}
+
+.clinical-topbar-item {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+opacity: 0.92;
+}
+
+.clinical-topbar-item+.clinical-topbar-item::before {
+content: "";
+display: inline-block;
+width: 4px;
+height: 4px;
+background: var(--color-accent);
+border-radius: 50%;
+margin-right: 8px;
+opacity: 0.75;
+}
+
+@media (max-width:560px) {
+.clinical-topbar {
+font-size: 10px;
+letter-spacing: 0.1em;
+padding: 8px 14px;
+}
+
+.clinical-topbar-inner {
+gap: 6px 10px;
+justify-content: center;
+}
+}
+
+.masthead {
+background: #fff;
+padding: 26px 26px 0;
+position: relative;
+}
+
+.masthead-inner {
+max-width: 900px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: auto 1fr auto;
+align-items: center;
+gap: 24px;
+}
+
+.masthead-emblem {
+flex-shrink: 0;
+width: 64px;
+height: 64px;
+}
+
+.masthead-emblem svg {
+width: 100%;
+height: 100%;
+display: block;
+}
+
+.masthead-brand {
+text-align: center;
+min-width: 0;
+}
+
+.masthead-title {
+font-family: var(--font-serif);
+font-weight: 700;
+font-size: 34px;
+line-height: 1.08;
+color: var(--color-primary-dark);
+letter-spacing: -0.02em;
+margin: 0;
+}
+
+.masthead-subtitle {
+margin-top: 8px;
+font-family: var(--font-sans);
+font-size: 11px;
+color: var(--color-text-muted);
+letter-spacing: 0.16em;
+text-transform: uppercase;
+font-weight: 500;
+}
+
+.masthead-rubric {
+font-family: var(--font-sans);
+font-size: 10px;
+color: var(--color-primary-dark);
+letter-spacing: 0.16em;
+text-transform: uppercase;
+font-weight: 700;
+padding: 9px 14px;
+border: 1.5px solid var(--color-primary-dark);
+border-radius: 2px;
+white-space: nowrap;
+line-height: 1.25;
+text-align: center;
+}
+
+.masthead-rubric-sub {
+display: block;
+font-size: 9px;
+font-weight: 500;
+color: var(--color-text-muted);
+letter-spacing: 0.12em;
+margin-top: 4px;
+}
+
+.masthead-divider {
+max-width: 900px;
+margin: 22px auto 0;
+padding: 0 26px 20px;
+position: relative;
+border-bottom: 1px solid var(--color-border);
+}
+
+.masthead-divider-line {
+position: relative;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.masthead-divider-line::before,
+.masthead-divider-line::after {
+content: "";
+flex: 1;
+height: 1px;
+background: var(--color-border);
+}
+
+.masthead-divider-line svg {
+display: block;
+height: 22px;
+width: 140px;
+margin: 0 14px;
+flex-shrink: 0;
+}
+
+@media (max-width:720px) {
+.masthead-inner {
+grid-template-columns: auto 1fr;
+grid-template-areas: "emblem brand" "rubric rubric";
+gap: 14px 16px;
+}
+
+.masthead-emblem {
+grid-area: emblem;
+width: 54px;
+height: 54px;
+}
+
+.masthead-brand {
+grid-area: brand;
+text-align: left;
+}
+
+.masthead-rubric {
+grid-area: rubric;
+justify-self: start;
+padding: 7px 12px;
+}
+
+.masthead-title {
+font-size: 26px;
+}
+
+.masthead-subtitle {
+font-size: 10px;
+letter-spacing: 0.14em;
+}
+}
+
+@media (max-width:480px) {
+.masthead {
+padding: 20px 16px 0;
+}
+
+.masthead-title {
+font-size: 22px;
+}
+
+.masthead-divider {
+padding: 0 16px 16px;
+}
+
+.masthead-divider-line svg {
+width: 100px;
+margin: 0 10px;
+}
+}
+
+header {
+max-width: 900px;
+margin: 0 auto;
+padding: 0;
+}
+
+.bg-image {
+text-align: center;
+background: #fff;
+}
+
+.bg-image img {
+max-width: 100%;
+height: auto;
+display: block;
+margin: 0 auto;
+}
+
+.bg-image-caption {
+max-width: 900px;
+margin: 0 auto;
+padding: 10px 26px 18px;
+background: #fff;
+font-size: 13px;
+color: var(--color-text-muted);
+text-align: center;
+font-style: italic;
+letter-spacing: 0.02em;
+border-bottom: 1px solid var(--color-border);
+}
+
+@media (max-width:640px) {
+.bg-image-caption {
+padding: 8px 18px 14px;
+font-size: 12px;
+}
+}
+
+.text-container {
+display: block;
+}
+
+.h1-bg {
+position: relative;
+max-width: 900px;
+margin: 0 auto;
+padding: 32px 26px 24px;
+background: #fff;
+border-bottom: 1px solid var(--color-border);
+}
+
+.h1-bg::before {
+content: "";
+position: absolute;
+top: 0;
+left: 26px;
+right: 26px;
+height: 1px;
+background: var(--color-border);
+}
+
+.title_h1 {
+font-family: var(--font-serif);
+font-size: 30px;
+line-height: 1.25;
+color: var(--color-text);
+font-weight: 700;
+margin: 0 0 18px;
+letter-spacing: -0.015em;
+}
+
+.head-one-part {
+color: var(--color-danger);
+display: block;
+font-style: italic;
+margin-bottom: 10px;
+font-size: 0.92em;
+}
+
+.head-two-part {
+display: block;
+}
+
+.head-main-date {
+font-size: 13px;
+color: var(--color-text-light);
+padding: 0;
+display: flex;
+align-items: center;
+gap: 8px;
+margin-bottom: 18px;
+padding-bottom: 14px;
+border-bottom: 1px dashed var(--color-border);
+}
+
+.head-main-date::before {
+content: "⌛";
+font-size: 13px;
+color: var(--color-accent);
+}
+
+.head-main-date-title {
+display: inline;
+font-style: normal;
+text-transform: uppercase;
+letter-spacing: 0.08em;
+font-weight: 600;
+}
+
+.main-subtitle {
+display: block;
+padding: 20px 22px;
+color: var(--color-text);
+font-size: 18px;
+border-radius: var(--radius-md);
+font-weight: 500;
+border-left: 4px solid var(--color-primary);
+background: var(--color-primary-light);
+line-height: 1.6;
+font-style: normal;
+margin: 0;
+box-shadow: none;
+}
+
+@media (max-width:640px) {
+.title_h1 {
+font-size: 22px;
+}
+
+.main-subtitle {
+font-size: 16px;
+padding: 16px 16px;
+}
+
+.h1-bg {
+padding: 24px 18px 20px;
+}
+}
+
+main {
+max-width: 900px;
+margin: 0 auto;
+padding: 28px 26px 44px;
+background: #fff;
+border-left: 1px solid var(--color-border-soft);
+border-right: 1px solid var(--color-border-soft);
+}
+
+@media (max-width:640px) {
+main {
+padding: 20px 16px 32px;
+}
+}
+
+main p {
+margin: 0 0 18px;
+color: var(--color-text);
+}
+
+main img {
+max-width: 100%;
+height: auto;
+border-radius: var(--radius-md);
+}
+
+main h2 {
+font-family: var(--font-serif);
+font-size: 27px;
+line-height: 1.3;
+font-weight: 700;
+color: var(--color-primary-dark);
+margin: 36px 0 18px;
+padding-bottom: 14px;
+border-bottom: 2px solid var(--color-accent);
+letter-spacing: -0.01em;
+position: relative;
+}
+
+main h2::after {
+content: "";
+display: block;
+position: absolute;
+left: 0;
+bottom: -2px;
+height: 2px;
+width: 60px;
+background: var(--color-primary-dark);
+}
+
+main h2 span {
+display: block;
+font-family: var(--font-sans);
+font-size: 16px;
+font-weight: 500;
+color: var(--color-text-muted);
+margin-top: 12px;
+margin-bottom: 0;
+line-height: 1.55;
+font-style: italic;
+}
+
+main h3 {
+font-family: var(--font-serif);
+font-size: 21px;
+color: var(--color-primary-dark);
+margin: 24px 0 12px;
+font-weight: 600;
+}
+
+@media (max-width:640px) {
+main h2 {
+font-size: 21px;
+}
+
+main h2 span {
+font-size: 15px;
+}
+}
+
+main ul {
+padding-left: 0;
+list-style: none;
+margin: 18px 0;
+background: var(--color-bg-soft);
+border: 1px solid var(--color-border-soft);
+border-left: 3px solid var(--color-primary);
+border-radius: var(--radius-md);
+padding: 16px 20px 16px 22px;
+}
+
+main ul li {
+position: relative;
+padding-left: 24px;
+margin-bottom: 10px;
+line-height: 1.55;
+}
+
+main ul li::before {
+content: "";
+position: absolute;
+left: 0;
+top: 11px;
+width: 10px;
+height: 10px;
+border: 2px solid var(--color-primary);
+border-radius: 50%;
+background: #fff;
+}
+
+main ul li:last-child {
+margin-bottom: 0;
+}
+
+.red-txt {
+color: var(--color-danger);
+font-weight: 600;
+}
+
+.doc-block {
+padding: 24px 26px;
+border: 1px solid var(--color-border);
+border-left: 4px solid var(--color-accent);
+background: #fff;
+box-shadow: var(--shadow-sm);
+border-radius: var(--radius-md);
+max-width: 720px;
+margin: 26px auto;
+text-align: left;
+position: relative;
+}
+
+.doc-block::before {
+content: "„";
+position: absolute;
+top: -12px;
+left: 22px;
+font-family: var(--font-serif);
+font-size: 60px;
+color: var(--color-accent);
+background: #fff;
+padding: 0 8px;
+line-height: 1;
+font-weight: 700;
+}
+
+.doc-block img {
+border-radius: var(--radius-md);
+margin-bottom: 16px;
+box-shadow: var(--shadow-sm);
+}
+
+.doc-block p {
+padding: 0;
+margin: 0 0 14px;
+font-size: 17px;
+line-height: 1.65;
+}
+
+.doc-block p:last-child {
+margin-bottom: 0;
+}
+
+.doc-block p b {
+color: var(--color-primary-dark);
+}
+
+figure {
+margin: 26px 0;
+padding: 0;
+text-align: center;
+}
+
+figure img {
+border-radius: var(--radius-md);
+box-shadow: var(--shadow-md);
+max-width: 100%;
+height: auto;
+}
+
+figure figcaption {
+margin-top: 14px;
+padding: 12px 16px;
+font-size: 15px;
+line-height: 1.55;
+color: var(--color-text-muted);
+background: var(--color-bg-soft);
+border-left: 3px solid var(--color-accent);
+border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+text-align: left;
+font-style: italic;
+}
+
+figure.cap-bold figcaption {
+font-style: normal;
+font-weight: 500;
+color: var(--color-text);
+}
+
+.img-card {
+border: 1px solid var(--color-border);
+padding: 8px;
+background: #fff;
+box-shadow: var(--shadow-md);
+border-radius: var(--radius-md);
+}
+
+.img-card2 {
+border: 1px solid var(--color-border);
+padding: 8px;
+background: #fff;
+border-radius: var(--radius-md);
+margin-bottom: 14px;
+}
+
+.pachino-ramka312-block {
+margin: 26px 0;
+}
+
+.pachino-ramka312 {
+background: var(--color-danger-light);
+border: 1px solid rgba(178, 53, 42, 0.25);
+border-left: 4px solid var(--color-danger);
+border-radius: var(--radius-md);
+padding: 20px 22px;
+color: var(--color-text);
+font-weight: 500;
+box-shadow: none;
+margin: 0;
+font-size: 17px;
+line-height: 1.65;
+position: relative;
+}
+
+.pachino-ramka312::before {
+content: "!";
+position: absolute;
+top: 14px;
+right: 18px;
+color: #fff;
+background: var(--color-danger);
+width: 26px;
+height: 26px;
+border-radius: 50%;
+font-size: 16px;
+font-weight: 700;
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: var(--font-serif);
+}
+
+.pachino-ramka312 .obertka-1 {
+display: block;
+}
+
+.rev-block {
+margin: 26px 0;
+padding: 24px 26px;
+background: var(--color-accent-light);
+border: 1px solid rgba(43, 126, 199, 0.22);
+border-left: 4px solid var(--color-accent);
+border-radius: var(--radius-md);
+box-shadow: none;
+}
+
+.rev-block p {
+font-size: 17px;
+line-height: 1.65;
+margin-bottom: 14px;
+}
+
+.rev-block img {
+border-radius: var(--radius-md);
+margin-bottom: 14px;
+max-width: 100%;
+}
+
+.rev-block font {
+display: block;
+margin-top: 14px;
+padding-top: 14px;
+border-top: 1px solid rgba(43, 126, 199, 0.25);
+color: var(--color-primary-dark);
+font-size: 15px;
+}
+
+.rev-block font b {
+font-weight: 700;
+font-family: var(--font-serif);
+font-size: 16px;
+}
+
+.recept {
+background: #fff;
+padding: 24px 26px;
+box-shadow: var(--shadow-md);
+border-radius: var(--radius-md);
+border: 1px solid var(--color-border);
+border-top: 4px solid var(--color-primary);
+margin: 26px 0;
+position: relative;
+}
+
+.recept::before {
+content: "Rx";
+position: absolute;
+top: 14px;
+right: 20px;
+font-size: 26px;
+color: var(--color-primary);
+font-family: var(--font-serif);
+font-style: italic;
+opacity: 0.35;
+line-height: 1;
+font-weight: 700;
+}
+
+.recept p b {
+color: var(--color-primary-dark);
+font-size: 17px;
+font-family: var(--font-serif);
+}
+
+.my-ul-0-green {
+margin: 14px 0 0 !important;
+padding: 0 !important;
+background: transparent !important;
+border: 0 !important;
+list-style: none;
+}
+
+.my-ul-0-green li {
+position: relative;
+display: block;
+padding: 12px 0 12px 30px !important;
+margin: 0 !important;
+border-bottom: 1px solid var(--color-border-soft);
+list-style: none;
+}
+
+.my-ul-0-green li::before {
+content: "✓" !important;
+position: absolute;
+top: 12px;
+left: 0;
+color: var(--color-success);
+font-size: 17px;
+line-height: 1.5;
+font-weight: 700;
+border: 0 !important;
+background: transparent !important;
+width: auto !important;
+height: auto !important;
+border-radius: 0 !important;
+}
+
+.my-ul-0-green li:last-child {
+border-bottom: 0;
+}
+
+.my-ul-0-green li b {
+color: var(--color-primary-dark);
+font-size: 17px;
+font-family: var(--font-serif);
+}
+
+.my-ul-0-green font {
+font-size: 14px;
+display: block;
+margin-top: 4px;
+color: var(--color-text-muted);
+font-style: italic;
+}
+
+.obertk512 {
+display: block;
+box-shadow: var(--shadow-md);
+border: 1px solid var(--color-border);
+max-width: 800px;
+margin: 30px auto;
+padding: 0;
+line-height: 1.5;
+color: var(--color-text);
+background: #fff;
+border-radius: var(--radius-md);
+width: 100%;
+overflow: hidden;
+}
+
+.obertk512 h1 {
+font-family: var(--font-serif);
+line-height: 1.35;
+margin: 0;
+color: var(--color-on-dark);
+font-size: 19px;
+padding: 18px 22px;
+font-weight: 700;
+background: var(--color-primary-dark);
+border: 0;
+border-radius: 0;
+border-bottom: 3px solid var(--color-accent);
+}
+
+.block-offer-actions-block {
+padding: 12px 26px 24px;
+border: 0;
+}
+
+.obertk512 ol {
+padding-left: 0;
+margin-top: 12px;
+margin-bottom: 0;
+counter-reset: benefit;
+list-style: none;
+}
+
+.obertk512 li {
+line-height: 1.5;
+padding: 18px 0 18px 56px;
+border-bottom: 1px solid var(--color-border-soft);
+position: relative;
+counter-increment: benefit;
+}
+
+.obertk512 li::before {
+content: counter(benefit);
+position: absolute;
+left: 0;
+top: 16px;
+width: 40px;
+height: 40px;
+background: var(--color-primary);
+color: #fff;
+border-radius: 50%;
+font-weight: 700;
+font-size: 17px;
+display: flex;
+align-items: center;
+justify-content: center;
+border: 2px solid var(--color-accent);
+font-family: var(--font-serif);
+}
+
+.obertk512 li::marker {
+content: none;
+}
+
+.obertk512 li:last-child {
+border-bottom: 0;
+}
+
+.obertk512 li font {
+line-height: 1.35;
+color: var(--color-primary-dark);
+text-align: left;
+font-weight: 700;
+font-size: 18px;
+display: block;
+margin-bottom: 8px;
+font-family: var(--font-serif);
+}
+
+.block-offer-actions-block li span {
+display: block;
+font-size: 16px;
+line-height: 1.55;
+font-weight: 400;
+color: var(--color-text-muted);
+margin: 0;
+padding: 0;
+border-bottom: 0;
+}
+
+.table-block {
+display: block;
+box-shadow: var(--shadow-md);
+border: 1px solid var(--color-border);
+border-radius: var(--radius-md);
+max-width: 720px;
+margin: 30px auto;
+padding: 0;
+font-size: 16px;
+line-height: 1.5;
+color: var(--color-text);
+background: #fff;
+width: 100%;
+overflow: hidden;
+}
+
+.table-block h1 {
+font-family: var(--font-serif);
+line-height: 1.35;
+margin: 0;
+color: var(--color-on-dark);
+font-size: 18px;
+padding: 18px 22px;
+font-weight: 700;
+background: var(--color-primary-dark);
+border: 0;
+border-radius: 0;
+border-bottom: 3px solid var(--color-accent);
+}
+
+.table {
+width: 100%;
+max-width: 100%;
+border-collapse: collapse;
+font-family: var(--font-sans);
+margin: 0;
+background: #fff;
+}
+
+.table tr:nth-child(even) td {
+background: var(--color-bg-soft) !important;
+}
+
+.table td {
+border: 0 !important;
+border-bottom: 1px solid var(--color-border-soft) !important;
+padding: 14px 18px !important;
+vertical-align: middle;
+background: #fff !important;
+}
+
+.table tr:last-child td {
+border-bottom: 0 !important;
+}
+
+.table td.one {
+text-align: left;
+width: 75%;
+font-size: 16px;
+font-weight: 500;
+color: var(--color-text);
+}
+
+.table td.two {
+font-size: 20px;
+color: var(--color-success);
+text-align: right;
+font-weight: 700;
+width: 25%;
+white-space: nowrap;
+font-family: var(--font-serif);
+}
+
+@media (max-width:560px) {
+.table td.one {
+font-size: 14px;
+}
+
+.table td.two {
+font-size: 17px;
+}
+
+.table td {
+padding: 11px 12px !important;
+}
+}
+
+.pachino-ramka2 {
+text-align: left;
+color: var(--color-success);
+font-weight: 500;
+border: 1px solid rgba(47, 122, 68, 0.25);
+border-left: 4px solid var(--color-success);
+border-radius: var(--radius-md);
+padding: 20px 22px;
+background: var(--color-success-light);
+box-shadow: none;
+margin: 22px 0;
+font-size: 17px;
+line-height: 1.65;
+}
+
+.pachino-ramka {
+border: 1px solid rgba(168, 106, 28, 0.3);
+border-left: 4px solid var(--color-warning);
+padding: 20px 22px;
+border-radius: var(--radius-md);
+background: #fdf6e7;
+margin: 22px 0;
+font-size: 17px;
+line-height: 1.6;
+position: relative;
+}
+
+.pachino-ramka::before {
+content: "◐";
+position: absolute;
+top: 14px;
+right: 18px;
+font-size: 22px;
+color: var(--color-warning);
+opacity: 0.75;
+}
+
+.ramka-title {
+display: block;
+color: var(--color-warning);
+padding: 0;
+margin-bottom: 10px;
+font-weight: 700 !important;
+background: transparent;
+text-transform: uppercase;
+font-size: 13px;
+letter-spacing: 0.08em;
+}
+
+.pachino-ramka font {
+color: var(--color-danger);
+font-weight: 600;
+}
+
+.noclose-cta {
+font-size: 15px;
+max-width: 780px;
+margin: 16px auto;
+display: block;
+background: var(--color-danger-light);
+border: 1px solid rgba(178, 53, 42, 0.2);
+padding: 14px 18px;
+border-radius: var(--radius-md);
+line-height: 1.5;
+}
+
+.pre-cta {
+display: block;
+color: var(--color-success);
+font-weight: 500;
+font-size: 16px;
+margin-top: 14px;
+}
+
+.nowrap {
+white-space: nowrap;
+}
+
+.pachinoform {
+padding: 0;
+font-size: 17px;
+line-height: 1.5;
+color: var(--color-text);
+border: 1px solid var(--color-border);
+background: #fff;
+display: block;
+border-radius: var(--radius-lg);
+width: 100%;
+max-width: 800px;
+margin: 28px auto;
+box-shadow: var(--shadow-lg);
+overflow: hidden;
+border-top: 4px solid var(--color-accent);
+}
+
+.pachinoform_title {
+display: flex;
+gap: 18px;
+max-width: none;
+align-self: stretch;
+text-align: left;
+background: var(--color-primary-dark);
+color: var(--color-on-dark);
+padding: 22px 26px;
+align-items: center;
+}
+
+.pachinoform_title_logo {
+flex-shrink: 0;
+background: #fff;
+padding: 8px;
+border-radius: 50%;
+width: 60px;
+height: 60px;
+display: flex;
+align-items: center;
+justify-content: center;
+border: 2px solid var(--color-accent);
+}
+
+.pachinoform_title_logo img {
+max-width: 100%;
+height: auto;
+}
+
+.pachinoform_title_text {
+align-self: center;
+color: var(--color-on-dark);
+font-size: 15px;
+line-height: 1.45;
+}
+
+.pachinoform_title_text>b {
+display: block;
+line-height: 1.3;
+font-size: 18px;
+margin-bottom: 5px;
+color: #fff;
+font-weight: 700;
+font-family: var(--font-serif);
+}
+
+.pachinoform_order {
+max-width: none;
+font-weight: 500;
+font-size: 16px;
+margin: 0;
+text-align: center;
+padding: 18px 26px;
+background: var(--color-accent-light);
+border-bottom: 1px solid var(--color-border-soft);
+color: var(--color-text);
+line-height: 1.55;
+}
+
+.pachinoform_order>b {
+color: var(--color-danger);
+font-weight: 700;
+}
+
+.pachinoform_value {
+display: flex;
+color: var(--color-text);
+font-weight: 600;
+font-size: 16px;
+align-items: center;
+justify-content: center;
+padding: 18px 26px 0;
+flex-wrap: wrap;
+gap: 10px;
+}
+
+.pachinoform_value_current {
+border: 2px solid var(--color-danger);
+color: var(--color-danger);
+line-height: 1;
+font-size: 24px;
+padding: 6px 20px;
+margin: 0 6px;
+border-radius: var(--radius-sm);
+background: var(--color-danger-light);
+font-weight: 700;
+font-family: var(--font-serif);
+}
+
+.pachinoform_value_total {
+font-size: 18px;
+color: var(--color-text-muted);
+}
+
+.pachinoform_price {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 26px;
+margin: 22px 0 0;
+padding: 0 26px;
+}
+
+.pachinoform_price_old span {
+display: block;
+font-size: 26px;
+font-weight: 600;
+letter-spacing: -0.5px;
+color: var(--color-text-light);
+position: relative;
+line-height: 1;
+font-family: var(--font-serif);
+}
+
+.pachinoform_price_old span::before {
+position: absolute;
+content: "";
+left: -4px;
+top: 50%;
+right: -4px;
+border-top: 2px solid var(--color-danger);
+transform: rotate(-12deg);
+}
+
+.pachinoform_price_new span {
+display: inline-block;
+background: var(--color-success);
+color: #fff;
+text-shadow: none;
+font-size: 34px;
+padding: 10px 22px;
+font-weight: 700;
+line-height: 1;
+border-radius: var(--radius-sm);
+box-shadow: 0 4px 12px rgba(47, 122, 68, 0.25);
+font-family: var(--font-serif);
+}
+
+.pachinoform form {
+padding: 24px 26px 22px;
+}
+
+.pachinoform .name-input,
+.pachinoform .phone-input {
+color: var(--color-text);
+font-size: 15px;
+margin-bottom: 16px;
+}
+
+.pachinoform .name-input label,
+.pachinoform .phone-input label {
+font-weight: 600;
+font-size: 13px;
+color: var(--color-text-muted);
+margin-bottom: 7px;
+display: block;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+}
+
+.pachinoform .name-input input,
+.pachinoform .phone-input input {
+font: inherit;
+color: var(--color-text);
+box-sizing: border-box;
+width: 100%;
+border-radius: var(--radius-sm);
+padding: 14px 16px;
+min-width: 0;
+background: #fff;
+border: 1.5px solid var(--color-border);
+font-size: 17px !important;
+transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pachinoform .name-input input:focus,
+.pachinoform .phone-input input:focus,
+.pachinoform input:focus {
+outline: 0;
+border-color: var(--color-primary);
+box-shadow: 0 0 0 3px rgba(30, 77, 139, 0.18);
+}
+
+.pachinoform .button-submit {
+text-align: center;
+width: 100%;
+margin: 8px auto 0;
+text-decoration: none;
+border-radius: var(--radius-sm);
+color: #fff;
+border: 0;
+padding: 18px 22px;
+cursor: pointer;
+background: var(--color-primary);
+font-size: 18px;
+line-height: 1.3;
+font-weight: 700;
+letter-spacing: 0.05em;
+text-transform: uppercase;
+transition: background 0.15s ease, transform 0.05s ease;
+box-shadow: 0 5px 14px rgba(30, 77, 139, 0.28);
+font-family: var(--font-sans);
+border-bottom: 3px solid var(--color-accent);
+}
+
+.pachinoform .button-submit:hover {
+background: var(--color-primary-dark);
+}
+
+.pachinoform .button-submit:active {
+transform: translateY(1px);
+}
+
+.pachinoform .button-submit:focus {
+outline: 0;
+box-shadow: 0 0 0 3px rgba(30, 77, 139, 0.25);
+}
+
+.pachinoform ::placeholder {
+color: var(--color-text-light);
+opacity: 1;
+font-size: 15px !important;
+}
+
+.pachinoform_footer {
+text-align: center;
+color: var(--color-text-muted);
+font-size: 13px;
+padding: 16px 26px 22px;
+background: var(--color-bg-soft);
+border-top: 1px solid var(--color-border-soft);
+line-height: 1.55;
+}
+
+.pachinoform_footer img {
+margin-top: 10px;
+max-width: 100%;
+height: auto;
+opacity: 0.85;
+}
+
+@media (max-width:500px) {
+.pachinoform_title {
+gap: 12px;
+padding: 18px 18px;
+}
+
+.pachinoform_title_text {
+font-size: 13px;
+}
+
+.pachinoform_title_text>b {
+font-size: 16px;
+}
+
+.pachinoform_value {
+flex-wrap: wrap;
+justify-content: center;
+font-size: 15px;
+}
+
+.pachinoform_price_new span {
+font-size: 28px;
+}
+
+.pachinoform_price_old span {
+font-size: 22px;
+}
+
+.pachinoform form {
+padding: 20px 18px 18px;
+}
+
+.pachinoform_order {
+padding: 14px 18px;
+font-size: 14px;
+}
+
+.blc-pck {
+display: block;
+width: 100%;
+text-align: center;
+margin-top: 8px;
+}
+
+.pachinoform_value_current {
+margin: 0;
+}
+}
+
+.comments {
+max-width: 900px;
+margin: 34px auto 22px;
+background: #fff;
+border-radius: var(--radius-md);
+border: 1px solid var(--color-border);
+overflow: hidden;
+}
+
+.comments__header {
+padding: 18px 22px;
+background: var(--color-primary-dark);
+color: var(--color-on-dark);
+display: flex;
+align-items: center;
+justify-content: space-between;
+border-bottom: 3px solid var(--color-accent);
+}
+
+.comments__header-title {
+font-family: var(--font-serif);
+font-size: 19px;
+font-weight: 700;
+margin: 0;
+color: var(--color-on-dark);
+letter-spacing: 0.04em;
+}
+
+.comments__item-list {
+padding: 8px 22px;
+}
+
+.comments__item {
+padding: 18px 0;
+border-bottom: 1px solid var(--color-border-soft);
+}
+
+.comments__item:last-child {
+border-bottom: 0;
+}
+
+.comments__item-header {
+display: flex;
+align-items: center;
+gap: 14px;
+margin-bottom: 12px;
+}
+
+.comments__item-avatar {
+width: 46px;
+height: 46px;
+border-radius: 50%;
+object-fit: cover;
+flex-shrink: 0;
+border: 1px solid var(--color-border);
+}
+
+.comments__item-info {
+flex: 1;
+min-width: 0;
+}
+
+.comments__item-name {
+font-weight: 700;
+font-size: 15px;
+color: var(--color-primary-dark);
+margin: 0 0 2px;
+font-family: var(--font-serif);
+}
+
+.comments__item-info p:last-child,
+.comments__item-info .startdate,
+.comments__item-info .nowdate {
+font-size: 12px;
+color: var(--color-text-light);
+margin: 0;
+font-style: italic;
+}
+
+.comments__item-body {
+padding-left: 60px;
+}
+
+.comments__item-content {
+font-size: 16px;
+line-height: 1.6;
+color: var(--color-text);
+margin: 0;
+}
+
+.comments__item-content img {
+border-radius: var(--radius-sm);
+margin-top: 10px;
+}
+
+.comm-obert-reply {
+padding-left: 30px;
+border-left: 2px solid var(--color-accent-light);
+margin-left: 10px;
+}
+
+.comm-obert-reply .comments__item.reply {
+border-bottom: 1px solid var(--color-border-soft);
+}
+
+@media (max-width:560px) {
+.comments__item-body {
+padding-left: 0;
+}
+
+.comm-obert-reply {
+padding-left: 16px;
+}
+}
+
+.form-container {
+max-width: 900px;
+margin: 0 auto;
+padding: 0 22px;
+}
+
+.custom-form {
+max-width: 100%;
+margin: 0 auto;
+padding: 20px;
+box-shadow: var(--shadow-sm);
+border: 1px solid var(--color-border);
+box-sizing: border-box;
+font-family: var(--font-sans) !important;
+display: flex;
+flex-direction: column;
+gap: 14px;
+background: var(--color-bg-soft);
+border-radius: var(--radius-md);
+}
+
+.custom-form__top-field {
+display: flex;
+gap: 16px;
+align-items: center;
+}
+
+.custom-form__ava-block {
+position: relative;
+width: 56px;
+height: 56px;
+overflow: hidden;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+border: 1px dashed var(--color-border);
+transition: 0.2s;
+flex: 0 0 auto;
+background: #fff;
+}
+
+.custom-form__ava-label {
+font-size: 11px;
+text-align: center;
+line-height: 1.2;
+cursor: pointer;
+font-family: inherit;
+font-weight: 400;
+color: var(--color-text-light);
+padding: 4px;
+}
+
+.custom-form__ava-label_red-text {
+color: var(--color-danger);
+}
+
+.custom-form__name {
+width: 100%;
+max-width: 320px;
+display: inline-block;
+outline: none;
+border: 1.5px solid var(--color-border);
+padding: 10px 14px;
+font-size: 14px;
+height: 44px;
+box-sizing: border-box;
+font-family: inherit;
+border-radius: var(--radius-sm);
+background: #fff;
+}
+
+.custom-form__message {
+resize: none;
+width: 100%;
+outline: none;
+border: 1.5px solid var(--color-border);
+padding: 12px 14px;
+min-height: 94px;
+font-size: 14px;
+line-height: 1.5;
+font-family: inherit;
+box-sizing: border-box;
+border-radius: var(--radius-sm);
+background: #fff;
+}
+
+.custom-form__bottom-field {
+display: flex;
+flex-direction: row;
+gap: 14px;
+align-items: center;
+flex-wrap: wrap;
+}
+
+.custom-form__btn {
+outline: none;
+padding: 11px 26px;
+background: var(--color-primary);
+color: #fff;
+font-weight: 700;
+font-size: 14px;
+transition: background 0.15s ease;
+cursor: pointer;
+text-transform: uppercase;
+border: 0;
+font-family: var(--font-sans);
+border-radius: var(--radius-sm);
+text-decoration: none !important;
+letter-spacing: 0.06em;
+}
+
+.custom-form__btn:hover {
+background: var(--color-primary-dark);
+}
+
+.custom-form__photo-label {
+cursor: pointer;
+font-size: 13px;
+font-weight: 400;
+border: none;
+color: var(--color-primary);
+text-decoration: underline;
+}
+
+.trust-strip {
+max-width: 900px;
+margin: 0 auto;
+background: #fff;
+border: 1px solid var(--color-border-soft);
+border-top: 0;
+padding: 22px 26px;
+display: flex;
+flex-wrap: wrap;
+gap: 20px;
+justify-content: space-around;
+align-items: center;
+}
+
+.trust-item {
+display: flex;
+align-items: center;
+gap: 9px;
+font-size: 13px;
+color: var(--color-text-muted);
+font-weight: 600;
+letter-spacing: 0.02em;
+}
+
+.trust-item-icon {
+color: var(--color-primary);
+font-size: 18px;
+}
+
+.clinical-footer {
+max-width: 900px;
+margin: 0 auto 0;
+padding: 28px 26px 40px;
+background: var(--color-primary-dark);
+border-top: 3px solid var(--color-accent);
+text-align: center;
+font-size: 13px;
+color: rgba(234, 241, 250, 0.78);
+line-height: 1.65;
+}
+
+.clinical-footer a {
+color: var(--color-accent);
+text-decoration: none;
+}
+
+.product-center {
+display: block;
+max-width: 220px;
+width: 100%;
+margin: 16px auto;
+}
+
+#overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background-color: rgba(0, 0, 0, 0.5);
+z-index: 100;
+transition: opacity 0.3s ease;
+}
+
+#popup3 {
+background-size: cover;
+background-position: center;
+position: fixed;
+top: 50%;
+left: 50%;
+padding: 20px;
+background-color: white;
+box-shadow: var(--shadow-lg);
+transition: opacity 0.3s ease, transform 0.3s ease;
+max-width: 800px;
+width: 93%;
+height: 87%;
+overflow-y: auto;
+max-height: 100vh;
+z-index: 999999;
+}
+
+body input[name="phone"] {
+background-repeat: no-repeat !important;
+background-position: left 15px center !important;
+}
+
+main center {
+display: block;
+text-align: center;
+}
+
+.sf-hidden {
+display: none !important;
+}
+
+.quote-inline {
+margin: 22px 0;
+padding: 18px 22px 18px 26px;
+background: var(--color-bg-soft);
+border-left: 4px solid var(--color-accent);
+border-radius: 0 var(--radius-md) var(--radius-md) 0;
+font-style: italic;
+color: var(--color-text-muted);
+font-size: 17px;
+line-height: 1.65;
+position: relative;
+}
+
+.quote-inline::before {
+content: "„";
+position: absolute;
+top: 2px;
+left: 8px;
+font-family: var(--font-serif);
+font-size: 38px;
+color: var(--color-accent);
+line-height: 1;
+opacity: 0.6;
+font-style: normal;
+}
+
+.quote-inline .quote-name {
+display: block;
+margin-top: 12px;
+font-style: normal;
+font-weight: 700;
+color: var(--color-primary-dark);
+font-size: 14px;
+font-family: var(--font-serif);
+}
+
+.heritage-note {
+display: block;
+margin: 26px 0;
+padding: 22px 24px;
+background: var(--color-primary-dark);
+color: var(--color-on-dark);
+border-radius: var(--radius-md);
+border-left: 4px solid var(--color-accent);
+font-family: var(--font-serif);
+font-size: 19px;
+line-height: 1.55;
+font-style: italic;
+text-align: center;
+box-shadow: var(--shadow-md);
+}
+
+.heritage-note::before {
+content: "—";
+display: block;
+color: var(--color-accent);
+font-size: 26px;
+margin-bottom: 8px;
+}
+
+.heritage-note b {
+color: #fff;
+font-style: normal;
+}
+
+@media (max-width:480px) {
+body {
+font-size: 16px;
+}
+
+main p {
+font-size: 16px;
+}
+
+.doc-block {
+padding: 18px;
+}
+
+.rev-block {
+padding: 18px;
+}
+
+.recept {
+padding: 18px;
+}
+
+.block-offer-actions-block {
+padding: 8px 18px 18px;
+}
+
+.obertk512 li {
+padding-left: 48px;
+}
+
+.obertk512 li::before {
+width: 34px;
+height: 34px;
+font-size: 15px;
+}
+
+.heritage-note {
+font-size: 17px;
+padding: 18px;
+}
+}
+
+@keyframes example {
+0% {
+opacity: 0;
+}
+
+100% {
+opacity: 1;
+}
+}
+
+@keyframes blinker {
+from {
+opacity: 1.0;
+}
+
+to {
+opacity: 0.7;
+}
+}
+</style>
+
+<script src="js/dtime.js"></script>
+</head>
+
+<body>
+
+<div class="clinical-topbar">
+<div class="clinical-topbar-inner">
+<span class="clinical-topbar-item">ISSN 2734-8291</span>
+<span class="clinical-topbar-item">Broj 48 · God. III</span>
+<span class="clinical-topbar-item">
+<script>dtime_nums(-3, true)</script>
+</span>
+<span class="clinical-topbar-item">Bosansko izdanje</span>
+</div>
+</div>
+
+<div class="masthead">
+<div class="masthead-inner">
+<div class="masthead-emblem" aria-hidden="true">
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<circle cx="32" cy="32" r="30" fill="#fff" stroke="#1e4d8b" stroke-width="1.5" />
+<circle cx="32" cy="32" r="25.5" fill="none" stroke="#2b7ec7" stroke-width="0.7" stroke-dasharray="1.2,2" />
+<path d="M32 11 L32 22 M26.5 16.5 L37.5 16.5" stroke="#1e4d8b" stroke-width="3" stroke-linecap="square" />
+<text x="32" y="41" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="15"
+font-weight="700" fill="#0d2f5a">EMK</text>
+<path d="M14 47 L23 47 L26 42 L30 52 L34 45 L38 47 L50 47" fill="none" stroke="#2b7ec7" stroke-width="1.2"
+stroke-linecap="round" stroke-linejoin="round" />
+<text x="32" y="59" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.5" fill="#435168"
+letter-spacing="1.2">EVROPA · MMXXIII</text>
+</svg>
+</div>
+<div class="masthead-brand">
+<div class="masthead-title">Evropska medicinska kronika</div>
+<div class="masthead-subtitle">Publikacija za medicinu i naučna istraživanja · Redakcija Sarajevo i London</div>
+</div>
+<div class="masthead-rubric">
+Ekskluzivni<br>intervju
+<span class="masthead-rubric-sub">Istočnjačka medicina</span>
+</div>
+</div>
+<div class="masthead-divider">
+<div class="masthead-divider-line">
+<svg viewBox="0 0 140 22" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="M0 11 L44 11 L50 11 L54 8 L58 3 L62 19 L66 8 L70 11 L96 11 L100 9 L102 13 L104 11 L140 11"
+fill="none" stroke="#2b7ec7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
+</div>
+</div>
+</div>
+
+<div class="text-container"></div>
+<div class="h1-bg split">
+<h1 class="title_h1">
+<span class="head-one-part">„DJED MI JE GOVORIO DA KOSTI IMAJU SVOJ JEZIK. SAMO IH TREBA NAUČITI SLUŠATI."</span>
+<span class="head-two-part">SA 30 GODINA, LJEKAR SEDME GENERACIJE 175 GODINA STARE DINASTIJE KINESKE MEDICINE, DONIO JE U BOSNU I HERCEGOVINU TAJNU FORMULU PRENOŠENU S KOLJENA NA KOLJENO — FORMULU KOJA U PLANINAMA YUNNANA STARIJE LJUDE PONOVO DIŽE NA NOGE.</span>
+</h1>
+
+<div class="bg-image">
+<img
+alt="Dr. Li Wei — septintasis kinų gydytojų dinastijos paveldėtojas, savo šeimos vaistinėje Yunano kalnuose"
+src="https://static.joxi.pro/1784731230320-3dfd3ffb-2686-4d26-b0c0-dd1613a3a50b.jpg">
+</div>
+<div class="bg-image-caption">
+Dr. Li Wei, 30 godina, u porodičnoj apoteci u planinama Yunnana — na istom mjestu gdje je sedam generacija njegovih predaka pripremalo formulu koju je sada donio u Bosnu i Hercegovinu.
+</div>
+<div class="tdate head-main-date">
+<span class="head-main-date-title">Datum objave: </span>
+<span class="startdate">
+<script>dtime_nums(-3, true)</script>, 09:36
+</span>
+</div>
+
+<div class="main-subtitle">
+Dr. Li Wei — nasljednik sedme generacije ljekarske porodice iz Yunnana, tek 30-godišnji kineski ljekar iz porodice koja s biljem radi od 1848. godine — kako je u Evropu donio formulu zahvaljujući kojoj starci u njegovom selu i sa 80 godina svaki dan odlaze u planine brati bilje.
+</div>
+</div>
+
+<main>
+
+<img alt="Dr. Li Wei apžiūri pacientę Tiranës klinikoje"
+src="https://static.joxi.pro/1784731812224-ceb11415-3b65-4cef-aa9f-e0350d6c3f12.jpg"
+style="margin-bottom:14px;margin-top:0">
+
+<p>
+Jednog martovskog jutra sastao sam se s dr. Li Weijem u maloj privatnoj klinici u centru Sarajeva. Prvi utisak je iznenađujući: 30-godišnji mladi Kinez u besprijekorno bijelom mantilu koji tečno govori bosanski — ali na stolu za pregled, pored tlakomjera i stetoskopa, zapala mi je za oko stara knjiga u crnom kožnom povezu, donesena iz planina Yunnana, od početka do kraja ispunjena kineskim natpisima i crtežima biljaka.
+</p>
+<p>
+„Ovo je knjiga moje porodice," rekao je. „Moj pradjed Li Fenglin započeo ju je 1848. godine. Svaka stranica je recept koji se prenosi s roditelja na djecu, usavršavan kroz skoro 175 godina. <b>Ja sam sedma osoba u našoj porodici koja ga zna.</b> I možda posljednja."
+</p>
+
+<figure class="cap-bold">
+<img class="img-card" src="https://static.joxi.pro/1784731978675-708f87ea-fb13-4e4e-a5fd-a51e341920ca.jpg"
+alt="Li Fenglin, dr. Li Wei prosenelis-gydytojas, apie 1892 m.">
+<figcaption>
+<b>Fotografija iz arhive porodice Li, oko 1892.:</b> Li Fenglin — ljekar i pradjed dr. Li Weija, osnivač dinastije tradicionalne medicine u planinama Yunnana. „Ovu fotografiju sam nosio sa sobom u avionu, sve do Bosne i Hercegovine. Kad bih u laboratoriji posumnjao, gledao sam u nju. On nema pravo da se stidi mene."
+</figcaption>
+</figure>
+
+<div class="quote-inline">
+„Djed me je, kad mi je bilo pet godina, odveo u planine da mi pokaže kako prepoznavati bilje. Rekao je: »Kosti ne nauče govoriti. Ali ako ih slušaš, same ti kažu šta im treba. Najvažnija riječ u medicini nije nauka. To je tišina.«"
+<span class="quote-name">— Dr. Li Wei, ekskluzivni intervju za Evropsku medicinsku kroniku</span>
+</div>
+
+<h2>
+„Zašto sam došao u Bosnu i Hercegovinu? Jer ovdje stari ljudi ostaju sami sa svojom boli. U mom selu bi se to smatralo sramotom."
+<span>Ekskluzivni intervju s dr. Li Weijem — o odluci da 175 godina staro naslijeđe donese 8000 kilometara daleko od svog doma</span>
+</h2>
+
+<div class="doc-block">
+<img alt="Dr. Li Wei, portretas"
+src="https://static.joxi.pro/1784732215742-496629eb-1374-46a6-bb1d-1cdfb2b76a51.jpg">
+<p>Dr. Li Wei: „2023. godine jedan bosanski profesor pozvao me je na konferenciju u Sarajevu. Ostao sam sedmicu duže. Obišao sam bolnice, kuće, sela. Ono što sam ovdje vidio potreslo me je.
+</p>
+<p><b>U MOM SELU KOD LIJIANGA OSAMDESETOGODIŠNJACI SVAKI DAN ODLAZE U PLANINE DA BERU LIST ZA ČAJ. OVDJE, U BOSNI I HERCEGOVINI, ŠEZDESETOGODIŠNJACI VIŠE NE IZLAZE IZ KUĆE. NE ZATO ŠTO SU SLABI. NEGO ZATO ŠTO IM NIKO NIJE REKAO ISTINU: <span
+class="red-txt">zglobovi mogu ozdraviti.</span></b>
+</p>
+<p>U tom trenutku sam shvatio: djed bi želio da naša formula stigne i ovdje. <b>Uvijek je govorio: „Ljekar koji tajnu čuva za sebe nije ljekar. On je kolekcionar."</b></p>
+</div>
+
+<p>
+Godinu dana. Pet putovanja u Bosnu i Hercegovinu. 18 regionalnih i univerzitetskih bolnica. Više od 180 posjeta domovima bosanskih pacijenata. Dr. Li Wei je radio s 11 bosanskih ljekara iz Sarajeva, Banje Luke, Tuzle i Mostara — među njima i s direktorom Sarajevskog instituta za biomedicinska istraživanja, prof. dr. Emirom Hadžićem.
+</p>
+
+<div class="quote-inline">
+„Dvije godine ne mogu sići niz stepenice. Živim na trećem spratu, nema lifta. Ljekari mi već 8 godina daju iste tablete. Kad je došao kineski ljekar, opipao mi je puls kako to niko prije nije uradio. Rekao je: »Gospođo, ne boli vas samo koljeno. Boli i tišina.« Prvi put nakon dvije godine sam zaplakala."
+<span class="quote-name">— Fatima, 72 godine, Banja Luka</span>
+</div>
+
+<h2>
+„Protuupalni lijekovi utišaju alarm. Ne liječe izvor bolesti."
+<span>Dr. Li Wei objašnjava zašto je zapadna medicina 60 godina bila u zabludi o pravom uzroku bolova u zglobovima</span>
+</h2>
+
+<p><b>Dr. Li Wei:</b></p>
+<p>
+— U tradicionalnoj medicini moje porodice postoji pravilo: ne napadaj simptom, slušaj uzrok. Nesteroidni protuupalni lijekovi rade upravo suprotno — utišaju alarm (bol), ali izvor (hrskavica koja se tanji, zglobna tečnost koja nestaje, začepljena cirkulacija) tiho nastavlja napredovati.
+</p>
+
+<p>
+Cijena? Nakon 2–3 godine svakodnevne upotrebe: čir na želucu, zatajenje jetre, otečeni bubrezi. Ovdje, u Bosni i Hercegovini, sreo sam ljude koji piju 6 različitih tableta — neke za zglobove, neke za želudac koji su uništile prve tablete, neke za bubrege. <b>Začarani krug koji sistem nema vremena prekinuti.</b>
+</p>
+
+<figure>
+<img class="img-card" src="images/колени.png">
+<figcaption>
+Gospođa Šuhra, 74 godine, Tuzla, koljena — artroza trećeg stepena, hrskavica gotovo potpuno nestala. Na noćnom ormariću: 5 vrsta tableta koje pije svaki dan već 8 godina. Potvrđen čir, povišeni jetreni enzimi, a koljena — otečenija nego na početku liječenja.
+</figcaption>
+</figure>
+
+<div class="pachino-ramka312-block">
+<p class="pachino-ramka312">
+<span class="obertka-1">
+Bol u zglobovima nakon 45. godine NIJE „nešto prirodno što dolazi sa godinama". To je jasan biološki signal: zglobna tečnost nestaje, hrskavica se sve više tanji. Ako se taj signal samo priguši tabletama koje skrivaju bol, proces tiho napreduje dok se zglob potpuno ne zaključa.
+<br><br>
+Bez intervencije koja ponovo izgrađuje hrskavicu i vraća cirkulaciju u zglobnoj čahuri, ostaje samo jedan put — invalidska kolica ili operacija ugradnje proteze zgloba, sa svim rizikom, troškovima i mjesecima rehabilitacije.
+</span>
+</p>
+</div>
+
+<p><b>Dr. Li Wei:</b></p>
+
+<p>— Kod većine mojih bosanskih pacijenata hrskavica je nestala 60–90%. Hodaju — ako uopšte još mogu hodati — kost o kost. Svaki korak je mala tortura. <b>NA SVIJETU NE POSTOJI NIJEDAN PROTUUPALNI LIJEK KOJI PONOVO IZGRAĐUJE HRSKAVICU. ONI SAMO SKRIVAJU BOL, DOK ZGLOB NE POPUSTI.</b>
+</p>
+
+<div class="quote-inline">
+„Odgojila sam troje djece. 38 godina sam radila u tekstilnoj fabrici. Kad su mi koljena popustila, rekli su mi samo: »Šta ste očekivali, imate 76 godina.« Kao da je starost zločin. Dr. Li je bio prvi koji to nije rekao — umjesto toga pokazao mi je koje bilje je njegova 80-godišnja baka brala da bi sama mogla izvući vodu iz bunara."
+<span class="quote-name">— Hajrija, 76 godina, Mostar</span>
+</div>
+
+<figure class="Figure" style="text-align:center">
+<img src="https://static.joxi.pro/1784712423627-7c6e97a4-9db0-4e89-9a59-3553a3b73a68.jpg" style="margin:0 auto">
+<figcaption>
+<b>Lijevo: zdrav zglob sa očuvanom hrskavicom. Desno: razoren zglob — istrošena hrskavica, hronična upala, kost o kost. To je stvarnost više od 500.000 građana BiH starijih od 45 godina. Protuupalni lijekovi ne izgrađuju hrskavicu — samo utišaju signal opasnosti.</b>
+</figcaption>
+</figure>
+
+<p class="red-txt">
+Važno je naglasiti: u 2 od 3 slučaja zglobovi se i dalje pogoršavaju čak i uz svakodnevno uzimanje protuupalnih lijekova — jer pravi uzrok (razaranje hrskavice i nestanak zglobne tečnosti) ostaje potpuno neliječen.
+</p>
+
+<h2>
+Priče bosanskih pacijenata koji su mi otvorili svoja vrata — i uvjerili me da sam došao u pravu zemlju
+</h2>
+
+<figure class="cap-bold">
+<img class="img-card" src="https://static.joxi.pro/1784712539075-b4684d40-7ee0-4904-9814-9f6245e532b9.jpg">
+<figcaption>
+Gospođa Nezira, 77 godina, Sarajevo. Reumatoidni artritis na obje ruke, artroza na oba koljena. „Kćerka mi radi u Njemačkoj. Neko donese hranu. Ali niko me ne uhvati za ruku. Sve dok nije došao dr. Li."
+</figcaption>
+</figure>
+
+<div class="quote-inline">
+„Više ne mogu sama ni kosu počešljati. Ne mogu otvoriti ni teglu. Ujutro gledam svoje ruke i ne prepoznajem ih. Dr. Li mi je uhvatio ruku bez gađenja. Svaki prst je držao 30 sekundi. Rekao je: »Ove ruke su dovoljno radile. Sada im dopustimo da se odmore.« Kako da ne zaplačem?"
+<span class="quote-name">— Gospođa Nezira, 77 godina</span>
+</div>
+
+<figure class="cap-bold">
+<img class="img-card" src="https://static.joxi.pro/1784712732510-ace63807-2067-4c41-a299-78496cf64e59.jpg">
+<figcaption>
+Mustafa, 74 godine, Zenica. Diskus hernija L4-L5, koksartroza na oba kuka. „U bolnici su rekli da sam prestar za operaciju. Šta sam ja sa 74 godine? Postotak izgubljen između dvije tabele."
+</figcaption>
+</figure>
+
+<p><b>Evo simptoma s kojima se dr. Li Wei susretao skoro u svakoj posjeti — a koje stotine hiljada građana BiH starijih od 45 godina ignorišu iz dana u dan:</b></p>
+<ul>
+<li>Oštar bol u koljenima pri silasku i penjanju uz stepenice — jasan znak trošenja hrskavice;</li>
+<li>Jutarnja ukočenost — tijelo „kao drvo" 30–60 minuta nakon buđenja;</li>
+<li>Hronični bol u krstima — nemogućnost bezbolnog saginjanja;</li>
+<li>Oticanje koljena, gležnjeva ili prstiju — aktivna upala;</li>
+<li>Pucketanje i škripanje u zglobovima pri svakom pokretu;</li>
+<li>Bol koji se širi od kuka ka butini — uznapredovala koksartroza;</li>
+<li>Deformisani, kvrgavi prsti — uznapredovali reumatoidni artritis;</li>
+<li>Trnjenje nogu ili ruku noću;</li>
+<li>Pogrbljena leđa, loše držanje — uznapredovala kifoza;</li>
+<li>Buđenje noću od bola — iz godine u godinu.</li>
+</ul>
+
+<p>
+Svaki simptom je biološki signal. A ignorisanje nakon 45–50. godine vodi samo jednom ishodu:
+<b class="red-txt">NAPREDUJUĆI INVALIDITET, INVALIDSKA KOLICA, OVISNOST O DRUGIMA.</b>
+</p>
+
+<h2>
+„U planinama sam dao obećanje djedu. Sa 30 godina sam ga donio u Evropu."
+<span>Kako je formula, usmeno prenošena kroz sedam generacija, s dr. Li Weijem stigla u laboratorije Sarajevskog instituta za biomedicinska istraživanja</span>
+</h2>
+
+<figure>
+<img class="img-card" src="https://static.joxi.pro/1784790332339-f820d7bd-69f2-466b-8342-0945720264d0.jpg">
+<figcaption>
+Dr. Li Wei u laboratoriji Sarajevskog instituta — porodična knjiga otvorena pored modernih epruveta. „Iz Yunnana sam sa sobom donio 22 planinske biljke. Moje bosanske kolege dodale su preciznost. Iz toga je, vjerujem, nastalo nešto što bi i moj djed s radošću prihvatio."
+</figcaption>
+</figure>
+
+<p><b>Dr. Li Wei:</b></p>
+<p>
+— U formuli moje porodice nalazi se 22 planinske biljke sabrane na 2500–3500 metara visine u Yunnanu — tamo gdje je vazduh Azije najčistiji i gdje je koncentracija aktivnih tvari u biljkama 3–5 puta veća nego kod onih uzgojenih u nizini. Djed mi je pokazivao gdje svaku od njih tražiti prema godišnjem dobu.
+</p>
+<p>
+Zajedno sa Sarajevskim institutom pretvorili smo recept u moderan oblik — kremu visoke bioraspoloživosti koja se nanosi lokalno na bolne zglobove. 11 mjeseci ispitivanja. 2100 analiza. Odabrali smo 8 glavnih biljaka s tačnim dozama iz porodičnog rukopisa — ali sa ekstraktima standardizovanim prema evropskim normama, kako bi zadovoljili zahtjeve EMA-e.
+</p>
+
+<div class="heritage-note">
+Djed je govorio: <b>„Ljekar koji tajnu čuva za sebe nije ljekar. On je kolekcionar."</b><br>Ova formula je, 25 godina kasnije, moj odgovor na njegove lekcije u planinama.
+</div>
+
+<div class="recept">
+<p><b>Formula dr. Li Weija sadrži 8 glavnih planinskih biljaka Yunnana, standardizovanih u Sarajevu:</b>
+</p>
+<ul class="my-ul-0-green size1">
+<li><b>Gu Sui Bu (Drynaria fortunei) — „oživljivač kostiju"</b>
+<font>Planinska paprat koja se u Yunnanu već 800 godina koristi za prijelome i hrskavicu: 800 mg/g kreme</font>
+</li>
+<li><b>Du Zhong (Eucommia ulmoides) — kora „drveta besmrtnosti"</b>
+<font>Glavni izvor lignana koji ponovo izgrađuju vezivno tkivo: 600 mg/g kreme</font>
+</li>
+<li><b>Niu Xi (Achyranthes bidentata) — korijen „put ka nogama"</b>
+<font>Usmjerava aktivne tvari ka koljenima i kukovima — klasik tradicionalne kineske medicine: 500 mg/g kreme</font>
+</li>
+<li><b>Yin Yang Huo (Epimedium) — biljka „skok jelena"</b>
+<font>Ikariini koji aktiviraju hondrocite — obnova na ćelijskom nivou: 700 mg/g kreme</font>
+</li>
+<li><b>Ling Zhi (Ganoderma lucidum) — reishi gljiva</b>
+<font>Prirodni protuupalni agens koji djeluje na cijelo tijelo, blag prema jetri: 500 mg/g kreme</font>
+</li>
+<li><b>Sang Ji Sheng (Taxillus chinensis) — „imela duda"</b>
+<font>Jača ligamente i tetive oko zgloba: 400 mg/g kreme</font>
+</li>
+<li><b>Dong Chong Xia Cao (Cordyceps sinensis)</b>
+<font>Rijetka gljiva visokih planina — energija i obnova: 300 mg/g kreme</font>
+</li>
+<li><b>Ren Shen (Panax ginseng, divlji korijen)</b>
+<font>Opšti tonik koji podržava proces ozdravljenja: 400 mg/g kreme</font>
+</li>
+</ul>
+</div>
+
+<p>
+Svaku od ovih biljaka teško je naći u izvornoj čistoći. Yunnan šalje samo one koje mogu rasti u planinskim uslovima, a ne u stakleniku. Upravo je to razlog zašto evropska farmaceutska industrija ne može kopirati Nautubone: ni sirovina ni zanatski proces ekstrakcije nisu pogodni za serijsku proizvodnju.
+</p>
+
+<h2>
+Tako je nastao Nautubone — kinesko porodično naslijeđe doneseno u Evropu, s mišlju na starije ljude koje je sistem zaboravio
+</h2>
+<p><b>Dr. Li Wei:</b></p>
+<p>
+— Ime „Nautubone" odabrao sam za evropsko tržište. „Natu" — od prirode, prirodna tvar. „Bone" — kost, zglob. Ime govori sve: nova pomoć za kosti i zglobove sa 100% prirodnom formulom, direktno iz zemlje. Iz planina Yunnana, gdje bilje raste na 3000 metara visine, u najčistijem vazduhu Azije.
+</p>
+<p>
+Nautubone je krema napravljena od prirodnih tvari — nanosi se u tankom sloju 2–3 puta dnevno na bolno mjesto (koljeno, kuk, kičma, ruke, gležnjevi), a zatim se blagim kružnim pokretima utrljava 2–3 minute dok se potpuno ne upije. Aktivne tvari prelaze iz kože direktno u zglob, ne prolaze kroz probavni sistem i ne opterećuju želudac, jetru ni bubrege. Zato se krema može koristiti godinama, i paralelno s drugim lijekovima.
+</p>
+
+<img src="https://static.joxi.pro/1787040251205-59b2fb21-9c24-44db-b1dd-7aa6fd9dfd96.jpg" style="max-width:300px;display:block;margin:22px auto">
+
+<p class="pachino-ramka2">
+Nautubone je prva prirodna krema koja spaja naslijeđe tradicionalne kineske medicine (usavršavano kroz 7 generacija ljekarske porodice) sa modernim evropskim standardima čistoće i doziranja (Sarajevski institut). Krema djeluje lokalno — prelazi iz kože direktno u oštećeni zglob. I najvažnije: djeluje i sa 70, 80, 85 godina.
+</p>
+
+<h2>
+Nautubone i 4 mehanizma kojima ponovo izgrađuje zglobove — u svakoj dobi
+</h2>
+
+<div class="obertk512">
+<h1>4 glavna djelovanja kreme „Nautubone":</h1>
+<div class="block-offer-actions-block">
+<ol>
+<li>
+<font>Oživljavanje cirkulacije i gašenje upale</font>
+<span>U prvih 30–60 minuta nakon nanošenja Ling Zhi (reishi) i Yin Yang Huo prolaze kroz kožu i ponovo otvaraju mikrocirkulaciju oko zglobne čahure. Upala se povlači na ćelijskom nivou, u svom izvoru — ne samo signal, nego samo žarište.</span>
+</li>
+<li>
+<font>Obnova zglobne hrskavice</font>
+<span>Ikariini iz Yin Yang Huoa i lignani iz Du Zhonga aktiviraju hondrocite — ćelije koje proizvode novo hrskavično tkivo. Klinički efekat postaje vidljiv nakon 3–5 dana redovne upotrebe.</span>
+</li>
+<li>
+<font>Obnova zglobne tečnosti i „podmazivanje" zgloba</font>
+<span>Gu Sui Bu — biljka koja se u Yunnanu zove „oživljivač kostiju" — ponovo pokreće proizvodnju zglobne tečnosti, prirodnog „ulja" zgloba. Kosti prestaju trljati jedna o drugu; pokret se vraća, postaje tečan, bez škripanja.</span>
+</li>
+<li>
+<font>Jačanje strukture i dugoročna zaštita</font>
+<span>Sang Ji Sheng i Ren Shen jačaju ligamente, tetive i tkiva oko zgloba. Nakon 30–60 dana upotrebe zglobovi stiču trajnu zaštitu koja traje mjesecima nakon završetka kure.</span>
+</li>
+</ol>
+</div>
+</div>
+
+<h2>
+„Rezultati sarajevskih istraživanja iznenadili su čak i moje evropske kolege"
+<span>Kliničko ispitivanje na 2340 osoba starosti 45–86 godina, u koordinaciji Sarajevskog instituta za biomedicinska istraživanja</span>
+</h2>
+
+<p><b>Dr. Li Wei:</b></p>
+<p>
+— Ispitivanje smo proširili na cijelu Bosnu i Hercegovinu, s 2340 osoba — Sarajevo, okolina Sarajeva, Banja Luka, Tuzla, Zenica, Mostar, Bihać, Doboj. Za sve probleme sa zglobovima, u svim grupama od 45 do 86 godina. Rezultati su nadmašili čak i ono što sam vidio u Yunnanu — možda zato što standardizovana evropska formula ima tačne doze; u usmenoj tradiciji doze su varirale od šolje do šolje.
+</p>
+
+<div class="table-block">
+<h1 class="title_h1">
+Rezultati kliničkog ispitivanja kreme „Nautubone" — kontrolna grupa: 2340 osoba, 45–86 godina
+</h1>
+<table class="table">
+<tbody>
+<tr>
+<td class="one">Potpuni nestanak bola u koljenima</td>
+<td class="two">96,2%</td>
+</tr>
+<tr>
+<td class="one">Nestanak bola u krstima i jutarnje ukočenosti</td>
+<td class="two">94,7%</td>
+</tr>
+<tr>
+<td class="one">Artroza I–II stepena (potpuni povratak pokretljivosti)</td>
+<td class="two">98,1%</td>
+</tr>
+<tr>
+<td class="one">Artroza III stepena (značajno poboljšanje)</td>
+<td class="two">87,3%</td>
+</tr>
+<tr>
+<td class="one">Koksartroza (bol u kuku)</td>
+<td class="two">91,5%</td>
+</tr>
+<tr>
+<td class="one">Diskus hernija (smanjenje bola i trnjenja)</td>
+<td class="two">89,4%</td>
+</tr>
+<tr>
+<td class="one">Reumatoidni artritis (prsti ruku)</td>
+<td class="two">93,8%</td>
+</tr>
+<tr>
+<td class="one">Potpuni povratak pokretljivosti zglobova</td>
+<td class="two">95,6%</td>
+</tr>
+<tr>
+<td class="one">Nestanak oticanja i noćnih grčeva</td>
+<td class="two">97,0%</td>
+</tr>
+<tr>
+<td class="one">Hodanje bez ortopedskih pomagala</td>
+<td class="two">94,3%</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2>
+„Nautubone ne liječi samo bol — ponovo izgrađuje cijeli zglob iznutra"
+<span>Svako stariji od 45 godina ko osjeti prve simptome može spriječiti katastrofu prije nego što bude prekasno.</span>
+</h2>
+
+<p><b>Dr. Li Wei:</b></p>
+
+<p>
+— Minimalno trajanje upotrebe je 30 dana. Kod teške artroze, koksartroze ili diskus hernije može biti potrebno 2–3 mjeseca. Ali u svakom slučaju — bez ijednog zabilježenog izuzetka — primjećuje se smanjenje bola, obnova hrskavice i povratak pokretljivosti.
+</p>
+
+<p>
+<b class="red-txt">
+Tokom dvije godine u Bosni i Hercegovini vidio sam osamdesetogodišnjake koji su ponovo prohodali. Ruke koje više nisu mogle držati šolju kako ponovo podižu kašiku. Pogrbljena leđa kako se ispravljaju. I svaki put — suze radosnice ljudi koje je sistem zaboravio.
+</b>
+</p>
+
+<center>
+<p><b>
+Zahvaljujući formuli dr. Li Weija, više od 12.000 građana BiH ponovo je povratilo pokretljivost zglobova.
+</b></p>
+</center>
+
+<div id="overlay" style="display:none;opacity:0"></div>
+<div id="popup3" style="display:none;opacity:0;transform:translate(-50%,-50%) scale(0.8)"></div>
+
+<h2>
+Zašto Nautubone nema u apotekama? I kako ga nabaviti?
+</h2>
+
+<p><b>Dr. Li Wei:</b></p>
+
+<p>Proizvodnja Nautubonea je zanatska i ovisi o berbi u planinama Yunnana — glavne biljke (Gu Sui Bu, Dong Chong Xia Cao) ne mogu se uzgajati u industrijskim razmjerama. Sarajevski institut svako tromjesečje proizvodi ograničenu količinu. Ne možemo zadovoljiti cjelokupnu potražnju Evrope.</p>
+
+<p>Da bi se Nautubone našao u apotekama u Bosni i Hercegovini, potrebno je najmanje 2–3 godine. Do tada se proizvod prodaje samo na internetu, tokom programa podrške koji se organizuju dva puta godišnje. U tim programima <font class="red-txt">popusti mogu ići do 50%</font> — a to je od životne važnosti za bosanske penzionere zbog kojih smo formulu i donijeli u Evropu.</p>
+
+<p>
+Molim vas: NE PROPUSTITE PROGRAM PODRŠKE. Ne samo zbog sebe — možda i zbog vaših roditelja, djedova, nana i bližnjih koji tiho pate. U mom selu je sramota ostaviti starca samog s njegovom boli. Budite vi taj ko će odbiti tu sramotu.
+</p>
+
+<p class="red-txt"><b>Za narudžbu koristite formular ispod.</b></p>
+
+<h2>
+Posljednja prilika ove godine da nabavite Nautubone — za sebe ili za bližnjeg koji tiho pati
+</h2>
+
+<img alt="Nautubone" src="https://static.joxi.pro/1785314116255-6d781ca4-bfad-4e4b-87f3-b6e8e5237b5b.jpg"
+style="margin:0 auto;display:block;max-width:500px;width:100%;margin-top:26px;margin-bottom:22px">
+
+<p><b>Dr. Li Wei:</b></p>
+
+<p>
+— Zajedno sa Institutom uspjeli smo izdvojiti 20.000 paketa posebno za čitaoce ovog portala. Svako stariji od 40 godina ko živi u Bosni i Hercegovini može dobiti <font class="red-txt">popust do 50%</font>, ali program se završava: <span>
+<script>dtime_nums(0, true)</script>
+</span>.
+</p>
+
+<p>Ne čekajte trenutak kada se više nećete moći popeti uz stepenice. Dok koljena potpuno ne popuste. Nautubone ima kumulativno djelovanje — jedna kura godišnje dovoljna je kao preventiva.</p>
+
+<p>Upišite svoje ime i broj telefona. Savjetnik Sarajevskog instituta će vas nazvati, odabrati program prema vašem stanju i u roku od 2–3 radna dana dostaviti paket kurirom ili poštom direktno na vašu adresu.</p>
+
+<p><b>S poštovanjem — Dr. Li Wei. Brinite o svojim bližnjima. Ponekad im je potrebno samo da znaju da nisu zaboravljeni.</b></p>
+
+<p class="pachino-ramka">
+<span class="ramka-title">Ažuriranje: <span>
+<script>dtime_nums(-3, true)</script>
+</span>:</span>
+Zbog izuzetnog interesa i velikog medijskog odjeka zalihe se mogu potrošiti ranije nego što se očekuje! Danas —
+<font><span>
+<script>dtime_nums(1, true)</script>
+</span> — posljednji dan programa</font> ili dok se zalihe ne potroše.
+</p>
+
+<center><img src="images/product.png" style="max-width:200px;"></center><br>
+
+<center>
+<p class="noclose-cta red-txt">
+Pažnja! Ne zatvarajte i ne osvježavajte stranicu — paket Nautubonea rezervisan za vas biće ponuđen sljedećoj osobi!
+</p>
+<span class="pre-cta">
+Možete učestvovati u akciji — vaše mjesto je rezervisano:
+<span class="nowrap">Br. <font class="number-me"
+style="border-bottom:2px solid var(--color-danger);font-weight:700">19 974</font></span>
+</span>
+</center>
+
+<span id="form"></span>
+<span id="oneform"></span>
+<div class="pachinoform">
+<div class="pachinoform_title">
+<div class="pachinoform_title_logo">
+<img alt="" src="images/56d9b0017d1d_d58505c9.png">
+</div>
+<div class="pachinoform_title_text">
+<b>Zvanični formular za narudžbu</b>
+Br. <font class="number-me nowrap">19 974</font> / <font class="nowrap">20 000</font>
+</div>
+</div>
+<div class="pachinoform_order">
+<b>Da biste iskoristili popust od 50%</b>, upišite svoje ime i broj telefona u polja ispod i pritisnite dugme „NARUČI".
+</div>
+<div class="pachinoform_value">
+Dostupno:
+<span class="blc-pck">
+<strong class="pachinoform_value_current left-pack">33</strong>
+<strong class="pachinoform_value_total"> /1000</strong>
+</span>
+</div>
+<div class="pachinoform_price">
+<div class="pachinoform_price_old"><span class="price_old">158 KM</span></div>
+<div class="pachinoform_price_new"><span class="price_main">79 KM</span></div>
+</div>
+<form action="/order.php" method="post">
+<input type="hidden" name="fbpx" value="{fbpx}">
+<input type="hidden" name="utm_code" value="{subid}">
+<input type="hidden" name="cid" value="{campaign_id}">
+<input type="hidden" name="sid" value="3329">
+<input type="hidden" name="hash" value="{hash}">
+<input type="hidden" name="country" value="BA">
+<div class="name-input">
+<label for="name-input">Ime</label>
+<input autocomplete="name" id="name-input" name="name" placeholder="Vaše ime" required="" type="text"
+value="">
+</div>
+<div class="phone-input">
+<label for="phone-input">Broj telefona</label>
+<input autocomplete="tel" id="phone-input" maxlength="20" name="phone" pattern="^[\-+() 0-9]{8,20}$"
+placeholder="Vaš broj telefona" required="" type="tel" value="">
+</div>
+<button class="button-submit" type="submit">NARUČI ODMAH</button>
+</form>
+<div class="pachinoform_footer">
+✔️ Dostavu obavlja Sarajevski institut za biomedicinska istraživanja<br> direktno na vašu adresu
+<br>
+<img alt="" src="images/b0110a32ff2e_8322b1b5.png" style="width:auto">
+</div>
+</div>
+
+<div class="comments comments-fb" id="pluginComments">
+<div class="comments__header">
+<div class="comments__left-box">
+<p class="comments__header-title">KOMENTARI</p>
+</div>
+</div>
+
+<div class="comments__item-list">
+
+<div class="comments__item">
+<div class="comments__item-header">
+<img alt="" class="comments__item-avatar" loading="eager" src="images/7da17fc86c6c_2f1260d0.jpg">
+<div class="comments__item-info">
+<p class="comments__item-name">Amira Hodžić</p>
+<p class="startdate" daysago="8" format="day/month/year">
+<script>dtime_nums(-8, true)</script>
+</p>
+</div>
+</div>
+<div class="comments__item-body">
+<p class="comments__item-content">Plakala sam dok sam čitala ovaj tekst. Moja 76-godišnja majka živi sama u Mostaru i već dvije godine ne može sići niz stepenice. A ja sam u Njemačkoj. Jutros sam joj naručila Nautubone. Nadam se da će naslijeđe porodice Li stići i do moje majke.</p>
+</div>
+</div>
+
+<div id="first-comment">
+<div class="comments__item">
+<div class="comments__item-header">
+<img alt="" class="comments__item-avatar" loading="eager" src="images/8ba73d45c164_4ede289a.jpg">
+<div class="comments__item-info">
+<p class="comments__item-name">Fatima Begić</p>
+<p class="startdate" daysago="7" format="day/month/year">
+<script>dtime_nums(-7, true)</script>
+</p>
+</div>
+</div>
+<div class="comments__item-body">
+<p class="comments__item-content">Prošlog petka sam dobila Nautubone. Ujutro i navečer utrljavam ga u koljena i blago masiram. Nakon 5 dana — bol u koljenima nevjerovatno se smanjio, silazim niz stepenice bez držanja za ogradu! Iskreno sam u šoku. Jedan 30-godišnji Kinez promijenio mi je život.</p>
+</div>
+</div>
+</div>
+
+<div class="comments__item">
+<div class="comments__item-header">
+<img alt="" class="comments__item-avatar" loading="eager" src="images/fa7f61c1431c_7946ff6c.jpg">
+<div class="comments__item-info">
+<p class="comments__item-name">Šuhra Kovač</p>
+<p class="startdate" daysago="6" format="day/month/year">
+<script>dtime_nums(-6, true)</script>
+</p>
+</div>
+</div>
+<div class="comments__item-body">
+<p class="comments__item-content">Imam 69 godina. Krsta su me četiri godine uništavala — diskus hernija i upala išijasa. Protuupalni lijekovi uništili su mi želudac, imam potvrđen čir. Nakon 3 sedmice Nautubonea — bol je gotovo nestao. Sama idem na pijacu, sama kuham. Život se vratio. Hvala dr. Li i njegovom djedu.</p>
+</div>
+</div>
+
+<div class="comments__item">
+<div class="comments__item-header">
+<img alt="" class="comments__item-avatar" loading="eager" src="images/dcc5cfe80d60_5aa7f8f7.jpg">
+<div class="comments__item-info">
+<p class="comments__item-name">Ahmed Delić</p>
+<p class="startdate" daysago="5" format="day/month/year">
+<script>dtime_nums(-5, true)</script>
+</p>
+</div>
+</div>
+<div class="comments__item-body">
+<p class="comments__item-content">Radim 10 sati dnevno u uredu. Krsta i vrat su me izdali. Ljekar je rekao: „Ili dajte otkaz ili operacija." Odabrao sam Nautubone. Nakon 5 sedmica — od bola ni traga. A moje poštovanje dr. Liju — ostaviti svoj dom 8000 km iza sebe da bi pomogao strancima… to čovjeka iznova uči da pojam časti još uvijek postoji.</p>
+</div>
+</div>
+
+<div class="comments__item">
+<div class="comments__item-header">
+<img alt="" class="comments__item-avatar" loading="eager" src="images/bcbe20e0b5d2_b241da99.jpg">
+<div class="comments__item-info">
+<p class="comments__item-name">Hasan Šabić</p>
+<p class="startdate" daysago="5" format="day/month/year">
+<script>dtime_nums(-5, true)</script>
+</p>
+</div>
+</div>
+<div class="comments__item-body">
+<p class="comments__item-content">Naručio sam 3 paketa — za sebe (koljena), suprugu (ruke, artritis) i za punca koji živi sam na selu. Ne možemo ga često posjećivati, ali bar mu šaljemo ono što mu treba. Hvala za ovaj tekst — i za naslijeđe porodice Li.</p>
+</div>
+</div>
+
+<div class="comments__item">
+<div class="comments__item-header">
+<img alt="" class="comments__item-avatar" loading="eager" src="images/73d3a879cef9_4a9ce85c.jpg">
+<div class="comments__item-info">
+<p class="comments__item-name">Elma Kurtić</p>
+<p class="startdate" daysago="4" format="day/month/year">
+<script>dtime_nums(-4, true)</script>
+</p>
+</div>
+</div>
+<div class="comments__item-body">
+<p class="comments__item-content">Razmišljam da naručim za oca. Ima 78 godina, živi sam — koljena mu više ne rade. Zapustio se, sve manje priča telefonom. Može li Nautubone pomoći sa 78 godina?</p>
+</div>
+</div>
+
+<div class="comm-obert-reply">
+<div class="comments__item reply">
+<div class="comments__item-header">
+<!--<img alt="" class="comments__item-avatar" loading="eager" src="images/76deaf909b4e_ea30d07c.jpg">-->
+<div class="comments__item-info">
+<p class="comments__item-name">Ajša Arnaut</p>
+<p class="startdate" daysago="4" format="day/month/year">
+<script>dtime_nums(-4, true)</script>
+</p>
+</div>
+</div>
+<div class="comments__item-body">
+<p class="comments__item-content">Elma, moja majka ima 82 godine! Teška artroza na oba koljena, nije mogla ustati iz kreveta. Koristila je Nautubone 2 mjeseca — sada sama izlazi u baštu. Ne pretjerujem. Prošli mjesec kad sam je posjetila, dočekala me na vratima. Obje smo plakale. Naruči bez oklijevanja.</p>
+</div>
+</div>
+</div>
+
+<div class="comm-obert-reply">
+<div class="comments__item reply">
+<div class="comments__item-header">
+<img alt="" class="comments__item-avatar" loading="eager" src="images/66ebad51123a_206d5fba.png">
+<div class="comments__item-info">
+<p class="comments__item-name">Mustafa Delić</p>
+<p class="startdate" daysago="3" format="day/month/year">
+<script>dtime_nums(-3, true)</script>
+</p>
+</div>
+</div>
+<div class="comments__item-body">
+<p class="comments__item-content">Elma, naruči mirne duše. Ja sam sa 78 godina bio vrlo blizu invalidskih kolica — koksartroza na oba kuka. Nautubone me za 2 mjeseca podigao na noge. Doslovno. I tvoj otac treba znati da neko misli na njega.</p>
+</div>
+</div>
+</div>
+
+<div class="comments__item">
+<div class="comments__item-header">
+<img alt="" class="comments__item-avatar" loading="eager" src="images/d61700bc0961_28c03d39.jpg">
+<div class="comments__item-info">
+<p class="comments__item-name">Hajrija Osmanović</p>
+<p class="startdate" daysago="3" format="day/month/year">
+<script>dtime_nums(-3, true)</script>
+</p>
+</div>
+</div>
+<div class="comments__item-body">
+<p class="comments__item-content">Koristim sedmicu dana — za koljena i krsta. Ujutro više nisam „kao drvo". Mogu se saginjati i ustajati bez „jao jao". Naručila sam i za komšinicu od 73 godine. Dr. Li — čovjek velikog srca, to se vidi.</p>
+</div>
+</div>
+
+<div class="comments__item">
+<div class="comments__item-header">
+<img alt="" class="comments__item-avatar" loading="eager" src="images/7db2eed8e880_6ecfd92a.jpg">
+<div class="comments__item-info">
+<p class="comments__item-name">Zejna Alić</p>
+<p class="startdate" daysago="2" format="day/month/year">
+<script>dtime_nums(-2, true)</script>
+</p>
+</div>
+</div>
+<div class="comments__item-body">
+<p class="comments__item-content">Sa 68 godina sam mislila da nikad više neću moći raditi u bašti iza kuće. Koljena i krsta su me paralisali. Nautubone je sve promijenio — nakon 4 sedmice sama sam prekopala prvu lijehu ove godine. A priča dr. Lija me duboko dirnula. Ko bi rekao da će spas doći baš iz Kine?</p>
+</div>
+</div>
+
+<div class="comments__item">
+<div class="comments__item-header">
+<img alt="" class="comments__item-avatar" loading="eager" src="images/a49c7ec0724d_6f186c1c.jpg">
+<div class="comments__item-info">
+<p class="comments__item-name">Rešad Kurtić</p>
+<p class="startdate" daysago="2" format="day/month/year">
+<script>dtime_nums(-2, true)</script>
+</p>
+</div>
+</div>
+<div class="comments__item-body">
+<p class="comments__item-content">Imam 82 godine. Prošle godine nisam mogao sam ni do toaleta. Djeca su spominjala starački dom. Bez mnogo nade probao sam Nautubone. I djeluje! Sam hodam, sam se oblačim. Djeca više ne spominju dom. Bog da nagradi onog kineskog mladića.</p>
+</div>
+</div>
+
+<div class="comments__item">
+<div class="comments__item-header">
+<img alt="" class="comments__item-avatar" loading="eager" src="images/7099c502f996_b89c4cc9.jpg">
+<div class="comments__item-info">
+<p class="comments__item-name">Kemal Pašić</p>
+<p class="startdate" daysago="1" format="day/month/year">
+<script>dtime_nums(-1, true)</script>
+</p>
+</div>
+</div>
+<div class="comments__item-body">
+<p class="comments__item-content">Supruga više nije mogla sići niz stepenice. Držala se za zid i plakala. Naručio sam Nautubone s popustom. Nakon 4 sedmice — jučer je sama otišla na pijacu i vratila se s cvijećem. S cvijećem! Od sveg srca zahvaljujemo dr. Liju.</p>
+</div>
+</div>
+
+<div class="comments__item">
+<div class="comments__item-header">
+<img alt="" class="comments__item-avatar" loading="eager" src="images/47a8cb9cf088_09555b8e.jpg">
+<div class="comments__item-info">
+<p class="comments__item-name">Esma Hadžić</p>
+<p class="startdate" daysago="1" format="day/month/year">
+<script>dtime_nums(-1, true)</script>
+</p>
+</div>
+</div>
+<div class="comments__item-body">
+<p class="comments__item-content">Naručila sam 4 paketa — majci, ocu i 2 za sebe (upala zglobova prstiju, nisam više mogla tipkati po tastaturi). Priče iz teksta su me slomile. Ovo sam odavno trebala uraditi. Sada više nemam izgovora.</p>
+</div>
+</div>
+
+<div class="comments__item">
+<div class="comments__item-header">
+<img alt="" class="comments__item-avatar" loading="eager" src="images/f021e0a36f8b_7c282874.jpg">
+<div class="comments__item-info">
+<p class="comments__item-name">Selma Ajdin</p>
+<p class="nowdate" daysago="0" format="day/month/year">
+<script>dtime_nums(0, true)</script>
+</p>
+</div>
+</div>
+<div class="comments__item-body">
+<p class="comments__item-content">Nautubone je stigao — kurir ga je donio za 2 dana! Odmah nakon prve upotrebe namazala sam i majci koja živi sama u Banjoj Luci. Iz sveg srca se nadam. Ovaj tekst šaljem i rodbini.</p>
+</div>
+</div>
+
+<div class="comments__item">
+<div class="comments__item-header">
+<img alt="" class="comments__item-avatar" loading="eager" src="images/d770c7a4cbdf_467ee117.jpg">
+<div class="comments__item-info">
+<p class="comments__item-name">Murat Karić</p>
+<p class="nowdate" daysago="0" format="day/month/year">
+<script>dtime_nums(0, true)</script>
+</p>
+</div>
+</div>
+<div class="comments__item-body">
+<p class="comments__item-content">Tražio sam Nautubone u apoteci — još ga nema. Objasnili su da se proizvodi zanatski u Sarajevu od sirovine iz Yunnana. Nadam se da još ima zaliha. Djedu hitno treba — ima 81 godinu i više ne može hodati.</p>
+</div>
+</div>
+
+<div class="custom-commetns-container"></div>
+
+<a href="#" style="text-decoration: none;">
+<div class="form-container">
+<form class="custom-form" id="custom-form">
+<div class="custom-form__top-field">
+<div class="custom-form__ava-block">
+<input disabled class="custom-form__ava-input sf-hidden" id="avatar" name="avatar" type="file"
+value="">
+<label class="custom-form__ava-label"><span class="custom-form__ava-label_red-text">*</span>Dodaj avatar</label>
+</div>
+<input disabled class="custom-form__name" placeholder="Vaše ime" required="" type="text" value="">
+</div>
+<textarea disabled class="custom-form__message" placeholder="Vaš komentar" required=""></textarea>
+<div class="custom-form__bottom-field">
+<div class="custom-form__photo-block">
+<input disabled class="custom-form__photo-input sf-hidden" id="photo" type="file" value="">
+<label class="custom-form__photo-label" for="photo">Dodaj fotografiju</label>
+</div>
+<button disabled class="custom-form__btn">POŠALJI</button>
+</div>
+</form>
+</div>
+</a>
+
+</div>
+</div>
+
+</main>
+
+<div class="trust-strip">
+<div class="trust-item"><span class="trust-item-icon">❦</span> 100% prirodna formula</div>
+<div class="trust-item"><span class="trust-item-icon">✚</span> 7 generacija · Yunnan</div>
+<div class="trust-item"><span class="trust-item-icon">◈</span> Standardizacija u Sarajevu</div>
+<div class="trust-item"><span class="trust-item-icon">✈</span> Dostava za 2–3 dana</div>
+<div class="trust-item"><span class="trust-item-icon">✓</span> Bez recepta</div>
+</div>
+
+<footer class="clinical-footer">
+© Evropska medicinska kronika — uredničko istraživanje ·
+<script>dtime_nums(0, true)</script><br>
+Navedene informacije su informativnog karaktera i ne zamjenjuju individualnu posjetu ljekaru.<br>
+Formula Nautubone® proizvodi se u Sarajevskom institutu za biomedicinska istraživanja prema tradicionalnom receptu porodice Li iz Yunnana.
+</footer>
+
+<div class="ffl ffl__anim sf-hidden" data-name="div-gc0zvidej" style="display:block"></div>
+
+<script async>
+const LAZY = document.querySelectorAll('img');
+for (let i = 0; i < LAZY.length; i++) { LAZY[i].setAttribute('loading', 'lazy'); }
+</script>
+
+<script>
+$("a").on("touchend, click", function (e) {
+e.preventDefault();
+$('body,html').animate({ scrollTop: $('#oneform').offset().top }, 400);
+});
+</script>
+
+<script>
+$('[name="name"]').on("input", function () {
+var val = $(this).val();
+
+var cleaned = val
+.replace(/[^\p{L}\s]/gu, "")
+.replace(/^\s+/, "")
+.replace(/\s\s+/, " ");
+
+var parts = cleaned.split(" ");
+if (parts.length > 2) {
+cleaned = parts[0] + " " + parts[1];
+}
+
+$(this).val(cleaned);
+});
+
+$('[name="name"]').on("change blur", function () {
+$(this).val($(this).val().trim());
+});
+
+$('[name="phone"]').on("input change", function (e) {
+var val = $(this).val();
+$(this).val(val.replace(/\D/g, ""));
+$(e.currentTarget).attr("pattern", "[0-9]{6,}");
+});
+</script>
+
+<p style="opacity: 0;">{_box}</p>
+</body>
+
+</html>
