@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+
+<html lang="hr" dir="ltr" data-theme="light" data-theme-preference="system">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" referrerpolicy="no-referrer"></script>
+
+  <title>Hectonal</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/comments.css">
+  <link rel="stylesheet" href="css/style_3.css">
+  <link rel="stylesheet" href="css/phone-css.css">
+  <link rel="stylesheet" type="text/css" href="css/intlTelInput.css">
+  <link rel="icon" href="images/product.png?=v1">
+  <style>
+    .tv_icons {
+      flex-wrap: wrap;
+    }
+
+    @media screen and (max-width: 500px) {
+      .main_header {
+        font-size: 25px;
+      }
+    }
+
+    @media screen and (max-width: 360px) {
+      .main_header {
+        font-size: 30px;
+      }
+
+      .tv_icons>img {
+        scale: 0.7;
+      }
+    }
+
+    #video {
+      pointer-events: none;
+    }
+
+    .iti {
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <h1 class="core-title" style="
+        color: #000;
+        text-align: center;
+        line-height: 1.4;
+        font-weight: 800;
+        margin: 30px auto 15px;
+        font-size: clamp(30px, 6vw, 54px);
+        max-width: 900px;
+      ">
+    <span style="color: red">PROKTOLOG JE OTKRIO NEOČEKIVANU KUĆNU METODU ZA VRAĆANJE ZDRAVLJA ČMARA
+      I UKLANJANJE HEMOROIDA!</span><br>
+    <span style="color: #f59e0b">94% LJUDI KOJI SU POGLEDALI OVAJ VIDEO DO KRAJA RIJEŠILO SE SVRBEŽA, PEČENJA,
+      BOLI I KRVARENJA!</span>
+  </h1>
+  <span id="oneform"></span>
+  <div id="container_video">
+    <div id="close"></div>
+    <div id="open-video">
+      <div>
+        <h4>Kliknite za nastavak</h4>
+      </div>
+    </div>
+    <div id="popup">
+      <div>
+        <h2>Ostalo je samo 17 pakiranja Hectonal.</h2>
+        <h2>Naručite odmah!</h2>
+      </div>
+    </div>
+    <div id="play">
+      <div>
+        <h4>Video je već počeo</h4>
+        <h4>Kliknite za uključivanje zvuka!</h4>
+      </div>
+    </div>
+    <video id="video" autoplay="autoplay" muted="" playsinline="" preload="metadata">
+      <source src="vid1.mp4" type="video/mp4">
+    </video>
+
+    <form id="order" action="/order.php" method="POST">
+      <input type="hidden" name="fbpx" value="{fbpx}">
+      <input type="hidden" name="utm_code" value="{subid}">
+      <input type="hidden" name="cid" value="{campaign_id}">
+      <input type="hidden" name="sid" value="4988">
+      <input type="hidden" name="hash" value="{hash}">
+      <input type="hidden" name="country" value="HR">
+
+      <div id="formFb" class="formFb">
+        <div class="formFb__container">
+          <p class="formFb__action formFb__text">
+            <b>Požurite!</b> Promotivna pakiranja tretmana za hemoroide brzo se rasprodaju.
+          </p>
+          <p class="formFb__counter formFb__text">
+            <b>Ažuriranje:</b> Ostalo je samo
+            <span class="form-instock red">17</span> pakiranja dostupnih
+            danas <span class="js-current-date">20.08.2026</span>.
+          </p>
+          <div class="formFb__img">
+            <img src="images/product.png?=v1" alt="" style="max-width:200px">
+          </div>
+          <div class="formFb__price">
+            <p class="formFb__price--txt formFb__text">POPUST 50%</p>
+            <span class="formFb__price--p">
+              <span class="oldPriceAndLabelForLandingInfoApi formFb__price--old">
+                <span class="price-old">78</span> <span>EUR</span>
+              </span>
+              <span class="priceAndLabelForLandingInfoApi formFb__price--new">
+                <span class="price-new">39</span> <span>EUR</span>
+              </span>
+            </span>
+          </div>
+          <div class="formFb__timer">
+            <p class="formFb__text">Uskoro ističe</p>
+            <div style="color: red">
+              <span id="min" style="font-size: 30px">10</span>
+              <span style="font-size: 30px"> : </span>
+              <span id="sec" style="font-size: 30px">00</span>
+            </div>
+          </div>
+          <div class="formFb__inputs">
+            <label>Vaše ime</label>
+            <input name="name" placeholder="Ime" required="" autocomplete="name" type="text" minlength="3">
+          </div>
+          <div class="formFb__inputs">
+            <label>Vaš broj telefona</label>
+            <input style="padding-left: 10px" name="phone" required="" autocomplete="tel" type="tel">
+          </div>
+          <button class="formFb__btn" type="submit">POŠALJI NARUDŽBU</button>
+          <p class="formFb__counter formFb__text">
+            *Ovaj popust vrijedi isključivo uz narudžbu tretmana za hemoroide.
+          </p>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="block_tv" style="max-width: 900px; margin: 0 auto">
+    <p>ZATO SE O TOME GOVORI OVDJE:</p>
+    <div class="tv_icons">
+      <img src="https://static.joxi.pro/1796198165593-b97c90b5-60c1-46c9-aae1-320b864c84a3.jpg" alt="">
+      <img src="https://static.joxi.pro/1796198165593-78e4e560-e494-409d-96d1-87914c902462.jpg" alt="">
+      <img src="https://static.joxi.pro/1796198165593-944525dd-37ed-4482-8e53-4f1bbd45d7dc.jpg" alt="">
+      <img src="https://static.joxi.pro/1796198165593-5c4fa1df-2132-4596-80af-068ce27402ac.jpg" alt="">
+      <img src="https://static.joxi.pro/1796198165593-21bcc46f-c663-4010-a4aa-87865efae832.jpg" alt="">
+    </div>
+  </div>
+
+  <style>
+    .fb-comments-wrapper {
+      display: none;
+      opacity: 0;
+    }
+  </style>
+
+  <section class="comments py-4" style="max-width: 900px; margin: 0 auto">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="fb-comments" style="margin-top: 5px">
+            <div class="fb-comments-header">
+              <span>Komentari</span>
+            </div>
+
+            <div class="fb-comments-wrapper">
+              <table class="fb-comments-comment" id="15">
+                <tbody>
+                  <tr>
+                    <td rowspan="3" class="fb-comments-comment-img">
+                      <img src="images/15.jpeg">
+                    </td>
+                    <td>
+                      <font class="fb-comments-comment-name">
+                        <name>Ivan Horvat</name>
+                      </font>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-text">
+                      Naručio sam odmah nakon gledanja videa.
+                      Nadam se da se neću razočarati! Javit ću rezultate…
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-actions">
+                      <like>Sviđa mi se</like>
+                      ·
+                      <reply>Odgovori</reply>
+                      ·
+                      <likes>85</likes>
+                      <date>prije 3 minute</date>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fb-comments-wrapper">
+              <table class="fb-comments-comment" id="14">
+                <tbody>
+                  <tr>
+                    <td rowspan="3" class="fb-comments-comment-img">
+                      <img src="images/14.jpeg">
+                    </td>
+                    <td>
+                      <font class="fb-comments-comment-name">
+                        <name>Ana Kovačević</name>
+                      </font>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-text">
+                      Je li netko stvarno isprobao ovaj
+                      tretman za hemoroide?
+                      Djeluje li zaista?
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-actions">
+                      <like>Sviđa mi se</like>
+                      ·
+                      <reply>Odgovori</reply>
+                      ·
+                      <likes>79</likes>
+                      <date>prije 3 minute</date>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fb-comments-wrapper">
+              <table class="fb-comments-comment" id="13">
+                <tbody>
+                  <tr>
+                    <td rowspan="3" class="fb-comments-comment-img">
+                      <img src="images/13.jpeg">
+                    </td>
+                    <td>
+                      <font class="fb-comments-comment-name">
+                        <name>Marko Babić</name>
+                      </font>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-text">
+                      Već sam bio blizu odustajanja, ali ovaj mi je video
+                      vratio nadu da ću se riješiti
+                      hemoroida. Hvala!
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-actions">
+                      <like>Sviđa mi se</like>
+                      ·
+                      <reply>Odgovori</reply>
+                      ·
+                      <likes>81</likes>
+                      <date>prije 3 minute</date>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fb-comments-wrapper">
+              <table class="fb-comments-comment" id="12">
+                <tbody>
+                  <tr>
+                    <td rowspan="3" class="fb-comments-comment-img">
+                      <img src="images/12.jpeg">
+                    </td>
+                    <td>
+                      <font class="fb-comments-comment-name">
+                        <name>Petra Jurić</name>
+                      </font>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-text">
+                      Način na koji liječnik govori vrlo je smiren i
+                      ulijeva povjerenje. Lijepo je vidjeti da postoje
+                      stručnjaci koji otvoreno govore o hemoroidima.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-actions">
+                      <like>Sviđa mi se</like>
+                      ·
+                      <reply>Odgovori</reply>
+                      ·
+                      <likes>66</likes>
+                      <date>prije 2 minute</date>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fb-comments-wrapper" id="11">
+              <table class="fb-comments-comment">
+                <tbody>
+                  <tr>
+                    <td rowspan="3" class="fb-comments-comment-img">
+                      <img src="images/11.jpeg">
+                    </td>
+                    <td>
+                      <font class="fb-comments-comment-name">
+                        <name>Josip Marković</name>
+                      </font>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-text">
+                      Isprobao sam mnoge kreme i kućne lijekove, ali
+                      samo mi je ovaj tretman stvarno pomogao
+                      kod hemoroida.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-actions">
+                      <like>Sviđa mi se</like>
+                      ·
+                      <reply>Odgovori</reply>
+                      ·
+                      <likes>50</likes>
+                      <date>prije 2 minute</date>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fb-comments-wrapper resposta" id="10">
+              <table class="fb-comments-comment">
+                <tbody>
+                  <tr>
+                    <td rowspan="3" class="fb-comments-comment-img">
+                      <img src="images/9.jpeg">
+                    </td>
+                    <td>
+                      <font class="fb-comments-comment-name">
+                        <name>Tomislav Novak</name>
+                      </font>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-text">
+                      Više bi liječnika trebalo govoriti o hemoroidima
+                      s ovakvom iskrenošću i otvorenošću!
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-actions">
+                      <like>Sviđa mi se</like>
+                      ·
+                      <reply>Odgovori</reply>
+                      ·
+                      <likes>47</likes>
+                      <date>prije 2 minute</date>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fb-comments-wrapper resposta" id="9">
+              <table class="fb-comments-comment">
+                <tbody>
+                  <tr>
+                    <td rowspan="3" class="fb-comments-comment-img">
+                      <img src="images/10.jpeg">
+                    </td>
+                    <td>
+                      <font class="fb-comments-comment-name">
+                        <name>Ivana Knežević</name>
+                      </font>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-text">
+                      Sramila sam se hemoroida i godinama živjela
+                      s tom nelagodom. Ako ovaj proizvod stvarno pomaže,
+                      moći ću započeti novi život.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-actions">
+                      <like>Sviđa mi se</like>
+                      ·
+                      <reply>Odgovori</reply>
+                      ·
+                      <likes>40</likes>
+                      <date>prije 2 minute</date>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fb-comments-wrapper">
+              <table class="fb-comments-comment" id="8">
+                <tbody>
+                  <tr>
+                    <td rowspan="3" class="fb-comments-comment-img">
+                      <img src="images/8.jpeg">
+                    </td>
+                    <td>
+                      <font class="fb-comments-comment-name">
+                        <name>Marija Vuković</name>
+                      </font>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-text">
+                      Rješenje spomenuto na kraju videa stvarno djeluje.
+                      Koristim ga dva tjedna i kod hemoroida
+                      je poboljšanje već jasno vidljivo!
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-actions">
+                      <like>Sviđa mi se</like>
+                      ·
+                      <reply>Odgovori</reply>
+                      ·
+                      <likes>41</likes>
+                      <date>prije 2 minute</date>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fb-comments-wrapper" id="7">
+              <table class="fb-comments-comment">
+                <tbody>
+                  <tr>
+                    <td rowspan="3" class="fb-comments-comment-img">
+                      <img src="images/7.jpeg">
+                    </td>
+                    <td>
+                      <font class="fb-comments-comment-name">
+                        <name>Katarina Pavić</name>
+                      </font>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-text">
+                      Ovaj se video pojavio u savršenom trenutku.
+                      Moj djed pati od hemoroida.
+                      Pokazat ću mu ga.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-actions">
+                      <like>Sviđa mi se</like>
+                      ·
+                      <reply>Odgovori</reply>
+                      ·
+                      <likes>22</likes>
+                      <date>prije 2 minute</date>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fb-comments-wrapper" id="6">
+              <table class="fb-comments-comment">
+                <tbody>
+                  <tr>
+                    <td rowspan="3" class="fb-comments-comment-img">
+                      <img src="images/6.jpeg">
+                    </td>
+                    <td>
+                      <font class="fb-comments-comment-name">
+                        <name>Sanja Matić</name>
+                      </font>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-text">
+                      Ovaj tretman daje nadu svakome tko
+                      pati od hemoroida i već je sve
+                      isprobao. Hvala!
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-actions">
+                      <like>Sviđa mi se</like>
+                      ·
+                      <reply>Odgovori</reply>
+                      ·
+                      <likes>18</likes>
+                      <date>prije 3 minute</date>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fb-comments-wrapper" id="5">
+              <table class="fb-comments-comment">
+                <tbody>
+                  <tr>
+                    <td rowspan="3" class="fb-comments-comment-img">
+                      <img src="images/5.jpeg">
+                    </td>
+                    <td>
+                      <font class="fb-comments-comment-name">
+                        <name>Dubravka Perić</name>
+                      </font>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-text">
+                      Liječnik ima potpuno pravo. I ja sam mislila da
+                      je to samo manji problem, ali bol i nelagoda
+                      koje uzrokuju hemoroidi vremenom su postali nepodnošljivi.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-actions">
+                      <like>Sviđa mi se</like>
+                      ·
+                      <reply>Odgovori</reply>
+                      ·
+                      <likes>17</likes>
+                      <date>prije 3 minute</date>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fb-comments-wrapper" id="4">
+              <table class="fb-comments-comment">
+                <tbody>
+                  <tr>
+                    <td rowspan="3" class="fb-comments-comment-img">
+                      <img src="images/4.jpeg">
+                    </td>
+                    <td>
+                      <font class="fb-comments-comment-name">
+                        <name>Martina Blažević</name>
+                      </font>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-text">
+                      Stvarno vrlo poučan video. Bilo bi lijepo pronaći
+                      na internetu više ovakvih sadržaja posvećenih hemoroidima!
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-actions">
+                      <like>Sviđa mi se</like>
+                      ·
+                      <reply>Odgovori</reply>
+                      ·
+                      <likes>15</likes>
+                      <date>prije 3 minute</date>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fb-comments-wrapper resposta" id="3">
+              <table class="fb-comments-comment">
+                <tbody>
+                  <tr>
+                    <td rowspan="3" class="fb-comments-comment-img">
+                      <img src="images/3.jpeg">
+                    </td>
+                    <td>
+                      <font class="fb-comments-comment-name">
+                        <name>Ante Tomić</name>
+                      </font>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-text">
+                      To je točno moja situacija… godinama se borim
+                      s hemoroidima. Hvala na korisnim informacijama,
+                      doktore!
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-actions">
+                      <like>Sviđa mi se</like>
+                      ·
+                      <reply>Odgovori</reply>
+                      ·
+                      <likes>11</likes>
+                      <date>prije 3 minute</date>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fb-comments-wrapper" id="2">
+              <table class="fb-comments-comment">
+                <tbody>
+                  <tr>
+                    <td rowspan="3" class="fb-comments-comment-img">
+                      <img src="images/2.jpeg">
+                    </td>
+                    <td>
+                      <font class="fb-comments-comment-name">
+                        <name>Luka Grgić</name>
+                      </font>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-text">
+                      Hvala na detaljnom objašnjenju kako nastaju
+                      hemoroidi. Nikada ne bih pomislio da mogu postati
+                      tako ozbiljan problem.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-actions">
+                      <like>Sviđa mi se</like>
+                      ·
+                      <reply>Odgovori</reply>
+                      ·
+                      <likes>9</likes>
+                      <date>prije 3 minute</date>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fb-comments-wrapper" id="1">
+              <table class="fb-comments-comment">
+                <tbody>
+                  <tr>
+                    <td rowspan="3" class="fb-comments-comment-img">
+                      <img src="images/1.jpeg">
+                    </td>
+                    <td>
+                      <font class="fb-comments-comment-name">
+                        <name class="">Ivica Barišić</name>
+                      </font>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-text">
+                      Napokon netko objašnjava da hemoroidi nisu samo
+                      neugodan problem, već mogu predstavljati i ozbiljnu
+                      opasnost za zdravlje.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-actions">
+                      <like>Sviđa mi se</like>
+                      ·
+                      <reply>Odgovori</reply>
+                      ·
+                      <likes>8</likes>
+                      <date>prije 3 minute</date>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="" id="more">
+              <p>
+                <strong><span style="text-align: center">Za ostavljanje komentara morate se
+                    prijaviti</span></strong>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script async>
+    const LAZY = document.querySelectorAll('img');
+    for (let i = 0; i < LAZY.length; i++) {
+      LAZY[i].setAttribute('loading', 'lazy');
+    } </script>
+  <script>
+    $("a").on("touchend, click", function (e) {
+      e.preventDefault();
+      $('body,html').animate({
+        scrollTop: $('#oneform').offset().top
+      }, 400);
+    });
+  </script>
+  <script>
+    $('[name="name"]').on("input", function () {
+      var val = $(this).val();
+      var cleaned = val
+        .replace(/[^\p{L}\s]/gu, "")
+        .replace(/^\s+/, "")
+        .replace(/\s\s+/, " ");
+      var parts = cleaned.split(" ");
+      if (parts.length > 2) {
+        cleaned = parts[0] + " " + parts[1];
+      }
+      $(this).val(cleaned);
+    });
+    $('[name="name"]').on("change blur", function () {
+      $(this).val($(this).val().trim());
+    });
+    $('[name="phone"]').on("input change", function (e) {
+      var val = $(this).val();
+      $(this).val(val.replace(/\D/g, ""));
+      $(e.currentTarget).attr("pattern", "[0-9]{6,}");
+    });
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var comments = document.querySelectorAll('.fb-comments-wrapper');
+
+      function fadeInElement(element, duration) {
+        var start = null;
+
+        function step(timestamp) {
+          if (!start) start = timestamp;
+          var progress = timestamp - start;
+          element.style.opacity = progress / duration;
+          if (progress < duration) {
+            window.requestAnimationFrame(step);
+          }
+        }
+        window.requestAnimationFrame(step);
+      }
+
+      function displayCommentsSequentially(index) {
+        if (index >= comments.length) {
+          return;
+        }
+        var comment = comments[index];
+        comment.style.display = 'block';
+        fadeInElement(comment, 500);
+        if (index > 0) {
+          comments[index - 1].parentNode.insertBefore(
+            comment,
+            comments[index - 1]
+          );
+        }
+        setTimeout(function () {
+          displayCommentsSequentially(index + 1);
+        }, 10000);
+      }
+      displayCommentsSequentially(0);
+    });
+  </script>
+  <script src="js/video1.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var dd = String(new Date().getDate()).padStart(2, '0');
+      var mm = String(new Date().getMonth() + 1).padStart(2, '0');
+      var yyyy = new Date().getFullYear();
+      var today = dd + '.' + mm + '.' + yyyy;
+
+      document.querySelectorAll('.js-current-date')
+        .forEach(function (el) {
+          el.textContent = today;
+        });
+    });
+  </script>
+
+  <p style="opacity: 0">{_box:tj5cdB2C}</p>
+
+</body>
+
+</html>
