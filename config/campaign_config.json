@@ -1,0 +1,145 @@
+{
+  "campaign_defaults": {
+    "buying_type": "AUCTION",
+    "objective": "OUTCOME_LEADS",
+    "special_ad_categories": [],
+    "budget_sharing": false
+  },
+
+  "adset_defaults": {
+    "conversion_location": "WEBSITE",
+    "performance_goal": "MAXIMIZE_LEADS",
+    "conversion_event": "Lead",
+    "attribution_setting": "1_DAY_CLICK",
+    "budget_strategy": "DAILY_BUDGET",
+    "daily_budget_usd": 20,
+    "age_min": 50,
+    "age_max": 65,
+    "age_use_as_suggestion": false,
+    "gender_use_as_suggestion": false,
+    "further_limit_reach": true,
+    "multi_advertiser_ads": false,
+    "browser_addons": "NONE"
+  },
+
+  "ad_defaults": {
+    "call_to_action": "LEARN_MORE",
+    "advantage_plus_creative_enhancements": false,
+    "essential_enhancements": false,
+    "url_parameters": "utm_code=dimasik777",
+    "instagram_profile": "USE_FACEBOOK_PAGE",
+    "threads_profile": "USE_FACEBOOK_PAGE",
+    "whatsapp_number": "USE_FACEBOOK_PAGE"
+  },
+
+  "languages": {
+    "standard_languages": ["Hindi", "Indonesian", "Tamil", "Japanese"],
+    "note": "5-й язык = язык ГЕО из ТЗ. На стандартные языки загружаются заранее подготовленные креативы/тексты/ссылки. На язык ГЕО — оригинальные из ТЗ."
+  },
+
+  "structure": {
+    "adsets_per_campaign": 3,
+    "ads_per_adset": 1,
+    "note": "3 адсета отличаются только primary text. Всё остальное одинаково."
+  },
+
+  "naming_convention": {
+    "campaign": "{GEO_CODE}/{DD.MM}/{stream_name}",
+    "adset": "{GEO_CODE}/{DD.MM}/{stream_name}{adset_number}",
+    "example_campaign": "HU/08.12/креатив",
+    "example_adsets": ["HU/08.12/креатив1", "HU/08.12/креатив2", "HU/08.12/креатив3"]
+  },
+
+  "verticals": {
+    "суставы": {
+      "name_ru": "Суставы",
+      "gender": "ALL",
+      "description": "Боли в суставах"
+    },
+    "простатит": {
+      "name_ru": "Простатит",
+      "gender": "MALE",
+      "description": "Простатит"
+    },
+    "похудение": {
+      "name_ru": "Похудение",
+      "gender": "FEMALE",
+      "description": "Снижение веса"
+    },
+    "недержание": {
+      "name_ru": "Недержание",
+      "gender": "FEMALE",
+      "description": "Недержание мочи"
+    },
+    "паразиты": {
+      "name_ru": "Паразиты",
+      "gender": "ALL",
+      "description": "Антипаразитарные средства"
+    },
+    "зрение": {
+      "name_ru": "Зрение/Слух",
+      "gender": "ALL",
+      "description": "Восстановление зрения и слуха"
+    },
+    "потенция": {
+      "name_ru": "Потенция",
+      "gender": "MALE",
+      "description": "Мужская потенция"
+    }
+  },
+
+  "post_creation_actions": {
+    "step_1": "Publish campaign",
+    "step_2": "Deactivate all 3 ad sets (campaign and ads stay ACTIVE)",
+    "step_3": "Select all 3 ad sets → Create custom rule",
+    "rule": {
+      "name": "{GEO_CODE_2_letters}",
+      "action": "TURN_ON_ADSET",
+      "schedule": "CUSTOM",
+      "days": "ALL_DAYS",
+      "time": "из ТЗ — время запуска"
+    }
+  },
+
+  "fanpages": {
+    "rotation_strategy": "LEAST_RECENTLY_USED",
+    "pages": [],
+    "note": "НУЖНО ЗАПОЛНИТЬ: список Fan Page ID и их названий"
+  },
+
+  "standard_creatives": {
+    "Hindi": {
+      "video_url": "",
+      "primary_text": "",
+      "headline": "",
+      "website_url": ""
+    },
+    "Indonesian": {
+      "video_url": "",
+      "primary_text": "",
+      "headline": "",
+      "website_url": ""
+    },
+    "Tamil": {
+      "video_url": "",
+      "primary_text": "",
+      "headline": "",
+      "website_url": ""
+    },
+    "Japanese": {
+      "video_url": "",
+      "primary_text": "",
+      "headline": "",
+      "website_url": ""
+    },
+    "note": "НУЖНО ЗАПОЛНИТЬ: стандартные креативы для 4 языков"
+  },
+
+  "facebook_api": {
+    "access_token": "",
+    "ad_account_id": "",
+    "app_id": "",
+    "app_secret": "",
+    "note": "НУЖНО ЗАПОЛНИТЬ: данные Meta API"
+  }
+}
