@@ -232,7 +232,7 @@
 
   "zaliv_form": {
     "description": "Когда юзер пишет 'залив', присылать эту форму",
-    "template": "📋 ФОРМА ЗАЛИВА\n\n```\nГЕО: \nExclude ГЕО (если есть): \nВертикаль: \nПиксель: \nСсылка на креатив (veed или Google Drive): \nСсылка на КТ (Keitaro): \nНазвание потока: \nHeadline: \n\nPrimary text 1:\n\nPrimary text 2:\n\nPrimary text 3:\n\nВремя запуска (по МСК): \n```",
+    "template": "📋 ФОРМА ЗАЛИВА\n\n```\nГЕО: \nExclude ГЕО (если есть): \nВертикаль: \nПиксель: \nСсылка на креатив (veed или Google Drive): \nСсылка на КТ (Keitaro): \nНазвание потока: \nHeadline: \n\nPrimary text 1:\n\nPrimary text 2:\n\nPrimary text 3:\n```",
     "auto_fields": {
       "connector": "ua-king-old-6",
       "account": "из ТЗ или по ротации",
