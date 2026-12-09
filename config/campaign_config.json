@@ -140,8 +140,13 @@
 
   "fanpages": {
     "rotation_strategy": "LEAST_RECENTLY_USED",
-    "pages": [],
-    "note": "НУЖНО ЗАПОЛНИТЬ: список Fan Page ID и их названий"
+    "pages": [
+      {"id": "104513772752787", "name": "Megan Giordano Kyle"},
+      {"id": "104347772770529", "name": "Klinger Brady Mallorie"},
+      {"id": "104430442761792", "name": "Raymere Nicole Connor"},
+      {"id": "104344466104360", "name": "Hunter Grace Pilla"},
+      {"id": "104565576080743", "name": "Grace Griffin Allison"}
+    ]
   },
 
   "standard_creatives": {
