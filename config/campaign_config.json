@@ -150,31 +150,39 @@
   },
 
   "standard_creatives": {
-    "Hindi": {
-      "video_url": "",
-      "primary_text": "",
-      "headline": "",
-      "website_url": ""
-    },
-    "Indonesian": {
-      "video_url": "",
-      "primary_text": "",
-      "headline": "",
-      "website_url": ""
-    },
-    "Tamil": {
-      "video_url": "",
-      "primary_text": "",
-      "headline": "",
-      "website_url": ""
-    },
-    "Japanese": {
-      "video_url": "",
-      "primary_text": "",
-      "headline": "",
-      "website_url": ""
-    },
-    "note": "НУЖНО ЗАПОЛНИТЬ: стандартные креативы для 4 языков"
+    "rotation": "SEQUENTIAL",
+    "current_pack": 1,
+    "packs": {
+      "1": {
+        "video_folder": "https://drive.google.com/drive/folders/1aPt4v3Km9ixwnYD_hgc2_m5Oc2QBWcGu",
+        "Hindi": {
+          "website_url": "https://www.amazon.com/Nostalgia-Improved-2-Slice-Browning-Retro/dp/B09W3Z3MTL/?_encoding=UTF8&pd_rd_w=HyRCz&content-id=amzn1.sym.aa1335cb-e9ea-4ad7-8400-b1b2ed30e365&pf_rd_p=aa1335cb-e9ea-4ad7-8400-b1b2ed30e365&pf_rd_r=2BXX6VENWN73Q9EMJQY5&pd_rd_wg=zx0zt&pd_rd_r=2a330eed-013d-4c72-b8d0-670bb0dc0876&ref_=pd_hp_d_r_btf_dealz_dotda",
+          "headline": "रेट्रो वैफल मेकर उपलब्ध है!",
+          "primary_text": "रेट्रो वैफल मेकर उपलब्ध है!"
+        },
+        "Indonesian": {
+          "website_url": "https://www.amazon.com/Nostalgia-Improved-2-Slice-Browning-Retro/dp/B09W64DYM1/?_encoding=UTF8&pd_rd_w=HyRCz&content-id=amzn1.sym.aa1335cb-e9ea-4ad7-8400-b1b2ed30e365&pf_rd_p=aa1335cb-e9ea-4ad7-8400-b1b2ed30e365&pf_rd_r=2BXX6VENWN73Q9EMJQY5&pd_rd_wg=zx0zt&pd_rd_r=2a330eed-013d-4c72-b8d0-670bb0dc0876&ref_=pd_hp_d_r_btf_dealz_dotda&th=1",
+          "headline": "Pembuat wafel retro tersedia!",
+          "primary_text": "Pembuat wafel retro tersedia!"
+        },
+        "Tamil": {
+          "website_url": "https://www.amazon.com/Nostalgia-Improved-2-Slice-Browning-Retro/dp/B0BFJYZC55/?_encoding=UTF8&pd_rd_w=HyRCz&content-id=amzn1.sym.aa1335cb-e9ea-4ad7-8400-b1b2ed30e365&pf_rd_p=aa1335cb-e9ea-4ad7-8400-b1b2ed30e365&pf_rd_r=2BXX6VENWN73Q9EMJQY5&pd_rd_wg=zx0zt&pd_rd_r=2a330eed-013d-4c72-b8d0-670bb0dc0876&ref_=pd_hp_d_r_btf_dealz_dotda&th=1",
+          "headline": "ரெட்ரோ வாஃபிள் மேக்கர் கிடைக்கிறது!",
+          "primary_text": "ரெட்ரோ வாஃபிள் மேக்கர் கிடைக்கிறது!"
+        },
+        "Japanese": {
+          "website_url": "https://www.amazon.com/Mueller-Toaster-Browning-Levels-Functions/dp/B0BFG48CHY/ref=pd_sbs_d_sccl_2_6/137-2867194-3535012?pd_rd_w=E2nrn&content-id=amzn1.sym.0cb10f30-7cd4-4985-9826-58b2c1174c19&pf_rd_p=0cb10f30-7cd4-4985-9826-58b2c1174c19&pf_rd_r=4M230TQDQKJ1VQ68389G&pd_rd_wg=l5ANB&pd_rd_r=3a1e10b7-9b23-4714-8b53-66a2024aa44c&pd_rd_i=B0BFG48CHY&psc=1",
+          "headline": "レトロなワッフルメーカー在庫あり",
+          "primary_text": "レトロなワッフルメーカー在庫あり"
+        }
+      },
+      "2": {
+        "note": "НУЖНО ЗАПОЛНИТЬ: Пак 2"
+      },
+      "3": {
+        "note": "НУЖНО ЗАПОЛНИТЬ: Пак 3"
+      }
+    }
   },
 
   "connection": {
