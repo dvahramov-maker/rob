@@ -141,7 +141,7 @@
   "fanpages": {
     "rotation_strategy": "LEAST_RECENTLY_USED",
     "pages": [
-      {"id": "104513772752787", "name": "Megan Giordano Kyle"},
+      {"id": "104513772752787", "name": "Megan Giordano Kyle", "last_used": "2026-12-09"},
       {"id": "104347772770529", "name": "Klinger Brady Mallorie"},
       {"id": "104430442761792", "name": "Raymere Nicole Connor"},
       {"id": "104344466104360", "name": "Hunter Grace Pilla"},
@@ -151,7 +151,7 @@
 
   "standard_creatives": {
     "rotation": "SEQUENTIAL",
-    "current_pack": 1,
+    "current_pack": 2,
     "packs": {
       "1": {
         "video_folder": "https://drive.google.com/drive/folders/1aPt4v3Km9ixwnYD_hgc2_m5Oc2QBWcGu",
@@ -223,6 +223,11 @@
         }
       }
     }
+  },
+
+  "creative_exchange": {
+    "google_drive_folder": "https://drive.google.com/drive/folders/1zDcyrYxQrrnqExjLLFa6yLyiD5HOaQTw?usp=sharing",
+    "note": "Постоянная папка для обмена креативами. Загружай новое видео, удаляй старое."
   },
 
   "connection": {
