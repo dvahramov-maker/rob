@@ -230,6 +230,33 @@
     }
   },
 
+  "zaliv_form": {
+    "description": "Когда юзер пишет 'залив', присылать эту форму",
+    "template": "📋 ФОРМА ЗАЛИВА\n\n```\nГЕО: \nExclude ГЕО (если есть): \nВертикаль: \nПиксель: \nСсылка на креатив (veed или Google Drive): \nСсылка на КТ (Keitaro): \nНазвание потока: \nHeadline: \n\nPrimary text 1:\n\nPrimary text 2:\n\nPrimary text 3:\n\nВремя запуска (по МСК): \n```",
+    "auto_fields": {
+      "connector": "ua-king-old-6",
+      "account": "из ТЗ или по ротации",
+      "pack": "следующий по ротации",
+      "fanpage": "наименее используемый",
+      "pixels": "показать список доступных активных пикселей"
+    }
+  },
+
+  "active_pixels": [
+    {"name": "BA SUST1", "id": "1098249736578426"},
+    {"name": "PY SUST", "id": "1817310616221323"},
+    {"name": "GR SUST", "id": "1855279122170842"},
+    {"name": "SL SUST", "id": "1686921059748815"},
+    {"name": "PL PROST", "id": "4723333724657564"},
+    {"name": "DZpxs", "id": "1499284702088217"},
+    {"name": "CO SUST", "id": "1347368315132460"},
+    {"name": "PT SUST", "id": "1803667407543305"},
+    {"name": "PHpxs", "id": "1107760618388776"},
+    {"name": "INpxs", "id": "1934191440873163"},
+    {"name": "PEpxs", "id": "1800826197754528"},
+    {"name": "TRpxs", "id": "958450899872684"}
+  ],
+
   "creative_exchange": {
     "google_drive_folder": "https://drive.google.com/drive/folders/1zDcyrYxQrrnqExjLLFa6yLyiD5HOaQTw?usp=sharing",
     "note": "Постоянная папка для обмена креативами. Загружай новое видео, удаляй старое."

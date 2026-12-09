@@ -4,13 +4,21 @@
 
   "execution_order": [
     "1. Загрузить 5 видео (ads_creative_upload_media × 5) — ПАРАЛЛЕЛЬНО",
-    "2. Создать кампанию (ads_create_campaign × 1)",
-    "3. Создать 3 адсета (ads_create_ad_set × 3) — ПАРАЛЛЕЛЬНО",
-    "4. Создать 3 объявления (ads_create_ad × 3) — ПАРАЛЛЕЛЬНО",
-    "5. Опубликовать (ads_activate_entity × 1 на campaign с object_ids всех 6 объектов)",
-    "6. Поставить на паузу 3 адсета (ads_update_entity × 3) — ПАРАЛЛЕЛЬНО",
-    "7. Сообщить юзеру создать custom rule в Ads Manager"
+    "2. Создать кампанию (ads_create_campaign × 1) — подождать",
+    "3. Создать адсет 1 (ads_create_ad_set) — подождать",
+    "4. Создать объявление 1 (ads_create_ad) — подождать",
+    "5. Создать адсет 2 — подождать",
+    "6. Создать объявление 2 — подождать",
+    "7. Создать адсет 3 — подождать",
+    "8. Создать объявление 3 — подождать",
+    "9. Опубликовать (ads_activate_entity на campaign)",
+    "10. Поставить на паузу 3 адсета (ads_update_entity × 3) — ПАРАЛЛЕЛЬНО",
+    "11. Сообщить юзеру создать custom rule в Ads Manager"
   ],
+  "execution_pacing": {
+    "total_time": "8-10 минут",
+    "rule": "Не торопиться. После каждого шага подождать пока применится. По одному объекту за раз."
+  },
 
   "locale_ids": {
     "Hindi": 46,
@@ -67,7 +75,10 @@
   "creative_template": {
     "description": "Точная структура asset_feed_spec которая работает",
     "structure": {
-      "object_story_spec": {"page_id": "<FAN_PAGE_ID>"},
+      "object_story_spec": {
+        "page_id": "<FAN_PAGE_ID>",
+        "instagram_user_id": "<FAN_PAGE_ID> (Use Facebook Page)"
+      },
       "asset_feed_spec": {
         "ad_formats": ["SINGLE_VIDEO"],
         "videos": "5 видео с adlabels (geo_lang + 4 стандартных)",
