@@ -101,6 +101,43 @@
     }
   },
 
+  "ad_accounts": {
+    "active": [
+      {
+        "id": "2256471075192778",
+        "name": "秦风唐猫-3",
+        "business": "Bluefocus",
+        "currency": "USD",
+        "status": "ACTIVE"
+      },
+      {
+        "id": "1732991727733230",
+        "name": "秦风唐猫-1",
+        "business": "Bluefocus",
+        "currency": "USD",
+        "status": "ACTIVE"
+      }
+    ],
+    "shadow_ban": [
+      {
+        "id": "1364527848668415",
+        "name": "秦风唐猫-2",
+        "business": "Bluefocus",
+        "note": "Shadow ban — не использовать"
+      }
+    ],
+    "social_account": [
+      {
+        "id": "1060692644570372",
+        "name": "1060692644570372",
+        "currency": "EUR",
+        "note": "Соцаккаунт — не запускаемся"
+      }
+    ],
+    "primary_account": "1732991727733230",
+    "rotation_strategy": "LEAST_ACTIVE_CAMPAIGNS"
+  },
+
   "fanpages": {
     "rotation_strategy": "LEAST_RECENTLY_USED",
     "pages": [],
@@ -135,11 +172,9 @@
     "note": "НУЖНО ЗАПОЛНИТЬ: стандартные креативы для 4 языков"
   },
 
-  "facebook_api": {
-    "access_token": "",
-    "ad_account_id": "",
-    "app_id": "",
-    "app_secret": "",
-    "note": "НУЖНО ЗАПОЛНИТЬ: данные Meta API"
+  "connection": {
+    "method": "MCP_CONNECTOR",
+    "connector_name": "ua-king-old-6",
+    "note": "Работаем через MCP коннектор, не через API напрямую"
   }
 }
