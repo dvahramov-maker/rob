@@ -7,7 +7,8 @@
   },
 
   "adset_defaults": {
-    "destination_type": "WEBSITE",
+    "destination_type": "DO_NOT_SET",
+    "destination_type_note": "НЕ ставить — Meta сама определяет (экспорт показал UNDEFINED). Пусть API решает.",
     "optimization_goal": "OFFSITE_CONVERSIONS",
     "billing_event": "IMPRESSIONS",
     "conversion_event": "Lead",
@@ -26,8 +27,8 @@
     "advantage_audience_off_reason": "HARD_AGE_REQUIREMENT (age_min > 25)",
     "placements": "ADVANTAGE_PLUS_DEFAULT",
     "placements_note": "НЕ устанавливать publisher_platforms — Advantage+ по умолчанию",
-    "is_dynamic_creative": true,
-    "is_dynamic_creative_note": "ОБЯЗАТЕЛЬНО true для asset_feed_spec с языками. Нельзя изменить после создания адсета!",
+    "is_dynamic_creative": false,
+    "is_dynamic_creative_note": "ОБЯЗАТЕЛЬНО false при optimization_type: LANGUAGE. Нельзя изменить после создания адсета!",
     "start_time": "DO_NOT_SET",
     "start_time_note": "НЕ трогать дату запуска"
   },
@@ -35,19 +36,32 @@
   "ad_defaults": {
     "format": "SINGLE_VIDEO",
     "creative_type": "asset_feed_spec",
-    "creative_type_note": "asset_feed_spec с 5 языками + asset_customization_rules. Адсет должен иметь is_dynamic_creative: true.",
-    "call_to_action_types": "DO_NOT_SET",
-    "call_to_action_types_note": "Для OUTCOME_LEADS НЕ ставить — Meta автогенерирует call_to_actions с lead_gen_form_id:0. Default CTA = LEARN_MORE.",
+    "creative_type_note": "asset_feed_spec с optimization_type: LANGUAGE + asset_customization_rules. Адсет: is_dynamic_creative: false.",
+    "optimization_type": "LANGUAGE",
+    "optimization_type_note": "КЛЮЧЕВОЙ параметр! Добавлять в asset_feed_spec. Без него Languages toggle = Off в UI.",
+    "call_to_action_types": ["LEARN_MORE"],
+    "call_to_action_types_note": "Плоский массив строк. MCP не принимает объектный формат с adlabels. Один CTA для всех языков.",
+    "descriptions_placeholder": " ",
+    "descriptions_note": "Обязательно включать descriptions в asset_feed_spec с пробелом как placeholder + description_label в каждом rule.",
     "display_url": "amazon.com",
     "display_url_note": "Добавлять display_url в каждый link_url в asset_feed_spec",
     "url_tags": "utm_code=dimasik777",
     "instagram_user_id": "DO_NOT_SET",
     "instagram_note": "Use Facebook Page = НЕ ставить instagram_user_id вообще",
     "multi_advertiser_ads": {"contextual_multi_ads": {"enroll_status": "OPT_OUT"}},
-    "advantage_plus_creative": "ALL_OFF",
-    "advantage_plus_creative_note": "degrees_of_freedom_spec.creative_features_spec = все OPT_OUT",
+    "advantage_plus_creative": "DO_NOT_SET",
+    "advantage_plus_creative_note": "НЕ ставить degrees_of_freedom_spec — большинство ключей невалидны для asset_feed_spec креативов.",
     "browser_addons": "NONE",
-    "browser_addons_note": "API default = None когда нет lead_gen_form_id. Не нужно специальное поле."
+    "browser_addons_note": "API default = None когда нет lead_gen_form_id. Не нужно специальное поле.",
+    "creative_structure": {
+      "object_story_spec": "ОБЯЗАТЕЛЬНО передавать { page_id } вместе с asset_feed_spec",
+      "asset_feed_spec_fields": ["optimization_type", "videos", "bodies", "titles", "descriptions", "link_urls", "call_to_action_types", "asset_customization_rules"],
+      "rule_labels": ["body_label", "title_label", "description_label", "video_label", "link_url_label"],
+      "rule_labels_note": "Каждый rule в asset_customization_rules ДОЛЖЕН содержать все label-ы. image_label — только если картинки, video_label — если видео.",
+      "min_rules": 2,
+      "recommended_rules": 5,
+      "our_rules": "5 языков: Tamil (default) + Hindi + Indonesian + Japanese + GEO-язык"
+    }
   },
 
   "languages": {
@@ -58,7 +72,7 @@
     "added_geo": "Язык ГЕО из ТЗ",
     "added_geo_note": "Единственный язык с оригинальным креативом из ТЗ. Меняется каждый залив.",
     "loading_method": "API_AUTOMATIC",
-    "loading_via": "asset_feed_spec + asset_customization_rules + is_dynamic_creative: true",
+    "loading_via": "asset_feed_spec (optimization_type: LANGUAGE) + asset_customization_rules + is_dynamic_creative: false",
     "locale_ids": {
       "Tamil": 48,
       "Hindi": 46,
@@ -290,7 +304,10 @@
 
   "connection": {
     "method": "MCP_CONNECTOR",
-    "connector_name": "ua-king-old-6",
-    "note": "Работаем через MCP коннектор, не через API напрямую"
+    "connectors": {
+      "ua-king-old-6": {"accounts": ["1732991727733230"], "name": "秦风唐猫-1"},
+      "ua-king-videoselfie-1": {"accounts": ["2256471075192778"], "name": "秦风唐猫-3"}
+    },
+    "note": "Работаем через MCP коннекторы. Выбор коннектора зависит от рекламного аккаунта."
   }
 }
