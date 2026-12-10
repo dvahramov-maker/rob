@@ -7,10 +7,12 @@
   },
 
   "adset_defaults": {
-    "conversion_location": "WEBSITE",
-    "performance_goal": "MAXIMIZE_LEADS",
+    "destination_type": "WEBSITE",
+    "optimization_goal": "OFFSITE_CONVERSIONS",
+    "billing_event": "IMPRESSIONS",
     "conversion_event": "Lead",
-    "attribution_setting": "1_DAY_CLICK_1_DAY_VIEW_1_DAY_ENGAGEMENT",
+    "bid_strategy": "DO_NOT_SET",
+    "bid_strategy_note": "Default = LOWEST_COST_WITHOUT_CAP (Highest volume). НЕ менять, НЕ устанавливать.",
     "attribution_spec": [
       {"event_type": "CLICK_THROUGH", "window_days": 1},
       {"event_type": "VIEW_THROUGH", "window_days": 1},
@@ -20,26 +22,38 @@
     "daily_budget_usd": 20,
     "age_min": 50,
     "age_max": 65,
-    "age_use_as_suggestion": false,
-    "gender_use_as_suggestion": false,
-    "further_limit_reach": true,
-    "multi_advertiser_ads": false,
-    "browser_addons": "NONE"
+    "targeting_automation": {"advantage_audience": 0},
+    "advantage_audience_off_reason": "HARD_AGE_REQUIREMENT (age_min > 25)",
+    "placements": "ADVANTAGE_PLUS_DEFAULT",
+    "placements_note": "НЕ устанавливать publisher_platforms — Advantage+ по умолчанию",
+    "is_dynamic_creative": "DO_NOT_SET",
+    "is_dynamic_creative_note": "НЕ ставить! Языки добавляются вручную в Ads Manager",
+    "start_time": "DO_NOT_SET",
+    "start_time_note": "НЕ трогать дату запуска"
   },
 
   "ad_defaults": {
+    "format": "SINGLE_VIDEO",
+    "creative_type": "video_data",
+    "creative_type_note": "Обычный video_data в object_story_spec, НЕ asset_feed_spec",
     "call_to_action": "LEARN_MORE",
-    "advantage_plus_creative_enhancements": false,
-    "essential_enhancements": false,
-    "url_parameters": "utm_code=dimasik777",
-    "instagram_profile": "USE_FACEBOOK_PAGE",
-    "threads_profile": "USE_FACEBOOK_PAGE",
-    "whatsapp_number": "USE_FACEBOOK_PAGE"
+    "display_link": "amazon.com",
+    "url_tags": "utm_code=dimasik777",
+    "instagram_user_id": "DO_NOT_SET",
+    "instagram_note": "Use Facebook Page = НЕ ставить instagram_user_id вообще",
+    "multi_advertiser_ads": {"contextual_multi_ads": {"enroll_status": "OPT_OUT"}},
+    "advantage_plus_creative": "ALL_OFF",
+    "advantage_plus_creative_note": "degrees_of_freedom_spec.creative_features_spec = все OPT_OUT",
+    "browser_addons": "NONE",
+    "browser_addons_note": "API default = None когда нет lead_gen_form_id. Не нужно специальное поле."
   },
 
   "languages": {
     "standard_languages": ["Hindi", "Indonesian", "Tamil", "Japanese"],
-    "note": "5-й язык = язык ГЕО из ТЗ. На стандартные языки загружаются заранее подготовленные креативы/тексты/ссылки. На язык ГЕО — оригинальные из ТЗ."
+    "geo_language": "Язык ГЕО из ТЗ",
+    "loading_method": "MANUAL_IN_ADS_MANAGER",
+    "loading_note": "Языки загружаются ВРУЧНУЮ через Ads Manager после создания. API для этого НЕ используется.",
+    "creatives_note": "На стандартные языки — заранее подготовленные креативы/тексты/ссылки из пакетов. На язык ГЕО — оригинальные из ТЗ."
   },
 
   "structure": {
