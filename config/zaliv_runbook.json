@@ -96,16 +96,17 @@
         {"text": "<Tamil headline из пакета>", "adlabels": [{"name": "tamil"}]}
       ],
       "link_urls": [
-        {"website_url": "<Keitaro URL из ТЗ>", "adlabels": [{"name": "geo"}]},
-        {"website_url": "<Hindi Amazon URL из пакета>", "adlabels": [{"name": "hindi"}]},
-        {"website_url": "<Indonesian Amazon URL из пакета>", "adlabels": [{"name": "indonesian"}]},
-        {"website_url": "<Japanese Amazon URL из пакета>", "adlabels": [{"name": "japanese"}]},
-        {"website_url": "<Tamil Amazon URL из пакета>", "adlabels": [{"name": "tamil"}]}
+        {"website_url": "<Keitaro URL из ТЗ>", "display_url": "amazon.com", "adlabels": [{"name": "geo"}]},
+        {"website_url": "<Hindi Amazon URL из пакета>", "display_url": "amazon.com", "adlabels": [{"name": "hindi"}]},
+        {"website_url": "<Indonesian Amazon URL из пакета>", "display_url": "amazon.com", "adlabels": [{"name": "indonesian"}]},
+        {"website_url": "<Japanese Amazon URL из пакета>", "display_url": "amazon.com", "adlabels": [{"name": "japanese"}]},
+        {"website_url": "<Tamil Amazon URL из пакета>", "display_url": "amazon.com", "adlabels": [{"name": "tamil"}]}
       ],
       "call_to_action_types": ["LEARN_MORE"],
+      "asset_customization_rules_note": "ВАЖНО: поле comment — только для документации, НЕ отправлять в API!",
       "asset_customization_rules": [
         {
-          "comment": "Tamil = DEFAULT (заглушка, ловит всех кто не совпал)",
+          "_doc": "Tamil = DEFAULT (заглушка, ловит всех кто не совпал)",
           "is_default": true,
           "video_label": {"name": "tamil"},
           "body_label": {"name": "tamil"},
@@ -113,7 +114,7 @@
           "link_url_label": {"name": "tamil"}
         },
         {
-          "comment": "Hindi (заглушка)",
+          "_doc": "Hindi (заглушка)",
           "customization_spec": {"locales": [46]},
           "is_default": false,
           "video_label": {"name": "hindi"},
@@ -122,7 +123,7 @@
           "link_url_label": {"name": "hindi"}
         },
         {
-          "comment": "Indonesian (заглушка)",
+          "_doc": "Indonesian (заглушка)",
           "customization_spec": {"locales": [25]},
           "is_default": false,
           "video_label": {"name": "indonesian"},
@@ -131,7 +132,7 @@
           "link_url_label": {"name": "indonesian"}
         },
         {
-          "comment": "Japanese (заглушка)",
+          "_doc": "Japanese (заглушка)",
           "customization_spec": {"locales": [11]},
           "is_default": false,
           "video_label": {"name": "japanese"},
@@ -140,7 +141,7 @@
           "link_url_label": {"name": "japanese"}
         },
         {
-          "comment": "Язык ГЕО (оригинальный креатив из ТЗ)",
+          "_doc": "Язык ГЕО (оригинальный креатив из ТЗ)",
           "customization_spec": {"locales": ["<GEO_LOCALE_ID>"]},
           "is_default": false,
           "video_label": {"name": "geo"},
@@ -154,7 +155,6 @@
     "contextual_multi_ads": {"enroll_status": "OPT_OUT"},
     "degrees_of_freedom_spec": {
       "creative_features_spec": {
-        "standard_enhancements": {"enroll_status": "OPT_OUT"},
         "image_touchups": {"enroll_status": "OPT_OUT"},
         "text_optimizations": {"enroll_status": "OPT_OUT"},
         "inline_comment": {"enroll_status": "OPT_OUT"},

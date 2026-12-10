@@ -34,10 +34,11 @@
 
   "ad_defaults": {
     "format": "SINGLE_VIDEO",
-    "creative_type": "video_data",
-    "creative_type_note": "Обычный video_data в object_story_spec, НЕ asset_feed_spec",
-    "call_to_action": "LEARN_MORE",
-    "display_link": "amazon.com",
+    "creative_type": "asset_feed_spec",
+    "creative_type_note": "asset_feed_spec с 5 языками + asset_customization_rules. Адсет должен иметь is_dynamic_creative: true.",
+    "call_to_action_types": ["LEARN_MORE"],
+    "display_url": "amazon.com",
+    "display_url_note": "Добавлять display_url в каждый link_url в asset_feed_spec",
     "url_tags": "utm_code=dimasik777",
     "instagram_user_id": "DO_NOT_SET",
     "instagram_note": "Use Facebook Page = НЕ ставить instagram_user_id вообще",
