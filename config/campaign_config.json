@@ -2,13 +2,14 @@
   "campaign_defaults": {
     "buying_type": "AUCTION",
     "objective": "OUTCOME_LEADS",
+    "objective_note": "OUTCOME_LEADS требует lead_gen_form_id при asset_feed_spec — альтернатива: OUTCOME_TRAFFIC + OFFSITE_CONVERSIONS + Lead event (проверено, работает).",
     "special_ad_categories": [],
     "budget_sharing": false
   },
 
   "adset_defaults": {
-    "destination_type": "DO_NOT_SET",
-    "destination_type_note": "НЕ ставить — Meta сама определяет (экспорт показал UNDEFINED). Пусть API решает.",
+    "destination_type": "WEBSITE",
+    "destination_type_note": "ОБЯЗАТЕЛЬНО ставить WEBSITE при создании адсета. Без него OUTCOME_LEADS/TRAFFIC не работает. Нельзя изменить после создания!",
     "optimization_goal": "OFFSITE_CONVERSIONS",
     "billing_event": "IMPRESSIONS",
     "conversion_event": "Lead",
@@ -40,7 +41,7 @@
     "optimization_type": "LANGUAGE",
     "optimization_type_note": "КЛЮЧЕВОЙ параметр! Добавлять в asset_feed_spec. Без него Languages toggle = Off в UI.",
     "call_to_action_types": ["LEARN_MORE"],
-    "call_to_action_types_note": "Плоский массив строк. MCP не принимает объектный формат с adlabels. Один CTA для всех языков.",
+    "call_to_action_types_note": "Плоский массив строк ['LEARN_MORE']. Объектный формат call_to_actions с adlabels тоже работает через MCP. Один CTA для всех языков.",
     "descriptions_placeholder": " ",
     "descriptions_note": "Обязательно включать descriptions в asset_feed_spec с пробелом как placeholder + description_label в каждом rule.",
     "display_url": "amazon.com",
@@ -294,7 +295,8 @@
     {"name": "INpxs", "id": "1934191440873163"},
     {"name": "PEpxs", "id": "1800826197754528"},
     {"name": "TRpxs", "id": "958450899872684"},
-    {"name": "TN SUST", "id": "1773305754796204"}
+    {"name": "TN SUST", "id": "1773305754796204"},
+    {"name": "Lead pixel (videoselfie)", "id": "4578724519061863", "connector": "ua-king-videoselfie-1"}
   ],
 
   "creative_exchange": {
@@ -306,7 +308,7 @@
     "method": "MCP_CONNECTOR",
     "connectors": {
       "ua-king-old-6": {"accounts": ["1732991727733230"], "name": "秦风唐猫-1"},
-      "ua-king-videoselfie-1": {"accounts": ["2256471075192778"], "name": "秦风唐猫-3"}
+      "ua-king-videoselfie-1": {"accounts": ["2256471075192778", "1823886398649628"], "name": "秦风唐猫-3 / 广州陵想贸易-3"}
     },
     "note": "Работаем через MCP коннекторы. Выбор коннектора зависит от рекламного аккаунта."
   }
