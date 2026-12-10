@@ -102,7 +102,6 @@
         {"website_url": "<Japanese Amazon URL из пакета>", "display_url": "amazon.com", "adlabels": [{"name": "japanese"}]},
         {"website_url": "<Tamil Amazon URL из пакета>", "display_url": "amazon.com", "adlabels": [{"name": "tamil"}]}
       ],
-      "call_to_action_types": ["LEARN_MORE"],
       "asset_customization_rules_note": "ВАЖНО: поле comment — только для документации, НЕ отправлять в API!",
       "asset_customization_rules": [
         {
@@ -173,10 +172,11 @@
     },
 
     "DO_NOT_SET": [
-      "instagram_user_id — Instagram = Use Facebook Page (не ставить)",
+      "instagram_user_id — Instagram = Use Facebook Page (Meta сам проставляет)",
       "lead_gen_form_id — browser add-ons = None (не ставить)",
       "descriptions — вызывает ошибки в asset_feed_spec",
-      "call_to_actions — вызывает ошибки в asset_feed_spec (только call_to_action_types)"
+      "call_to_actions — вызывает ошибки в asset_feed_spec",
+      "call_to_action_types — для OUTCOME_LEADS Meta автогенерирует call_to_actions с lead_gen_form_id:0, CTA default = LEARN_MORE"
     ]
   },
 
@@ -222,7 +222,7 @@
     },
     "4_browser_addons": {
       "description": "None = default через API",
-      "how": "Просто НЕ включать lead_gen_form_id в call_to_action.value"
+      "how": "НЕ включать lead_gen_form_id И НЕ включать call_to_action_types в asset_feed_spec. Для OUTCOME_LEADS call_to_action_types заставляет Meta автогенерировать call_to_actions с lead_gen_form_id:0."
     },
     "5_bid_strategy": {
       "description": "Highest volume (LOWEST_COST_WITHOUT_CAP) = DEFAULT",
@@ -240,7 +240,8 @@
     },
     "9_asset_feed_spec_gotchas": {
       "NO_descriptions": "НЕ включать descriptions в asset_feed_spec",
-      "NO_call_to_actions": "НЕ включать call_to_actions — только call_to_action_types",
+      "NO_call_to_actions": "НЕ включать call_to_actions в asset_feed_spec",
+      "NO_call_to_action_types": "НЕ включать call_to_action_types в asset_feed_spec для OUTCOME_LEADS — Meta автогенерирует call_to_actions с lead_gen_form_id:0. CTA default = LEARN_MORE.",
       "NO_description_label": "НЕ включать description_label в rules",
       "default_rule": "Для default правила (Tamil) НЕ указывать customization_spec — только is_default: true"
     }
@@ -264,7 +265,8 @@
   },
 
   "browser_addons_explanation": {
-    "none_via_api": "При создании через API без lead_gen_form_id — browser add-ons = None автоматически.",
-    "ui_behavior": "В Ads Manager при выборе фанпейджа Meta переключает на Instant Form. Через API этого не происходит."
+    "none_via_api": "При создании через API без lead_gen_form_id И без call_to_action_types — browser add-ons = None автоматически.",
+    "ui_behavior": "В Ads Manager при выборе фанпейджа Meta переключает на Instant Form. Через API этого не происходит.",
+    "CRITICAL_FIX": "Для OUTCOME_LEADS: call_to_action_types в asset_feed_spec заставляет Meta автогенерировать call_to_actions с lead_gen_form_id:0, что вызывает ошибку валидации. РЕШЕНИЕ: не включать call_to_action_types — CTA по умолчанию = LEARN_MORE для WEBSITE destination."
   }
 }
