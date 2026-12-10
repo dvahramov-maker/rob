@@ -26,8 +26,8 @@
     "advantage_audience_off_reason": "HARD_AGE_REQUIREMENT (age_min > 25)",
     "placements": "ADVANTAGE_PLUS_DEFAULT",
     "placements_note": "НЕ устанавливать publisher_platforms — Advantage+ по умолчанию",
-    "is_dynamic_creative": "DO_NOT_SET",
-    "is_dynamic_creative_note": "НЕ ставить! Языки добавляются вручную в Ads Manager",
+    "is_dynamic_creative": true,
+    "is_dynamic_creative_note": "ОБЯЗАТЕЛЬНО true для asset_feed_spec с языками. Нельзя изменить после создания адсета!",
     "start_time": "DO_NOT_SET",
     "start_time_note": "НЕ трогать дату запуска"
   },
@@ -49,11 +49,20 @@
   },
 
   "languages": {
-    "standard_languages": ["Hindi", "Indonesian", "Tamil", "Japanese"],
-    "geo_language": "Язык ГЕО из ТЗ",
-    "loading_method": "MANUAL_IN_ADS_MANAGER",
-    "loading_note": "Языки загружаются ВРУЧНУЮ через Ads Manager после создания. API для этого НЕ используется.",
-    "creatives_note": "На стандартные языки — заранее подготовленные креативы/тексты/ссылки из пакетов. На язык ГЕО — оригинальные из ТЗ."
+    "default_language": "Tamil",
+    "default_language_note": "Tamil = default заглушка. Показывается всем, чей язык не совпал с added.",
+    "added_standard": ["Hindi", "Indonesian", "Japanese"],
+    "added_standard_note": "Заглушки — всегда одинаковые креативы/тексты/ссылки из пакетов",
+    "added_geo": "Язык ГЕО из ТЗ",
+    "added_geo_note": "Единственный язык с оригинальным креативом из ТЗ. Меняется каждый залив.",
+    "loading_method": "API_AUTOMATIC",
+    "loading_via": "asset_feed_spec + asset_customization_rules + is_dynamic_creative: true",
+    "locale_ids": {
+      "Tamil": 48,
+      "Hindi": 46,
+      "Indonesian": 25,
+      "Japanese": 11
+    }
   },
 
   "structure": {

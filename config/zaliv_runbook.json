@@ -1,14 +1,14 @@
 {
-  "version": "2.0",
+  "version": "2.1",
   "updated": "2026-12-10",
-  "description": "Точная схема залива через MCP. Создаём кампанию + 3 адсета + 3 объявления. Языки добавляются вручную в Ads Manager.",
+  "description": "Точная схема залива через MCP. Кампания + 3 адсета (is_dynamic_creative) + 3 объявления с 5 языками каждое. Всё автоматически, ручной шаг — только автоправила.",
 
   "execution_order": [
-    "1. Загрузить видео (ads_creative_upload_media) — 1 видео из ТЗ",
+    "1. Загрузить 5 видео (ads_creative_upload_media × 5) — ПАРАЛЛЕЛЬНО",
     "2. Создать кампанию (ads_create_campaign × 1)",
-    "3. Создать креатив 1 (ads_create_creative) — primary_text 1",
-    "4. Создать адсет 1 (ads_create_ad_set)",
-    "5. Создать объявление 1 (ads_create_ad) — привязать креатив 1 к адсету 1",
+    "3. Создать креатив 1 (ads_create_creative) — asset_feed_spec с 5 языками, primary_text 1",
+    "4. Создать адсет 1 (ads_create_ad_set) — is_dynamic_creative: true",
+    "5. Создать объявление 1 (ads_create_ad)",
     "6. Создать креатив 2 — primary_text 2",
     "7. Создать адсет 2",
     "8. Создать объявление 2",
@@ -17,14 +17,13 @@
     "11. Создать объявление 3",
     "12. Опубликовать (ads_activate_entity на campaign)",
     "13. Поставить на паузу 3 адсета (ads_update_entity × 3) — ПАРАЛЛЕЛЬНО",
-    "14. Юзеру: создать custom rule в Ads Manager для запуска в нужное время",
-    "15. Языки: юзер добавляет ВРУЧНУЮ в Ads Manager"
+    "14. Юзеру: создать custom rule в Ads Manager для запуска в нужное время"
   ],
 
   "execution_pacing": {
     "total_time": "8-10 минут",
     "rule": "Не торопиться. После каждого шага подождать. По одному объекту за раз.",
-    "parallel_allowed": ["загрузка видео", "пауза 3 адсетов"]
+    "parallel_allowed": ["загрузка 5 видео", "пауза 3 адсетов"]
   },
 
   "campaign_template": {
@@ -36,6 +35,8 @@
   },
 
   "adset_template": {
+    "is_dynamic_creative": true,
+    "is_dynamic_creative_note": "ОБЯЗАТЕЛЬНО true — нужен для asset_feed_spec с языками. Нельзя изменить после создания!",
     "destination_type": "WEBSITE",
     "optimization_goal": "OFFSITE_CONVERSIONS",
     "billing_event": "IMPRESSIONS",
@@ -60,7 +61,6 @@
 
     "DO_NOT_SET": [
       "bid_strategy — default = LOWEST_COST_WITHOUT_CAP (Highest volume)",
-      "is_dynamic_creative — языки добавляются вручную",
       "start_time — не трогать дату",
       "publisher_platforms — Advantage+ placements по умолчанию",
       "instagram_actor_id — Instagram = Use Facebook Page"
@@ -68,22 +68,87 @@
   },
 
   "creative_template": {
-    "description": "Простой video_data креатив. НЕ asset_feed_spec.",
+    "description": "asset_feed_spec с 5 языками. Каждый креатив отличается только primary_text для языка ГЕО.",
     "object_story_spec": {
-      "page_id": "<FAN_PAGE_ID>",
-      "video_data": {
-        "video_id": "<VIDEO_ID>",
-        "title": "<headline из ТЗ>",
-        "message": "<primary_text из ТЗ — разный для каждого из 3 креативов>",
-        "link_description": "<headline из ТЗ>",
-        "call_to_action": {
-          "type": "LEARN_MORE",
-          "value": {
-            "link": "<URL из ТЗ (Keitaro)>"
-          }
+      "page_id": "<FAN_PAGE_ID>"
+    },
+    "asset_feed_spec": {
+      "ad_formats": ["SINGLE_VIDEO"],
+      "videos": [
+        {"video_id": "<GEO_VIDEO>", "adlabels": [{"name": "geo"}]},
+        {"video_id": "<HINDI_VIDEO>", "adlabels": [{"name": "hindi"}]},
+        {"video_id": "<INDONESIAN_VIDEO>", "adlabels": [{"name": "indonesian"}]},
+        {"video_id": "<JAPANESE_VIDEO>", "adlabels": [{"name": "japanese"}]},
+        {"video_id": "<TAMIL_VIDEO>", "adlabels": [{"name": "tamil"}]}
+      ],
+      "bodies": [
+        {"text": "<primary_text ГЕО из ТЗ>", "adlabels": [{"name": "geo"}]},
+        {"text": "<Hindi primary_text из пакета>", "adlabels": [{"name": "hindi"}]},
+        {"text": "<Indonesian primary_text из пакета>", "adlabels": [{"name": "indonesian"}]},
+        {"text": "<Japanese primary_text из пакета>", "adlabels": [{"name": "japanese"}]},
+        {"text": "<Tamil primary_text из пакета>", "adlabels": [{"name": "tamil"}]}
+      ],
+      "titles": [
+        {"text": "<headline ГЕО из ТЗ>", "adlabels": [{"name": "geo"}]},
+        {"text": "<Hindi headline из пакета>", "adlabels": [{"name": "hindi"}]},
+        {"text": "<Indonesian headline из пакета>", "adlabels": [{"name": "indonesian"}]},
+        {"text": "<Japanese headline из пакета>", "adlabels": [{"name": "japanese"}]},
+        {"text": "<Tamil headline из пакета>", "adlabels": [{"name": "tamil"}]}
+      ],
+      "link_urls": [
+        {"website_url": "<Keitaro URL из ТЗ>", "adlabels": [{"name": "geo"}]},
+        {"website_url": "<Hindi Amazon URL из пакета>", "adlabels": [{"name": "hindi"}]},
+        {"website_url": "<Indonesian Amazon URL из пакета>", "adlabels": [{"name": "indonesian"}]},
+        {"website_url": "<Japanese Amazon URL из пакета>", "adlabels": [{"name": "japanese"}]},
+        {"website_url": "<Tamil Amazon URL из пакета>", "adlabels": [{"name": "tamil"}]}
+      ],
+      "call_to_action_types": ["LEARN_MORE"],
+      "asset_customization_rules": [
+        {
+          "comment": "Tamil = DEFAULT (заглушка, ловит всех кто не совпал)",
+          "is_default": true,
+          "video_label": {"name": "tamil"},
+          "body_label": {"name": "tamil"},
+          "title_label": {"name": "tamil"},
+          "link_url_label": {"name": "tamil"}
         },
-        "image_url": "<thumbnail — опционально>"
-      }
+        {
+          "comment": "Hindi (заглушка)",
+          "customization_spec": {"locales": [46]},
+          "is_default": false,
+          "video_label": {"name": "hindi"},
+          "body_label": {"name": "hindi"},
+          "title_label": {"name": "hindi"},
+          "link_url_label": {"name": "hindi"}
+        },
+        {
+          "comment": "Indonesian (заглушка)",
+          "customization_spec": {"locales": [25]},
+          "is_default": false,
+          "video_label": {"name": "indonesian"},
+          "body_label": {"name": "indonesian"},
+          "title_label": {"name": "indonesian"},
+          "link_url_label": {"name": "indonesian"}
+        },
+        {
+          "comment": "Japanese (заглушка)",
+          "customization_spec": {"locales": [11]},
+          "is_default": false,
+          "video_label": {"name": "japanese"},
+          "body_label": {"name": "japanese"},
+          "title_label": {"name": "japanese"},
+          "link_url_label": {"name": "japanese"}
+        },
+        {
+          "comment": "Язык ГЕО (оригинальный креатив из ТЗ)",
+          "customization_spec": {"locales": ["<GEO_LOCALE_ID>"]},
+          "is_default": false,
+          "video_label": {"name": "geo"},
+          "body_label": {"name": "geo"},
+          "title_label": {"name": "geo"},
+          "link_url_label": {"name": "geo"}
+        }
+      ]
     },
     "url_tags": "utm_code=dimasik777",
     "contextual_multi_ads": {"enroll_status": "OPT_OUT"},
@@ -110,15 +175,35 @@
     "DO_NOT_SET": [
       "instagram_user_id — Instagram = Use Facebook Page (не ставить)",
       "lead_gen_form_id — browser add-ons = None (не ставить)",
-      "asset_feed_spec — используем video_data, не dynamic creative",
-      "descriptions — вызывает ошибки",
-      "display_link — ставится как amazon.com или домен"
+      "descriptions — вызывает ошибки в asset_feed_spec",
+      "call_to_actions — вызывает ошибки в asset_feed_spec (только call_to_action_types)"
     ]
   },
 
   "ad_template": {
     "creative": {"creative_id": "<ID созданного креатива>"},
     "status": "PAUSED"
+  },
+
+  "language_structure": {
+    "total": 5,
+    "default": {
+      "language": "Tamil",
+      "locale_id": 48,
+      "type": "заглушка",
+      "note": "Ловит всех кто не совпал с added languages"
+    },
+    "added_stubs": [
+      {"language": "Hindi", "locale_id": 46},
+      {"language": "Indonesian", "locale_id": 25},
+      {"language": "Japanese", "locale_id": 11}
+    ],
+    "added_geo": {
+      "language": "<из ТЗ>",
+      "locale_id": "<нужен для каждого ГЕО>",
+      "type": "оригинальный креатив",
+      "note": "Единственный язык который меняется каждый залив"
+    }
   },
 
   "critical_rules": {
@@ -131,30 +216,33 @@
       "field": "contextual_multi_ads.enroll_status = OPT_OUT"
     },
     "3_languages": {
-      "description": "ВРУЧНУЮ в Ads Manager. API для языков НЕ используется.",
-      "mistake": "Не использовать asset_feed_spec + asset_customization_rules"
+      "description": "Автоматически через API: asset_feed_spec + asset_customization_rules",
+      "default": "Tamil (заглушка)",
+      "added": "Hindi, Indonesian, Japanese (заглушки) + язык ГЕО (оригинал)"
     },
     "4_browser_addons": {
       "description": "None = default через API",
-      "how": "Просто НЕ включать lead_gen_form_id в call_to_action.value",
-      "note": "В Ads Manager UI выбор фанпейджа переключает на Instant form — через API этого не происходит"
+      "how": "Просто НЕ включать lead_gen_form_id в call_to_action.value"
     },
     "5_bid_strategy": {
       "description": "Highest volume (LOWEST_COST_WITHOUT_CAP) = DEFAULT",
-      "how": "НЕ ставить bid_strategy вообще",
-      "mistake": "Не менять на COST_CAP"
+      "how": "НЕ ставить bid_strategy вообще"
     },
     "6_creative_enhancements": {
       "description": "ВСЕ Advantage+ creative enhancements = OFF",
       "how": "degrees_of_freedom_spec.creative_features_spec = все OPT_OUT"
     },
     "7_instagram": {
-      "description": "Use Facebook Page = НЕ ставить instagram_user_id",
-      "mistake": "Если поставить instagram_user_id — может выбрать неправильный аккаунт"
+      "description": "Use Facebook Page = НЕ ставить instagram_user_id"
     },
     "8_start_time": {
-      "description": "НЕ ставить start_time на адсете",
-      "mistake": "API может установить время в прошлом и сломать создание"
+      "description": "НЕ ставить start_time на адсете"
+    },
+    "9_asset_feed_spec_gotchas": {
+      "NO_descriptions": "НЕ включать descriptions в asset_feed_spec",
+      "NO_call_to_actions": "НЕ включать call_to_actions — только call_to_action_types",
+      "NO_description_label": "НЕ включать description_label в rules",
+      "default_rule": "Для default правила (Tamil) НЕ указывать customization_spec — только is_default: true"
     }
   },
 
@@ -176,9 +264,7 @@
   },
 
   "browser_addons_explanation": {
-    "what": "Browser add-ons — фича Lead Gen для Website destination. Позволяет добавить popup Instant Form, Call или WhatsApp при переходе на сайт.",
     "none_via_api": "При создании через API без lead_gen_form_id — browser add-ons = None автоматически.",
-    "ui_behavior": "В Ads Manager при выборе фанпейджа Meta автоматически переключает на Instant Form. Через API этого не происходит.",
-    "source": "https://developers.facebook.com/docs/marketing-api/adset/destination_type/ — WEBSITE destination требует только valid external URL, форма не обязательна."
+    "ui_behavior": "В Ads Manager при выборе фанпейджа Meta переключает на Instant Form. Через API этого не происходит."
   }
 }
