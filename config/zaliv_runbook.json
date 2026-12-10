@@ -1,47 +1,39 @@
 {
-  "version": "2.1",
+  "version": "3.0",
   "updated": "2026-12-10",
-  "description": "Точная схема залива через MCP. Кампания + 3 адсета (is_dynamic_creative) + 3 объявления с 5 языками каждое. Всё автоматически, ручной шаг — только автоправила.",
+  "source_of_truth": "залив_языками.md — туториал коллеги. Этот рунбук приведён в соответствие с ним. Версия 2.1 была НЕВЕРНОЙ (советовала НЕ использовать optimization_type LANGUAGE, descriptions, call_to_action_types; is_dynamic_creative true) — всё исправлено.",
+  "description": "Залив с языковой маскировкой через asset_feed_spec + optimization_type: LANGUAGE. Кампания + 3 адсета + 3 объявления (по 5 языков). Ручной шаг — только автоправило.",
 
   "execution_order": [
-    "1. Загрузить 5 видео (ads_creative_upload_media × 5) — ПАРАЛЛЕЛЬНО",
-    "2. Создать кампанию (ads_create_campaign × 1)",
-    "3. Создать креатив 1 (ads_create_creative) — asset_feed_spec с 5 языками, primary_text 1",
-    "4. Создать адсет 1 (ads_create_ad_set) — is_dynamic_creative: true",
-    "5. Создать объявление 1 (ads_create_ad)",
-    "6. Создать креатив 2 — primary_text 2",
-    "7. Создать адсет 2",
-    "8. Создать объявление 2",
-    "9. Создать креатив 3 — primary_text 3",
-    "10. Создать адсет 3",
-    "11. Создать объявление 3",
-    "12. Опубликовать (ads_activate_entity на campaign)",
-    "13. Поставить на паузу 3 адсета (ads_update_entity × 3) — ПАРАЛЛЕЛЬНО",
-    "14. Юзеру: создать custom rule в Ads Manager для запуска в нужное время"
+    "1. Загрузить 5 видео (ads_creative_upload_media ×5) — по одному на язык",
+    "2. Создать кампанию (ads_create_campaign) — OUTCOME_LEADS, PAUSED",
+    "3. Адсет 1 (ads_create_ad_set) — targeting, pixel+Lead, destination_type WEBSITE, is_dynamic_creative false",
+    "4. Объявление 1 (ads_create_ad) — asset_feed_spec с 5 языками, body/title ГЕО = primary_text 1",
+    "5. Адсет 2 + объявление 2 (body/title ГЕО = primary_text 2)",
+    "6. Адсет 3 + объявление 3 (body/title ГЕО = primary_text 3)",
+    "7. Опубликовать (ads_activate_entity на campaign, object_ids = campaign + все адсеты + все объявления)",
+    "8. Поставить 3 адсета на паузу (ads_update_entity ×3)",
+    "9. Юзеру: создать custom rule (автоправило) в Ads Manager на время запуска"
   ],
-
-  "execution_pacing": {
-    "total_time": "8-10 минут",
-    "rule": "Не торопиться. После каждого шага подождать. По одному объекту за раз.",
-    "parallel_allowed": ["загрузка 5 видео", "пауза 3 адсетов"]
-  },
 
   "campaign_template": {
     "buying_type": "AUCTION",
     "objective": "OUTCOME_LEADS",
+    "objective_note": "OUTCOME_LEADS или OUTCOME_SALES — по воронке (туториал стр.129). НЕ OUTCOME_TRAFFIC.",
     "special_ad_categories": [],
     "status": "PAUSED",
-    "note": "Создаём в PAUSED, потом публикуем через ads_activate_entity"
+    "status_note": "Создаём в PAUSED, публикуем через ads_activate_entity"
   },
 
   "adset_template": {
-    "is_dynamic_creative": true,
-    "is_dynamic_creative_note": "ОБЯЗАТЕЛЬНО true — нужен для asset_feed_spec с языками. Нельзя изменить после создания!",
+    "is_dynamic_creative": false,
+    "is_dynamic_creative_note": "false при optimization_type LANGUAGE. Нельзя изменить после создания адсета!",
     "destination_type": "WEBSITE",
+    "destination_type_note": "Ставить WEBSITE при создании. Нельзя изменить после.",
     "optimization_goal": "OFFSITE_CONVERSIONS",
     "billing_event": "IMPRESSIONS",
     "daily_budget": 2000,
-    "daily_budget_note": "2000 = $20 в центах",
+    "daily_budget_note": "2000 = $20 в центах (ABO)",
     "promoted_object": {
       "pixel_id": "<из ТЗ>",
       "custom_event_type": "LEAD"
@@ -58,215 +50,152 @@
       "targeting_automation": {"advantage_audience": 0}
     },
     "advantage_audience_off_reason": "HARD_AGE_REQUIREMENT",
-
     "DO_NOT_SET": [
       "bid_strategy — default = LOWEST_COST_WITHOUT_CAP (Highest volume)",
-      "start_time — не трогать дату",
+      "start_time — не трогать дату запуска",
       "publisher_platforms — Advantage+ placements по умолчанию",
-      "instagram_actor_id — Instagram = Use Facebook Page"
+      "instagram_user_id — Instagram = Use Facebook Page"
     ]
   },
 
-  "creative_template": {
-    "description": "asset_feed_spec с 5 языками. Каждый креатив отличается только primary_text для языка ГЕО.",
+  "ad_creative_template": {
+    "note": "asset_feed_spec с optimization_type LANGUAGE. 5 языков. Между 3 адсетами отличается только body/title ГЕО-языка (primary_text из ТЗ).",
     "object_story_spec": {
       "page_id": "<FAN_PAGE_ID>"
     },
     "asset_feed_spec": {
-      "ad_formats": ["SINGLE_VIDEO"],
+      "optimization_type": "LANGUAGE",
       "videos": [
-        {"video_id": "<GEO_VIDEO>", "adlabels": [{"name": "geo"}]},
-        {"video_id": "<HINDI_VIDEO>", "adlabels": [{"name": "hindi"}]},
-        {"video_id": "<INDONESIAN_VIDEO>", "adlabels": [{"name": "indonesian"}]},
-        {"video_id": "<JAPANESE_VIDEO>", "adlabels": [{"name": "japanese"}]},
-        {"video_id": "<TAMIL_VIDEO>", "adlabels": [{"name": "tamil"}]}
+        {"video_id": "<VIDEO_1>", "adlabels": [{"name": "language_1"}]},
+        {"video_id": "<VIDEO_2>", "adlabels": [{"name": "language_2"}]},
+        {"video_id": "<VIDEO_3>", "adlabels": [{"name": "language_3"}]},
+        {"video_id": "<VIDEO_4>", "adlabels": [{"name": "language_4"}]},
+        {"video_id": "<VIDEO_GEO>", "adlabels": [{"name": "language_5"}]}
       ],
       "bodies": [
-        {"text": "<primary_text ГЕО из ТЗ>", "adlabels": [{"name": "geo"}]},
-        {"text": "<Hindi primary_text из пакета>", "adlabels": [{"name": "hindi"}]},
-        {"text": "<Indonesian primary_text из пакета>", "adlabels": [{"name": "indonesian"}]},
-        {"text": "<Japanese primary_text из пакета>", "adlabels": [{"name": "japanese"}]},
-        {"text": "<Tamil primary_text из пакета>", "adlabels": [{"name": "tamil"}]}
+        {"text": "<Tamil>", "adlabels": [{"name": "language_1"}]},
+        {"text": "<Hindi>", "adlabels": [{"name": "language_2"}]},
+        {"text": "<Indonesian>", "adlabels": [{"name": "language_3"}]},
+        {"text": "<Japanese>", "adlabels": [{"name": "language_4"}]},
+        {"text": "<ГЕО primary_text из ТЗ>", "adlabels": [{"name": "language_5"}]}
       ],
       "titles": [
-        {"text": "<headline ГЕО из ТЗ>", "adlabels": [{"name": "geo"}]},
-        {"text": "<Hindi headline из пакета>", "adlabels": [{"name": "hindi"}]},
-        {"text": "<Indonesian headline из пакета>", "adlabels": [{"name": "indonesian"}]},
-        {"text": "<Japanese headline из пакета>", "adlabels": [{"name": "japanese"}]},
-        {"text": "<Tamil headline из пакета>", "adlabels": [{"name": "tamil"}]}
+        {"text": "<Tamil>", "adlabels": [{"name": "language_1"}]},
+        {"text": "<Hindi>", "adlabels": [{"name": "language_2"}]},
+        {"text": "<Indonesian>", "adlabels": [{"name": "language_3"}]},
+        {"text": "<Japanese>", "adlabels": [{"name": "language_4"}]},
+        {"text": "<ГЕО headline из ТЗ>", "adlabels": [{"name": "language_5"}]}
       ],
+      "descriptions": [
+        {"text": " ", "adlabels": [{"name": "language_1"}]},
+        {"text": " ", "adlabels": [{"name": "language_2"}]},
+        {"text": " ", "adlabels": [{"name": "language_3"}]},
+        {"text": " ", "adlabels": [{"name": "language_4"}]},
+        {"text": " ", "adlabels": [{"name": "language_5"}]}
+      ],
+      "descriptions_note": "Пробел ' ' как placeholder, если в пакете нет описаний. Нужны ВСЕ 5 (count = числу правил).",
       "link_urls": [
-        {"website_url": "<Keitaro URL из ТЗ>", "display_url": "amazon.com", "adlabels": [{"name": "geo"}]},
-        {"website_url": "<Hindi Amazon URL из пакета>", "display_url": "amazon.com", "adlabels": [{"name": "hindi"}]},
-        {"website_url": "<Indonesian Amazon URL из пакета>", "display_url": "amazon.com", "adlabels": [{"name": "indonesian"}]},
-        {"website_url": "<Japanese Amazon URL из пакета>", "display_url": "amazon.com", "adlabels": [{"name": "japanese"}]},
-        {"website_url": "<Tamil Amazon URL из пакета>", "display_url": "amazon.com", "adlabels": [{"name": "tamil"}]}
+        {"website_url": "<Tamil Amazon>", "display_url": "amazon.com", "adlabels": [{"name": "language_1"}]},
+        {"website_url": "<Hindi Amazon>", "display_url": "amazon.com", "adlabels": [{"name": "language_2"}]},
+        {"website_url": "<Indonesian Amazon>", "display_url": "amazon.com", "adlabels": [{"name": "language_3"}]},
+        {"website_url": "<Japanese Amazon>", "display_url": "amazon.com", "adlabels": [{"name": "language_4"}]},
+        {"website_url": "<ГЕО Keitaro URL из ТЗ>", "display_url": "amazon.com", "adlabels": [{"name": "language_5"}]}
       ],
-      "asset_customization_rules_note": "ВАЖНО: поле comment — только для документации, НЕ отправлять в API!",
+      "call_to_action_types": [
+        {"value": "LEARN_MORE", "adlabels": [{"name": "language_1"}]},
+        {"value": "LEARN_MORE", "adlabels": [{"name": "language_2"}]},
+        {"value": "LEARN_MORE", "adlabels": [{"name": "language_3"}]},
+        {"value": "LEARN_MORE", "adlabels": [{"name": "language_4"}]},
+        {"value": "LEARN_MORE", "adlabels": [{"name": "language_5"}]}
+      ],
+      "call_to_action_types_note": "ОБЪЕКТНЫЙ формат {value, adlabels}, по одному на язык. НЕ плоский массив строк — даёт ошибку 100.",
       "asset_customization_rules": [
         {
-          "_doc": "Tamil = DEFAULT (заглушка, ловит всех кто не совпал)",
-          "is_default": true,
-          "video_label": {"name": "tamil"},
-          "body_label": {"name": "tamil"},
-          "title_label": {"name": "tamil"},
-          "link_url_label": {"name": "tamil"}
+          "customization_spec": {"locales": [48]},
+          "video_label": {"name": "language_1"},
+          "body_label": {"name": "language_1"},
+          "title_label": {"name": "language_1"},
+          "description_label": {"name": "language_1"},
+          "link_url_label": {"name": "language_1"},
+          "call_to_action_type_label": {"name": "language_1"}
         },
         {
-          "_doc": "Hindi (заглушка)",
           "customization_spec": {"locales": [46]},
-          "is_default": false,
-          "video_label": {"name": "hindi"},
-          "body_label": {"name": "hindi"},
-          "title_label": {"name": "hindi"},
-          "link_url_label": {"name": "hindi"}
+          "video_label": {"name": "language_2"},
+          "body_label": {"name": "language_2"},
+          "title_label": {"name": "language_2"},
+          "description_label": {"name": "language_2"},
+          "link_url_label": {"name": "language_2"},
+          "call_to_action_type_label": {"name": "language_2"}
         },
         {
-          "_doc": "Indonesian (заглушка)",
           "customization_spec": {"locales": [25]},
-          "is_default": false,
-          "video_label": {"name": "indonesian"},
-          "body_label": {"name": "indonesian"},
-          "title_label": {"name": "indonesian"},
-          "link_url_label": {"name": "indonesian"}
+          "video_label": {"name": "language_3"},
+          "body_label": {"name": "language_3"},
+          "title_label": {"name": "language_3"},
+          "description_label": {"name": "language_3"},
+          "link_url_label": {"name": "language_3"},
+          "call_to_action_type_label": {"name": "language_3"}
         },
         {
-          "_doc": "Japanese (заглушка)",
           "customization_spec": {"locales": [11]},
-          "is_default": false,
-          "video_label": {"name": "japanese"},
-          "body_label": {"name": "japanese"},
-          "title_label": {"name": "japanese"},
-          "link_url_label": {"name": "japanese"}
+          "video_label": {"name": "language_4"},
+          "body_label": {"name": "language_4"},
+          "title_label": {"name": "language_4"},
+          "description_label": {"name": "language_4"},
+          "link_url_label": {"name": "language_4"},
+          "call_to_action_type_label": {"name": "language_4"}
         },
         {
-          "_doc": "Язык ГЕО (оригинальный креатив из ТЗ)",
           "customization_spec": {"locales": ["<GEO_LOCALE_ID>"]},
-          "is_default": false,
-          "video_label": {"name": "geo"},
-          "body_label": {"name": "geo"},
-          "title_label": {"name": "geo"},
-          "link_url_label": {"name": "geo"}
+          "video_label": {"name": "language_5"},
+          "body_label": {"name": "language_5"},
+          "title_label": {"name": "language_5"},
+          "description_label": {"name": "language_5"},
+          "link_url_label": {"name": "language_5"},
+          "call_to_action_type_label": {"name": "language_5"}
         }
       ]
     },
     "url_tags": "utm_code=dimasik777",
-    "contextual_multi_ads": {"enroll_status": "OPT_OUT"},
-    "degrees_of_freedom_spec": {
-      "creative_features_spec": {
-        "image_touchups": {"enroll_status": "OPT_OUT"},
-        "text_optimizations": {"enroll_status": "OPT_OUT"},
-        "inline_comment": {"enroll_status": "OPT_OUT"},
-        "image_animation": {"enroll_status": "OPT_OUT"},
-        "image_uncrop": {"enroll_status": "OPT_OUT"},
-        "adapt_to_placement": {"enroll_status": "OPT_OUT"},
-        "enhance_cta": {"enroll_status": "OPT_OUT"},
-        "text_generation": {"enroll_status": "OPT_OUT"},
-        "image_background_gen": {"enroll_status": "OPT_OUT"},
-        "site_extensions": {"enroll_status": "OPT_OUT"},
-        "product_extensions": {"enroll_status": "OPT_OUT"},
-        "description_automation": {"enroll_status": "OPT_OUT"},
-        "video_auto_crop": {"enroll_status": "OPT_OUT"},
-        "video_filtering": {"enroll_status": "OPT_OUT"}
-      }
-    },
-
-    "DO_NOT_SET": [
-      "instagram_user_id — Instagram = Use Facebook Page (Meta сам проставляет)",
-      "lead_gen_form_id — browser add-ons = None (не ставить)",
-      "descriptions — вызывает ошибки в asset_feed_spec",
-      "call_to_actions — вызывает ошибки в asset_feed_spec",
-      "call_to_action_types — для OUTCOME_LEADS Meta автогенерирует call_to_actions с lead_gen_form_id:0, CTA default = LEARN_MORE"
-    ]
-  },
-
-  "ad_template": {
-    "creative": {"creative_id": "<ID созданного креатива>"},
-    "status": "PAUSED"
-  },
-
-  "language_structure": {
-    "total": 5,
-    "default": {
-      "language": "Tamil",
-      "locale_id": 48,
-      "type": "заглушка",
-      "note": "Ловит всех кто не совпал с added languages"
-    },
-    "added_stubs": [
-      {"language": "Hindi", "locale_id": 46},
-      {"language": "Indonesian", "locale_id": 25},
-      {"language": "Japanese", "locale_id": 11}
-    ],
-    "added_geo": {
-      "language": "<из ТЗ>",
-      "locale_id": "<нужен для каждого ГЕО>",
-      "type": "оригинальный креатив",
-      "note": "Единственный язык который меняется каждый залив"
-    }
+    "contextual_multi_ads": {"enroll_status": "OPT_OUT"}
   },
 
   "critical_rules": {
-    "1_attribution": {
-      "description": "ВСЕГДА 3 типа: click + view + engagement, все по 1 дню",
-      "mistake": "Если забыть ENGAGED_VIDEO_VIEW — будет неправильная атрибуция"
-    },
-    "2_multi_advertiser": {
-      "description": "ВСЕГДА OPT_OUT на уровне креатива",
-      "field": "contextual_multi_ads.enroll_status = OPT_OUT"
-    },
-    "3_languages": {
-      "description": "Автоматически через API: asset_feed_spec + asset_customization_rules",
-      "default": "Tamil (заглушка)",
-      "added": "Hindi, Indonesian, Japanese (заглушки) + язык ГЕО (оригинал)"
-    },
-    "4_browser_addons": {
-      "description": "None = default через API",
-      "how": "НЕ включать lead_gen_form_id И НЕ включать call_to_action_types в asset_feed_spec. Для OUTCOME_LEADS call_to_action_types заставляет Meta автогенерировать call_to_actions с lead_gen_form_id:0."
-    },
-    "5_bid_strategy": {
-      "description": "Highest volume (LOWEST_COST_WITHOUT_CAP) = DEFAULT",
-      "how": "НЕ ставить bid_strategy вообще"
-    },
-    "6_creative_enhancements": {
-      "description": "ВСЕ Advantage+ creative enhancements = OFF",
-      "how": "degrees_of_freedom_spec.creative_features_spec = все OPT_OUT"
-    },
-    "7_instagram": {
-      "description": "Use Facebook Page = НЕ ставить instagram_user_id"
-    },
-    "8_start_time": {
-      "description": "НЕ ставить start_time на адсете"
-    },
-    "9_asset_feed_spec_gotchas": {
-      "NO_descriptions": "НЕ включать descriptions в asset_feed_spec",
-      "NO_call_to_actions": "НЕ включать call_to_actions в asset_feed_spec",
-      "NO_call_to_action_types": "НЕ включать call_to_action_types в asset_feed_spec для OUTCOME_LEADS — Meta автогенерирует call_to_actions с lead_gen_form_id:0. CTA default = LEARN_MORE.",
-      "NO_description_label": "НЕ включать description_label в rules",
-      "default_rule": "Для default правила (Tamil) НЕ указывать customization_spec — только is_default: true"
-    }
+    "1_cta_format": "call_to_action_types = массив ОБЪЕКТОВ {value, adlabels}, по одному на язык (count = числу правил). НЕ плоский массив строк — это была причина ошибки 100.",
+    "2_asset_counts": "Все типы ассетов (videos, bodies, titles, descriptions, link_urls, call_to_action_types) — одинаковое число = числу правил (5).",
+    "3_no_is_default": "НЕ использовать is_default. У КАЖДОГО правила свой customization_spec.locales (включая Tamil = 48).",
+    "4_all_labels": "Каждое правило содержит ВСЕ label-ы: video_label, body_label, title_label, description_label, link_url_label, call_to_action_type_label.",
+    "5_object_story_spec": "Передавать object_story_spec { page_id } вместе с asset_feed_spec.",
+    "6_dynamic_creative": "is_dynamic_creative: false на адсете (при optimization_type LANGUAGE).",
+    "7_attribution": "Всегда 3 типа атрибуции по 1 дню: CLICK_THROUGH, VIEW_THROUGH, ENGAGED_VIDEO_VIEW.",
+    "8_multi_advertiser": "contextual_multi_ads.enroll_status = OPT_OUT.",
+    "9_instagram": "Use Facebook Page — НЕ ставить instagram_user_id.",
+    "10_destination": "destination_type WEBSITE при создании адсета (нельзя изменить после)."
+  },
+
+  "locale_ids": {"Tamil": 48, "Hindi": 46, "Indonesian": 25, "Japanese": 11, "Polish": 17},
+  "locale_ids_note": "ID нового ГЕО-языка: GET /search?type=adlocale&q=<язык> через Marketing API.",
+
+  "language_structure": {
+    "total": 5,
+    "stubs": ["Tamil(48)", "Hindi(46)", "Indonesian(25)", "Japanese(11)"],
+    "geo": "<язык ГЕО> — единственный с оригинальным креативом/текстом из ТЗ, меняется каждый залив",
+    "note": "4 заглушки (одинаковые из пакета) + 1 ГЕО-язык. У каждого свой locale, без is_default."
   },
 
   "publishing_sequence": {
-    "step_1": "ads_activate_entity на campaign",
-    "step_2": "Подождать пока status станет live",
-    "step_3": "ads_update_entity × 3: status=PAUSED на каждый адсет — ПАРАЛЛЕЛЬНО",
-    "step_4": "Юзеру: создать custom rule в Ads Manager для запуска в нужное время"
+    "step_1": "ads_activate_entity на campaign (object_ids = campaign + все адсеты + все объявления)",
+    "step_2": "Дождаться пока status станет live",
+    "step_3": "ads_update_entity ×3: status=PAUSED на каждый адсет",
+    "step_4": "Юзеру: создать custom rule в Ads Manager на время запуска"
   },
 
   "cleanup_if_error": {
-    "description": "Если залив пошёл не так — чистка без поломки аккаунта",
+    "note": "Чистка без поломки аккаунта",
     "steps": [
-      "1. discard_draft_changes на каждый адсет (с preview + confirm)",
-      "2. discard_draft_changes на кампанию",
-      "3. ads_update_entity: status=DELETED на кампанию",
-      "4. ads_activate_entity на кампанию (публикует удаление)"
+      "Опубликованную кампанию: ads_update_entity status=DELETED → ads_activate_entity (публикует удаление)",
+      "Неопубликованный драфт (новая кампания): ads_update_entity discard_draft_changes=true (preview → повтор с confirmation_token)"
     ]
-  },
-
-  "browser_addons_explanation": {
-    "none_via_api": "При создании через API без lead_gen_form_id И без call_to_action_types — browser add-ons = None автоматически.",
-    "ui_behavior": "В Ads Manager при выборе фанпейджа Meta переключает на Instant Form. Через API этого не происходит.",
-    "CRITICAL_FIX": "Для OUTCOME_LEADS: call_to_action_types в asset_feed_spec заставляет Meta автогенерировать call_to_actions с lead_gen_form_id:0, что вызывает ошибку валидации. РЕШЕНИЕ: не включать call_to_action_types — CTA по умолчанию = LEARN_MORE для WEBSITE destination."
   }
 }

@@ -2,7 +2,7 @@
   "campaign_defaults": {
     "buying_type": "AUCTION",
     "objective": "OUTCOME_LEADS",
-    "objective_note": "OUTCOME_LEADS требует lead_gen_form_id при asset_feed_spec — альтернатива: OUTCOME_TRAFFIC + OFFSITE_CONVERSIONS + Lead event (проверено, работает).",
+    "objective_note": "OUTCOME_LEADS или OUTCOME_SALES (по туториалу коллеги, стр.129). НЕ OUTCOME_TRAFFIC. Прошлый вывод про lead_gen_form_id был НЕВЕРНЫМ: ошибку 100 давал битый call_to_action_types (плоский массив строк вместо объектов с adlabels), а не objective.",
     "special_ad_categories": [],
     "budget_sharing": false
   },
@@ -40,8 +40,8 @@
     "creative_type_note": "asset_feed_spec с optimization_type: LANGUAGE + asset_customization_rules. Адсет: is_dynamic_creative: false.",
     "optimization_type": "LANGUAGE",
     "optimization_type_note": "КЛЮЧЕВОЙ параметр! Добавлять в asset_feed_spec. Без него Languages toggle = Off в UI.",
-    "call_to_action_types": ["LEARN_MORE"],
-    "call_to_action_types_note": "Плоский массив строк ['LEARN_MORE']. Объектный формат call_to_actions с adlabels тоже работает через MCP. Один CTA для всех языков.",
+    "call_to_action_types": [{"value": "LEARN_MORE", "adlabels": [{"name": "language_N"}]}],
+    "call_to_action_types_note": "ОБЯЗАТЕЛЬНО объектный формат {value, adlabels}, ПО ОДНОМУ на каждый язык (count = числу правил, обычно 5). НЕ плоский массив строк — он даёт ошибку 100, т.к. call_to_action_type_label в правилах ссылается на несуществующие метки. value='LEARN_MORE' для всех.",
     "descriptions_placeholder": " ",
     "descriptions_note": "Обязательно включать descriptions в asset_feed_spec с пробелом как placeholder + description_label в каждом rule.",
     "display_url": "amazon.com",
@@ -57,17 +57,18 @@
     "creative_structure": {
       "object_story_spec": "ОБЯЗАТЕЛЬНО передавать { page_id } вместе с asset_feed_spec",
       "asset_feed_spec_fields": ["optimization_type", "videos", "bodies", "titles", "descriptions", "link_urls", "call_to_action_types", "asset_customization_rules"],
-      "rule_labels": ["body_label", "title_label", "description_label", "video_label", "link_url_label"],
-      "rule_labels_note": "Каждый rule в asset_customization_rules ДОЛЖЕН содержать все label-ы. image_label — только если картинки, video_label — если видео.",
+      "rule_labels": ["body_label", "title_label", "description_label", "video_label", "link_url_label", "call_to_action_type_label"],
+      "rule_labels_note": "Каждый rule содержит ВСЕ label-ы (включая call_to_action_type_label) + свой customization_spec.locales. image_label — если картинки, video_label — если видео. НЕ использовать is_default — у КАЖДОГО правила явная локаль (по туториалу коллеги).",
+      "asset_count_rule": "Все типы ассетов (videos/images, bodies, titles, descriptions, link_urls, call_to_action_types) — ОДИНАКОВОЕ число вариантов = числу правил. 5 правил → по 5 каждого ассета.",
       "min_rules": 2,
       "recommended_rules": 5,
-      "our_rules": "5 языков: Tamil (default) + Hindi + Indonesian + Japanese + GEO-язык"
+      "our_rules": "5 языков, у каждого свой locale (без is_default): Tamil(48) + Hindi(46) + Indonesian(25) + Japanese(11) + GEO-язык"
     }
   },
 
   "languages": {
     "default_language": "Tamil",
-    "default_language_note": "Tamil = default заглушка. Показывается всем, чей язык не совпал с added.",
+    "default_language_note": "Tamil = одна из заглушек, locale 48. По туториалу коллеги НЕ ставится is_default — у Tamil своя явная локаль, как и у остальных.",
     "added_standard": ["Hindi", "Indonesian", "Japanese"],
     "added_standard_note": "Заглушки — всегда одинаковые креативы/тексты/ссылки из пакетов",
     "added_geo": "Язык ГЕО из ТЗ",
@@ -78,8 +79,10 @@
       "Tamil": 48,
       "Hindi": 46,
       "Indonesian": 25,
-      "Japanese": 11
-    }
+      "Japanese": 11,
+      "Polish": 17
+    },
+    "locale_ids_note": "ID нового ГЕО-языка: GET /search?type=adlocale&q=<язык> через Marketing API."
   },
 
   "structure": {
