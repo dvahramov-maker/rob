@@ -41,7 +41,7 @@
     "optimization_type": "LANGUAGE",
     "optimization_type_note": "КЛЮЧЕВОЙ параметр! Добавлять в asset_feed_spec. Без него Languages toggle = Off в UI.",
     "call_to_action_types": ["SEE_DETAILS"],
-    "call_to_action_types_note": "ПЛОСКИЙ массив строк — ПРОВЕРЕНО РАБОТАЕТ (коннектор требует именно так, НЕ объектный формат {value, adlabels}). С PT/11.12 юзер выбрал SEE_DETAILS вместо LEARN_MORE (чисто надпись кнопки, на Browser add-ons / None-гейт НЕ влияет). Если коннектор отклонит SEE_DETAILS на первом заливе — откатить на LEARN_MORE (проверено рабочий). Ссылку на каждый язык даёт link_urls + link_url_label в правилах, а НЕ call_to_actions / call_to_action_type_label.",
+    "call_to_action_types_note": "ПЛОСКИЙ массив строк — ПРОВЕРЕНО РАБОТАЕТ (коннектор требует именно так, НЕ объектный формат {value, adlabels}). Юзер выбрал SEE_DETAILS вместо LEARN_MORE (чисто надпись кнопки, на Browser add-ons / None-гейт НЕ влияет). SEE_DETAILS ПРОВЕРЕН РАБОЧИМ на TR/11.12 (коннектор принял, active_errors []). LEARN_MORE тоже рабочий — запасной. Ссылку на каждый язык даёт link_urls + link_url_label в правилах, а НЕ call_to_actions / call_to_action_type_label.",
     "ad_formats": ["SINGLE_VIDEO"],
     "ad_formats_note": "ОБЯЗАТЕЛЬНО ad_formats:['SINGLE_VIDEO'] в asset_feed_spec. Без него комбинированное дефолтное правило (is_default+locale) даёт ошибку 1885374 'An asset feed can have exactly one ad format'.",
     "descriptions_required": true,
@@ -90,7 +90,8 @@
       "Serbian": 42,
       "Slovak": 33,
       "Lithuanian": 40,
-      "Portuguese": 31
+      "Portuguese": 31,
+      "Turkish": 19
     },
     "locale_ids_note": "ВНИМАНИЕ: Polish=15, НЕ 17! 17 = Russian. Bosnian=55 (ПОДТВЕРЖДЕНО в UI Meta на заливе BA/11.12). Slovak(sk_SK)=33 (прислал юзер на SK/11.12 — сверить в UI 'Manage languages' перед публикацией, пока НЕ подтверждён визуально). Lithuanian(lt_LT)=40 (прислал юзер на LT/11.12 — сверить в UI). Portuguese(pt_PT)=31 (прислал юзер на PT/11.12 — сверить в UI). Croatian=38, Serbian=42 — совпали со старой таблицей FbDevWiki, но в UI НЕ проверялись. ВСЕГДА проверять ID нового ГЕО-языка (спросить нейронку + визуально сверить в UI 'Manage languages'), НЕ угадывать."
   },
@@ -212,8 +213,8 @@
 
   "standard_creatives": {
     "rotation": "SEQUENTIAL",
-    "current_pack": 3,
-    "current_pack_note": "Указатель на СЛЕДУЮЩИЙ пак. История: PL(09.12)→pack3; BA/Суставы(11.12)→pack2; SK/Суставы(11.12)→pack3; LT/Суставы(11.12)→pack1; PT/Суставы(11.12)→pack2. Следующий залив→pack3. После каждого залива сдвигать 1→2→3→1.",
+    "current_pack": 1,
+    "current_pack_note": "Указатель на СЛЕДУЮЩИЙ пак. История: PL(09.12)→pack3; BA/Суставы(11.12)→pack2; SK/Суставы(11.12)→pack3; LT/Суставы(11.12)→pack1; PT/Суставы(11.12)→pack2; TR/Суставы(11.12)→pack3. Следующий залив→pack1. После каждого залива сдвигать 1→2→3→1.",
     "video_folders_note": "ВНИМАНИЕ: имена видеофайлов в Drive-папках НЕ всегда совпадают с номером пака (в папке pack 1 лежали ролики set-2: tamil2/hindi2/...). Это не ломает залив — маски переиспользуются по языку, тексты/ссылки берутся из нужного пака. При заливе просто энумерировать папку из заявки (см. runbook proven_video_pipeline) и заливать что есть.",
     "packs": {
       "1": {
@@ -313,7 +314,7 @@
       "launch_counts": {
         "1551065754750031": {"name": "Carolyn Reyes", "connector": "ua-king-videoselfie-1", "campaigns_by_us": 2, "launches": ["PL 09.12", "BA/Суставы 11.12"]},
         "104430442761792": {"name": "Raymere Nicole Connor", "connector": "ua-king-old-6", "account": "1732991727733230", "campaigns_by_us": 2, "launches": ["SK/Суставы 11.12", "LT/Суставы 11.12"]},
-        "104344466104360": {"name": "Hunter Grace Pilla", "connector": "ua-king-old-6", "account": "2256471075192778", "campaigns_by_us": 1, "launches": ["PT/Суставы 11.12"]}
+        "104344466104360": {"name": "Hunter Grace Pilla", "connector": "ua-king-old-6", "account": "2256471075192778", "campaigns_by_us": 2, "launches": ["PT/Суставы 11.12", "TR/Суставы 11.12"]}
       },
       "launch_counts_note": "Счётчик кампаний, созданных нами на каждой фанке. Увеличивать после каждого залива. Использовать для выбора наименее залитой."
     }
