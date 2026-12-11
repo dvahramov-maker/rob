@@ -55,7 +55,7 @@
     "advantage_plus_creative": "DO_NOT_SET",
     "advantage_plus_creative_note": "НЕ ставить degrees_of_freedom_spec — большинство ключей невалидны для asset_feed_spec креативов.",
     "browser_addons": "NONE",
-    "browser_addons_note": "API default = None когда нет lead_gen_form_id. Не нужно специальное поле.",
+    "browser_addons_note": "РУЧНОЙ ГЕЙТ (подтверждено юзером на PT/11.12: после создания через API None НЕ стоял, юзер ставил вручную). 'Browser add-ons' — это НЕ отдельное поле API, а UI-отображение того, прикреплена ли к креативу лид-форма / Messenger / WhatsApp / Call / Instant Experience / FB event. У нас: website link + CTA + без формы = по смыслу None, НО для цели OUTCOME_LEADS редактор Ads Manager сам подсвечивает 'Instant form (suggested)' и юзер переключает на None на каждом объявлении. Текст кнопки (LEARN_MORE vs SEE_DETAILS) на это НЕ влияет — обе просто ссылки на сайт, гейт остаётся. Убрал бы гейт только другой objective (Sales/Traffic), но мы льём на Leads под пиксель/LEAD.",
     "creative_structure": {
       "object_story_spec": "ОБЯЗАТЕЛЬНО передавать { page_id } вместе с asset_feed_spec",
       "asset_feed_spec_fields": ["optimization_type", "ad_formats", "videos", "bodies", "titles", "descriptions", "link_urls", "call_to_action_types", "asset_customization_rules"],
