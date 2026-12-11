@@ -115,8 +115,8 @@
         {"website_url": "<Japanese Amazon>", "display_url": "amazon.com", "adlabels": [{"name": "language_4"}]},
         {"website_url": "<ГЕО Keitaro URL из ТЗ>", "display_url": "amazon.com", "adlabels": [{"name": "language_5"}]}
       ],
-      "call_to_action_types": ["LEARN_MORE"],
-      "call_to_action_types_note": "ПЛОСКИЙ массив строк, ОДИН на всех. НЕ объектный формат, НЕ call_to_actions. Ссылку на язык даёт link_urls + link_url_label.",
+      "call_to_action_types": ["SEE_DETAILS"],
+      "call_to_action_types_note": "ПЛОСКИЙ массив строк, ОДИН на всех. НЕ объектный формат, НЕ call_to_actions. С PT/11.12 юзер выбрал SEE_DETAILS вместо LEARN_MORE (надпись кнопки, на None-гейт НЕ влияет). Если коннектор отклонит — откатить на LEARN_MORE. Ссылку на язык даёт link_urls + link_url_label.",
       "asset_customization_rules": [
         {
           "is_default": true,
@@ -167,7 +167,7 @@
   },
 
   "critical_rules": {
-    "1_cta_format": "call_to_action_types = ПЛОСКИЙ ['LEARN_MORE'], один на всех. НЕ объекты, НЕ call_to_actions, НЕ call_to_action_type_label в правилах.",
+    "1_cta_format": "call_to_action_types = ПЛОСКИЙ массив строк, один на всех (['SEE_DETAILS'] с PT/11.12; раньше ['LEARN_MORE'] — обе рабочие, SEE_DETAILS если коннектор примет). НЕ объекты, НЕ call_to_actions, НЕ call_to_action_type_label в правилах.",
     "2_ad_formats": "asset_feed_spec.ad_formats = ['SINGLE_VIDEO'] — ОБЯЗАТЕЛЬНО (иначе 1885374 при комбинированном дефолте).",
     "3_default_rule": "РОВНО одно правило is_default:true И с customization_spec.locales:[48] (тамильская маска). Без дефолта → 2490266. Дефолт без locale → UI-ошибка 'default language' при публикации.",
     "4_descriptions": "descriptions ОБЯЗАТЕЛЬНЫ, реальный непустой текст на каждый язык (не ' '). Иначе 1885817.",
