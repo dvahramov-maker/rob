@@ -89,9 +89,10 @@
       "Croatian": 38,
       "Serbian": 42,
       "Slovak": 33,
-      "Lithuanian": 40
+      "Lithuanian": 40,
+      "Portuguese": 31
     },
-    "locale_ids_note": "ВНИМАНИЕ: Polish=15, НЕ 17! 17 = Russian. Bosnian=55 (ПОДТВЕРЖДЕНО в UI Meta на заливе BA/11.12). Slovak(sk_SK)=33 (прислал юзер на SK/11.12 — сверить в UI 'Manage languages' перед публикацией, пока НЕ подтверждён визуально). Lithuanian(lt_LT)=40 (прислал юзер на LT/11.12 — сверить в UI 'Manage languages' перед публикацией, пока НЕ подтверждён визуально). Croatian=38, Serbian=42 — совпали со старой таблицей FbDevWiki, но в UI НЕ проверялись. ВСЕГДА проверять ID нового ГЕО-языка (спросить нейронку + визуально сверить в UI 'Manage languages'), НЕ угадывать."
+    "locale_ids_note": "ВНИМАНИЕ: Polish=15, НЕ 17! 17 = Russian. Bosnian=55 (ПОДТВЕРЖДЕНО в UI Meta на заливе BA/11.12). Slovak(sk_SK)=33 (прислал юзер на SK/11.12 — сверить в UI 'Manage languages' перед публикацией, пока НЕ подтверждён визуально). Lithuanian(lt_LT)=40 (прислал юзер на LT/11.12 — сверить в UI). Portuguese(pt_PT)=31 (прислал юзер на PT/11.12 — сверить в UI). Croatian=38, Serbian=42 — совпали со старой таблицей FbDevWiki, но в UI НЕ проверялись. ВСЕГДА проверять ID нового ГЕО-языка (спросить нейронку + визуально сверить в UI 'Manage languages'), НЕ угадывать."
   },
 
   "structure": {
@@ -211,8 +212,8 @@
 
   "standard_creatives": {
     "rotation": "SEQUENTIAL",
-    "current_pack": 2,
-    "current_pack_note": "Указатель на СЛЕДУЮЩИЙ пак. История: PL(09.12)→pack3; BA/Суставы(11.12)→pack2; SK/Суставы(11.12)→pack3; LT/Суставы(11.12)→pack1. Следующий залив→pack2. После каждого залива сдвигать 1→2→3→1.",
+    "current_pack": 3,
+    "current_pack_note": "Указатель на СЛЕДУЮЩИЙ пак. История: PL(09.12)→pack3; BA/Суставы(11.12)→pack2; SK/Суставы(11.12)→pack3; LT/Суставы(11.12)→pack1; PT/Суставы(11.12)→pack2. Следующий залив→pack3. После каждого залива сдвигать 1→2→3→1.",
     "video_folders_note": "ВНИМАНИЕ: имена видеофайлов в Drive-папках НЕ всегда совпадают с номером пака (в папке pack 1 лежали ролики set-2: tamil2/hindi2/...). Это не ломает залив — маски переиспользуются по языку, тексты/ссылки берутся из нужного пака. При заливе просто энумерировать папку из заявки (см. runbook proven_video_pipeline) и заливать что есть.",
     "packs": {
       "1": {
@@ -311,7 +312,8 @@
       "start_fanpage": "Carolyn Reyes 1551065754750031 — на неё уже успешно залились, правила+IG готовы.",
       "launch_counts": {
         "1551065754750031": {"name": "Carolyn Reyes", "connector": "ua-king-videoselfie-1", "campaigns_by_us": 2, "launches": ["PL 09.12", "BA/Суставы 11.12"]},
-        "104430442761792": {"name": "Raymere Nicole Connor", "connector": "ua-king-old-6", "account": "1732991727733230", "campaigns_by_us": 2, "launches": ["SK/Суставы 11.12", "LT/Суставы 11.12"]}
+        "104430442761792": {"name": "Raymere Nicole Connor", "connector": "ua-king-old-6", "account": "1732991727733230", "campaigns_by_us": 2, "launches": ["SK/Суставы 11.12", "LT/Суставы 11.12"]},
+        "104344466104360": {"name": "Hunter Grace Pilla", "connector": "ua-king-old-6", "account": "2256471075192778", "campaigns_by_us": 1, "launches": ["PT/Суставы 11.12"]}
       },
       "launch_counts_note": "Счётчик кампаний, созданных нами на каждой фанке. Увеличивать после каждого залива. Использовать для выбора наименее залитой."
     }

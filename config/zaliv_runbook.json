@@ -181,8 +181,9 @@
     "12_no_touch_ui_languages": "Тумблер 'Languages' в UI (перевод объявления) — НЕ наш механизм, оставлять OFF. Окно 'Manage languages' не редактировать (несовместимо с asset_feed_spec)."
   },
 
-  "locale_ids": {"Tamil": 48, "Hindi": 46, "Indonesian": 25, "Japanese": 11, "Polish": 15, "Russian": 17, "Bosnian": 55, "Croatian": 38, "Serbian": 42, "Slovak": 33, "Lithuanian": 40},
-  "locale_ids_note": "Polish=15, НЕ 17! 17 = Russian. Bosnian=55 (подтверждено в UI на BA/11.12). Slovak sk_SK=33 (прислал юзер на SK/11.12, сверить в UI перед публикацией). Lithuanian lt_LT=40 (прислал юзер на LT/11.12, сверить в UI перед публикацией). Croatian=38, Serbian=42 (не проверены в UI). ID нового ГЕО-языка: спросить нейронку + сверить визуально в UI 'Manage languages'.",
+  "locale_ids": {"Tamil": 48, "Hindi": 46, "Indonesian": 25, "Japanese": 11, "Polish": 15, "Russian": 17, "Bosnian": 55, "Croatian": 38, "Serbian": 42, "Slovak": 33, "Lithuanian": 40, "Portuguese": 31},
+  "locale_ids_note": "Polish=15, НЕ 17! 17 = Russian. Bosnian=55 (подтверждено в UI на BA/11.12). Slovak sk_SK=33 (прислал юзер на SK/11.12, сверить в UI). Lithuanian lt_LT=40 (прислал юзер на LT/11.12, сверить в UI). Portuguese pt_PT=31 (прислал юзер на PT/11.12, сверить в UI). Croatian=38, Serbian=42 (не проверены в UI). ID нового ГЕО-языка: спросить нейронку + сверить визуально в UI 'Manage languages'.",
+  "geo_exclude_regions_note": "Если в заявке есть 'Exclude ГЕО' на уровне РЕГИОНОВ (напр. PT: Madeira, Azores) — для API нужны region-ключи Meta (excluded_geo_locations.regions[].key). Graph API /search?type=adgeolocation из этой среды НЕДОСТУПЕН (нет токена, graph.facebook.com не в allowlist), в коннекторе гео-поиска нет. Поэтому: либо юзер присылает ключи, либо исключение регионов делается юзером в UI при публикации (вписать названия в Excluded locations на каждом адсете). Страну целиком указываем в geo_locations.countries как обычно.",
 
   "manual_ui_gates_before_publish": {
     "note": "ВСЕГДА предупреждать юзера: после создания объявлений через API в UI остаются 2 ручных гейта (в active_errors НЕ видны). На КАЖДОМ объявлении перед публикацией:",
