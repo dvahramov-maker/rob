@@ -279,13 +279,17 @@
 
   "zaliv_form": {
     "description": "Когда юзер пишет 'залив', присылать эту форму",
-    "template": "📋 ФОРМА ЗАЛИВА\n\n```\nГЕО: \nExclude ГЕО (если есть): \nВертикаль: \nПиксель: \nСсылка на креатив (veed или Google Drive): \nСсылка на КТ (Keitaro): \nНазвание потока: \nHeadline: \n\nPrimary text 1:\n\nPrimary text 2:\n\nPrimary text 3:\n```",
+    "template": "📋 ЗАЯВКА НА ЗАЛИВ\n\n```\n— ГЕО (страна): \n— Exclude ГЕО (если есть): \n— Язык ГЕО (для маскировки, locale проверю сам): \n— Вертикаль: \n— Пиксель (ID или название): \n— Ссылка на креатив ГЕО (veed / Google Drive): \n— Ссылка на оффер (Keitaro КТ): \n— Название потока: \n— Дата и время запуска (для автоправила): \n\n— Headline (ГЕО): \n— Короткое описание (ГЕО, 1 строка): \n\n— Primary text 1: \n\n— Primary text 2: \n\n— Primary text 3: \n\n(опционально — иначе беру по рабочей схеме)\n— Рекламный аккаунт: \n— Фан-страница: \n— Бюджет на адсет ($/день): \n```",
     "auto_fields": {
-      "connector": "ua-king-old-6",
-      "account": "из ТЗ или по ротации",
-      "pack": "следующий по ротации",
-      "fanpage": "наименее используемый",
-      "pixels": "показать список доступных активных пикселей"
+      "connector": "ua-king-videoselfie-1 (рабочий, проверен)",
+      "account": "1823886398649628 (广州陵想贸易-3) — на нём провижинен page-backed IG; иначе из ТЗ",
+      "fanpage": "Carolyn Reyes 1551065754750031 (page-backed IG уже стоит и подхватывается сам); новая страница → разовый провижининг 'Use Facebook Page'",
+      "pack": "следующий по ротации (маски Tamil/Hindi/Indonesian/Japanese)",
+      "masks_languages": "4 заглушки фиксированные (Tamil=48 дефолт-маска, Hindi=46, Indonesian=25, Japanese=11); 5-й = ГЕО-язык с реальным оффером",
+      "geo_locale": "проверить ID через GET /search?type=adlocale (Polish=15, НЕ 17)",
+      "budget": "$20/день на адсет (2000 центов), ABO",
+      "structure": "кампания OUTCOME_LEADS + 3 адсета (отличаются только primary text) + по 1 объявлению на 5 языков",
+      "pixels": "показать список доступных активных пикселей, если не задан"
     }
   },
 
@@ -327,7 +331,8 @@
       "account": "1823886398649628",
       "connector": "ua-king-videoselfie-1",
       "instagram_user_id": "17841412637615301",
-      "threads_user_id": "17841480847426665"
+      "threads_user_id": "17841480847426665",
+      "verified": "ПРОВЕРЕНО: залив PL/Суставы опубликован ACTIVE end-to-end. page-backed IG ('Use Facebook Page') теперь подхватывается автоматически на этой странице — ручной провижининг больше не нужен для неё."
     }
   }
 }
