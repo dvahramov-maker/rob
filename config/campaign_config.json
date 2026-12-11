@@ -84,9 +84,12 @@
       "Indonesian": 25,
       "Japanese": 11,
       "Polish": 15,
-      "Russian": 17
+      "Russian": 17,
+      "Bosnian": 55,
+      "Croatian": 38,
+      "Serbian": 42
     },
-    "locale_ids_note": "ВНИМАНИЕ: Polish=15, НЕ 17! 17 = Russian (проверено UI Meta: хардкод Polish=17 реально показывал объявление русскоязычным, а поляки видели маску). ВСЕГДА проверять ID нового ГЕО-языка через GET /search?type=adlocale&q=<язык>, НЕ угадывать."
+    "locale_ids_note": "ВНИМАНИЕ: Polish=15, НЕ 17! 17 = Russian. Bosnian=55 (ПОДТВЕРЖДЕНО в UI Meta на заливе BA/11.12 — 5-й язык показался как Bosnian; Croatian=38, Serbian=42 — совпали со старой таблицей FbDevWiki, но в UI НЕ проверялись). ВСЕГДА проверять ID нового ГЕО-языка (спросить нейронку + визуально сверить в UI 'Manage languages'), НЕ угадывать."
   },
 
   "structure": {

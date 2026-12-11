@@ -171,8 +171,15 @@
     "12_no_touch_ui_languages": "Тумблер 'Languages' в UI (перевод объявления) — НЕ наш механизм, оставлять OFF. Окно 'Manage languages' не редактировать (несовместимо с asset_feed_spec)."
   },
 
-  "locale_ids": {"Tamil": 48, "Hindi": 46, "Indonesian": 25, "Japanese": 11, "Polish": 15, "Russian": 17},
-  "locale_ids_note": "Polish=15, НЕ 17! 17 = Russian (проверено). ID нового ГЕО-языка: GET /search?type=adlocale&q=<язык>.",
+  "locale_ids": {"Tamil": 48, "Hindi": 46, "Indonesian": 25, "Japanese": 11, "Polish": 15, "Russian": 17, "Bosnian": 55, "Croatian": 38, "Serbian": 42},
+  "locale_ids_note": "Polish=15, НЕ 17! 17 = Russian. Bosnian=55 (подтверждено в UI на BA/11.12). Croatian=38, Serbian=42 (не проверены в UI). ID нового ГЕО-языка: спросить нейронку + сверить визуально в UI 'Manage languages'.",
+
+  "manual_ui_gates_before_publish": {
+    "note": "ВСЕГДА предупреждать юзера: после создания объявлений через API в UI остаются 2 ручных гейта (в active_errors НЕ видны). На КАЖДОМ объявлении перед публикацией:",
+    "gate_1_instagram_identity": "Identity → дропдаун 'Instagram profile' → выбрать 'Use Facebook Page'. Даже когда instagram_user_id передан в object_story_spec, UI-виджет Identity показывает IG пустым с красной ошибкой. Выбор 'Use Facebook Page' её убирает.",
+    "gate_2_browser_addons": "Browser add-ons → переключить с 'Instant form (suggested)' на 'None'. Для OUTCOME_LEADS UI по умолчанию ставит Instant form и требует создать форму (красная ошибка). У нас залив на сайт — ставим None.",
+    "not_errors": "Пустой start date — НОРМА (запуск рулит автоправило, адсеты на паузе). 'URL parameters moved to Tracking' — норма (параметры на месте, в блоке Tracking)."
+  },
 
   "language_structure": {
     "total": 5,
