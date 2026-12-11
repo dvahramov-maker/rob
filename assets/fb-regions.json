@@ -1,0 +1,37 @@
+{
+  "description": "Справочник ключей Meta для ИСКЛЮЧЕНИЯ регионов из таргета (острова/регионы, которые не льём). Прислал юзер (PT/11.12). Ключи идут в targeting.excluded_geo_locations.regions = [{\"key\":\"...\"}], КРОМЕ помеченных medium_geo_areas (идут в targeting.excluded_geo_locations.medium_geo_areas = [{\"key\":\"...\"}]). Страна целиком при этом остаётся в geo_locations.countries. Ключи — строки.",
+  "usage": {
+    "regions": "targeting.excluded_geo_locations.regions = [{\"key\":\"3017\"}, {\"key\":\"3028\"}]",
+    "medium_geo_areas": "targeting.excluded_geo_locations.medium_geo_areas = [{\"key\":\"2676196\"}]",
+    "note": "При заливе: если в заявке есть 'Exclude ГЕО' на уровне региона и ключ ЕСТЬ в этом файле — вшить его в excluded_geo_locations при создании адсета (во все 3 адсета). Если ключа НЕТ — исключение region юзер проставляет один раз руками в Ads Manager, затем читаем targeting этого адсета через ads_get_ad_entities и добавляем новый ключ сюда."
+  },
+  "regions": {
+    "PT": {
+      "Madeira": "3017",
+      "Azores": "3028"
+    },
+    "ES": {
+      "Balearic Islands": "1017",
+      "Islas Canarias": "1026"
+    },
+    "IN": {
+      "Andaman and Nicobar Islands": "1723",
+      "Lakshadweep": "1734",
+      "Nagaland": "1739",
+      "Sikkim": "1747",
+      "Arunachal Pradesh": "1748",
+      "Mizoram": "1749"
+    },
+    "IT": {
+      "Puglia": "1853",
+      "Sicilia": "1855"
+    }
+  },
+  "medium_geo_areas": {
+    "IN": {
+      "Ladakh": "2676196"
+    }
+  },
+  "medium_geo_areas_note": "Ladakh (IN) — это НЕ region, идёт в excluded_geo_locations.medium_geo_areas, а не в .regions.",
+  "unknown_geo_process": "По ГЕО/регионам, которых тут нет, ключей у нас нет (Graph API /search?type=adgeolocation из среды недоступен). Порядок: 1) собрать залив со страной в countries без исключения; 2) юзер один раз руками исключает регион в Ads Manager на любом адсете; 3) прочитать targeting этого адсета (ads_get_ad_entities, fields=['targeting']); 4) взять key из excluded_geo_locations.regions (или .medium_geo_areas) и дописать в этот файл."
+}
