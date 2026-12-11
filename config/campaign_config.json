@@ -353,6 +353,14 @@
       "instagram_user_id": "17841412637615301",
       "threads_user_id": "17841480847426665",
       "verified": "ПРОВЕРЕНО: залив PL/Суставы опубликован ACTIVE end-to-end. page-backed IG ('Use Facebook Page') теперь подхватывается автоматически на этой странице — ручной провижининг больше не нужен для неё."
+    },
+    "104430442761792": {
+      "page_name": "Raymere Nicole Connor",
+      "account": "1732991727733230",
+      "connector": "ua-king-old-6",
+      "instagram_user_id": "17841427749706419",
+      "threads_user_id": null,
+      "verified": "Прочитан из креатива после публикации SK/Суставы 11.12 (юзер сделал 'Use Facebook Page'). На СЛЕДУЮЩЕМ заливе на Raymere передавать instagram_user_id в object_story_spec, чтобы не зависало в EDITING и не делать гейт вручную. threads_user_id не прочитан — при необходимости взять из object_story_spec."
     }
   }
 }
