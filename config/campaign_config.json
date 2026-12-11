@@ -1,8 +1,8 @@
 {
   "campaign_defaults": {
     "buying_type": "AUCTION",
-    "objective": "OUTCOME_LEADS",
-    "objective_note": "OUTCOME_LEADS или OUTCOME_SALES (по туториалу коллеги, стр.129). НЕ OUTCOME_TRAFFIC. Прошлый вывод про lead_gen_form_id был НЕВЕРНЫМ: ошибку 100 давал битый call_to_action_types (плоский массив строк вместо объектов с adlabels), а не objective.",
+    "objective": "OUTCOME_SALES",
+    "objective_note": "НОВЫЙ ДЕФОЛТ с 11.12: OUTCOME_SALES (оставляем optimization_goal OFFSITE_CONVERSIONS + promoted_object пиксель + custom_event_type LEAD). Причина смены: на OUTCOME_LEADS UI на уровне объявления ПРИНУДИТЕЛЬНО подставляет 'Instant form (suggested)' в Browser add-ons даже при destination_type=WEBSITE — приходится вручную ставить None на каждом объявлении (подтверждено юзером PL/BA/SK/LT/PT: после API-сборки None НЕ стоял, ставил руками). objective НЕЛЬЗЯ изменить после создания кампании, но каждый залив = новая кампания, поэтому смена дефолта НЕ требует перезаливов. На OUTCOME_SALES Instant form не предлагается → Browser add-ons = None по умолчанию, ручной гейт уходит. ПРОВЕРИТЬ НА СБОРКЕ: коннектор должен принять custom_event_type=LEAD под SALES (обычно да). Если отклонит — fallback OUTCOME_TRAFFIC (без формы/гейта, но оптимизация по клику/LPV, не по пиксель-конверсии) и предупредить юзера. Прошлые заливы PL/BA/SK/LT/PT/TR собраны на OUTCOME_LEADS (immutable, остаются как есть). destination_type=WEBSITE всё равно ОБЯЗАТЕЛЕН. НЕ откатывать на LEADS без запроса.",
     "special_ad_categories": [],
     "budget_sharing": false
   },
@@ -55,7 +55,7 @@
     "advantage_plus_creative": "DO_NOT_SET",
     "advantage_plus_creative_note": "НЕ ставить degrees_of_freedom_spec — большинство ключей невалидны для asset_feed_spec креативов.",
     "browser_addons": "NONE",
-    "browser_addons_note": "РУЧНОЙ ГЕЙТ (подтверждено юзером на PT/11.12: после создания через API None НЕ стоял, юзер ставил вручную). 'Browser add-ons' — это НЕ отдельное поле API, а UI-отображение того, прикреплена ли к креативу лид-форма / Messenger / WhatsApp / Call / Instant Experience / FB event. У нас: website link + CTA + без формы = по смыслу None, НО для цели OUTCOME_LEADS редактор Ads Manager сам подсвечивает 'Instant form (suggested)' и юзер переключает на None на каждом объявлении. Текст кнопки (LEARN_MORE vs SEE_DETAILS) на это НЕ влияет — обе просто ссылки на сайт, гейт остаётся. Убрал бы гейт только другой objective (Sales/Traffic), но мы льём на Leads под пиксель/LEAD.",
+    "browser_addons_note": "С 11.12 РЕШЕНО сменой дефолта objective на OUTCOME_SALES (см. campaign_defaults.objective_note). Предыстория: 'Browser add-ons' — не отдельное поле API, а UI-отображение того, прикреплена ли к креативу лид-форма/Messenger/WhatsApp/Call/Instant Experience. На OUTCOME_LEADS редактор Ads Manager ПРИНУДИТЕЛЬНО подсвечивает 'Instant form (suggested)' даже при destination_type=WEBSITE (проверено live: TR-адсет имеет destination_type=WEBSITE, гейт всё равно был) → юзер ставил None руками на каждом объявлении (PL/BA/SK/LT/PT/TR). Текст кнопки (LEARN_MORE vs SEE_DETAILS) на это НЕ влияет. objective нельзя менять после создания, но каждый залив = новая кампания → перешли на OUTCOME_SALES: там Instant form не предлагается, Browser add-ons=None по умолчанию, гейт ушёл. Старые LEADS-кампании остаются ручным гейтом.",
     "creative_structure": {
       "object_story_spec": "ОБЯЗАТЕЛЬНО передавать { page_id } вместе с asset_feed_spec",
       "asset_feed_spec_fields": ["optimization_type", "ad_formats", "videos", "bodies", "titles", "descriptions", "link_urls", "call_to_action_types", "asset_customization_rules"],
@@ -305,7 +305,7 @@
       "masks_languages": "фиксированы: Tamil=48 (дефолт-маска) + Hindi=46 + Indonesian=25 + Japanese=11; 5-й = ГЕО-язык с реальным оффером",
       "geo_locale": "проверить ID через GET /search?type=adlocale (Polish=15, НЕ 17)",
       "budget": "$20/день на адсет (2000 центов), ABO",
-      "structure": "кампания OUTCOME_LEADS + 3 адсета (отличаются только primary text) + по 1 объявлению на 5 языков",
+      "structure": "кампания OUTCOME_SALES (дефолт с 11.12; OUTCOME_LEADS на заливах до 11.12) + 3 адсета (отличаются только primary text) + по 1 объявлению на 5 языков",
       "schedule": "НЕ спрашивать — автоправило и тайминг на юзере, start_time не трогаем"
     },
     "fanpage_selection": {

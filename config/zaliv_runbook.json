@@ -7,7 +7,7 @@
   "execution_order": [
     "1. ВИДЕО: получить 5 роликов на аккаунт (см. proven_video_pipeline) — 4 маски нужного пака + 1 ГЕО-видео из папки заявки",
     "2. ЯЗЫК ГЕО: получить locale ID (спросить нейронку промтом, см. locale_ids; визуально сверить в UI после сборки)",
-    "3. Создать кампанию (ads_create_campaign) — OUTCOME_LEADS, AUCTION, special_ad_categories [], ABO (без бюджета на кампании), hide_ui true",
+    "3. Создать кампанию (ads_create_campaign) — OUTCOME_SALES (новый дефолт с 11.12, см. objective_note), AUCTION, special_ad_categories [], ABO (без бюджета на кампании), hide_ui true",
     "4. Создать 3 адсета (ads_create_ad_set) — одинаковые: OFFSITE_CONVERSIONS, WEBSITE, pixel+LEAD, таргет ГЕО, age 50-65, advantage_audience 0 (HARD_AGE_REQUIREMENT), attribution 3×1день, daily_budget 2000, is_dynamic_creative false, bid_strategy LOWEST_COST_WITHOUT_CAP (Highest volume — ЯВНО, см. adset_template). ⚠️ НАЗВАНИЕ АДСЕТА = ПОЛНОЕ имя кампании + пробел + индекс 1/2/3 (ровно как у объявлений), напр. 'LT/11.12/суставы КК Врач 1', '...2', '...3'. (На SK/11.12 было ошибочно записано 'без индекса' — НЕВЕРНО, индекс ОБЯЗАТЕЛЕН.)",
     "5. Создать 3 объявления (ads_create_ad) — asset_feed_spec 5 языков; отличаются ТОЛЬКО body языка_5 (primary_text 1/2/3). Маск-ссылки — чистые amazon.com/dp/<ASIN>. ГЕО-ссылка — оффер из заявки. url_tags='utm_code=dimasik777' кладём прямо в креатив при создании (проверено SK/11.12 — сохраняется). ОБЯЗАТЕЛЬНО tracking_specs=[{\"action.type\":[\"offsite_conversion\"],\"fb_pixel\":[\"<PIXEL_ID заявки>\"]}]. ⚠️ ОБЯЗАТЕЛЬНО глушить рекомендации FB: advantage_plus_creative_defaults='OFF' + advantage_plus_creative_opt_out_features=['inline_comment','image_brightness_and_contrast','enhance_cta'] — иначе 'Enhance CTA' остаётся ВКЛ по дефолту (на SK/11.12 юзер выключал вручную). Если нужна фанка с готовым page-backed IG (campaign_config.page_backed_ig) — передать instagram_user_id в object_story_spec, чтобы не было гейта Identity.",
     "6. (если url_tags не зашился на шаге 5) запасной путь: ads_update_entity, полный креатив + url_tags. Обычно НЕ нужен — url_tags идёт в креатив при создании.",
@@ -27,8 +27,8 @@
 
   "campaign_template": {
     "buying_type": "AUCTION",
-    "objective": "OUTCOME_LEADS",
-    "objective_note": "OUTCOME_LEADS (проверено). OUTCOME_SALES — альтернатива по воронке. НЕ OUTCOME_TRAFFIC.",
+    "objective": "OUTCOME_SALES",
+    "objective_note": "НОВЫЙ ДЕФОЛТ с 11.12: OUTCOME_SALES — чтобы убрать ручной гейт Browser add-ons→None. На OUTCOME_LEADS UI принудительно подставляет Instant form даже при destination_type=WEBSITE (гейт ставится руками на каждом объявлении). На SALES Browser add-ons=None по умолчанию. objective immutable после создания, но каждый залив — новая кампания, перезаливов не требует. Оставляем optimization_goal=OFFSITE_CONVERSIONS + пиксель + LEAD. ПРОВЕРИТЬ на сборке что LEAD принимается под SALES; fallback — OUTCOME_TRAFFIC. destination_type=WEBSITE всё равно обязателен. Прошлые заливы на OUTCOME_LEADS остаются как есть.",
     "special_ad_categories": [],
     "status": "PAUSED",
     "status_note": "Создаём в PAUSED, публикуем через ads_activate_entity"
@@ -188,7 +188,7 @@
   "manual_ui_gates_before_publish": {
     "note": "ВСЕГДА предупреждать юзера: после создания объявлений через API в UI остаются 2 ручных гейта (в active_errors НЕ видны). На КАЖДОМ объявлении перед публикацией:",
     "gate_1_instagram_identity": "Identity → дропдаун 'Instagram profile' → выбрать 'Use Facebook Page'. Даже когда instagram_user_id передан в object_story_spec, UI-виджет Identity показывает IG пустым с красной ошибкой. Выбор 'Use Facebook Page' её убирает.",
-    "gate_2_browser_addons": "Browser add-ons → переключить с 'Instant form (suggested)' на 'None'. Для OUTCOME_LEADS UI по умолчанию ставит Instant form и требует создать форму (красная ошибка). У нас залив на сайт — ставим None.",
+    "gate_2_browser_addons": "Browser add-ons → None. С 11.12 ДЕФОЛТ objective=OUTCOME_SALES → на SALES UI НЕ предлагает Instant form, Browser add-ons стоит None сам, этот гейт УХОДИТ. Гейт актуален ТОЛЬКО для старых кампаний на OUTCOME_LEADS (PL/BA/SK/LT/PT/TR): там UI принудительно ставит 'Instant form (suggested)' даже при destination_type=WEBSITE (destination_type=WEBSITE гейт НЕ убирает — проверено live на TR-адсете), переключать на None руками на каждом объявлении. На новых SALES-заливах просто проверить что стоит None и не трогать.",
     "fb_creative_recommendations_off": "Рекомендации/улучшения FB (Advantage+ creative + Essential enhancements) глушим НА СОЗДАНИИ объявления (шаг 5: advantage_plus_creative_defaults='OFF' + opt_out ['inline_comment','image_brightness_and_contrast','enhance_cta']), а НЕ руками. По дефолту включён 'Enhance CTA' — на SK/11.12 юзер выключал сам. Это НЕ должно быть ручным гейтом.",
     "pixel_is_NOT_a_gate": "Пиксель в Tracking→Website events юзер НЕ выбирает. Оптимизационный пиксель = promoted_object адсета (из заявки). Tracking-пиксель объявления ставим через tracking_specs при ads_create_ad (см. шаг 5). Если tracking_specs не передать — Meta подставит дефолтный пиксель кабинета (в BA/11.12 показало чужой TN SUST), и юзеру пришлось бы править руками. На бэкенде конверсии атрибуцируются всё равно верно (оффер дёргает пиксель через fbpx= в ссылке) — поле в UI это только отображение/отчётность.",
     "not_errors": "Пустой start date — НОРМА (запуск рулит автоправило, адсеты на паузе). 'URL parameters moved to Tracking' — норма (параметры на месте, в блоке Tracking)."
