@@ -5,16 +5,25 @@
   "description": "Залив с языковой маскировкой через asset_feed_spec + optimization_type: LANGUAGE. Кампания + 3 адсета + 3 объявления (по 5 языков). Ручной шаг — только автоправило (+ разовый провижининг page-backed IG на новой фан-странице).",
 
   "execution_order": [
-    "1. Загрузить 5 видео (ads_creative_upload_media ×5) — по одному на язык",
-    "2. Создать кампанию (ads_create_campaign) — OUTCOME_LEADS, PAUSED",
-    "3. Адсет 1 (ads_create_ad_set) — targeting, pixel+Lead, destination_type WEBSITE, is_dynamic_creative false",
-    "4. Объявление 1 (ads_create_ad) — asset_feed_spec с 5 языками (см. ad_creative_template)",
-    "5. Адсет 2 + объявление 2 (body/title ГЕО = primary_text 2)",
-    "6. Адсет 3 + объявление 3 (body/title ГЕО = primary_text 3)",
-    "7. Опубликовать (ads_activate_entity). С правильной структурой публикуется автоматически.",
-    "8. Поставить 3 адсета на паузу (ads_update_entity status=PAUSED ×3)",
-    "9. Юзеру: создать custom rule (автоправило) в Ads Manager на время запуска"
+    "1. ВИДЕО: получить 5 роликов на аккаунт (см. proven_video_pipeline) — 4 маски нужного пака + 1 ГЕО-видео из папки заявки",
+    "2. ЯЗЫК ГЕО: получить locale ID (спросить нейронку промтом, см. locale_ids; визуально сверить в UI после сборки)",
+    "3. Создать кампанию (ads_create_campaign) — OUTCOME_LEADS, AUCTION, special_ad_categories [], ABO (без бюджета на кампании), hide_ui true",
+    "4. Создать 3 адсета (ads_create_ad_set) — одинаковые: OFFSITE_CONVERSIONS, WEBSITE, pixel+LEAD, BA-таргет, age 50-65, advantage_audience 0 (HARD_AGE_REQUIREMENT), attribution 3×1день, daily_budget 2000, is_dynamic_creative false. quality/volume-выбор НЕ выскакивает.",
+    "5. Создать 3 объявления (ads_create_ad) — asset_feed_spec 5 языков; отличаются ТОЛЬКО body языка_5 (primary_text 1/2/3). Маск-ссылки — чистые amazon.com/dp/<ASIN>. ГЕО-ссылка — оффер из заявки.",
+    "6. url_tags: вписать utm (ads_update_entity, полный креатив + url_tags) — иначе в UI не сохраняется. Делать ДО ручных правок юзера.",
+    "7. Отдать юзеру на ручные правки UI-гейтов (см. manual_ui_gates_before_publish): на КАЖДОМ объявлении Identity→Use Facebook Page, Browser add-ons→None, Tracking→Website events→наш пиксель. Затем юзер жмёт Publish.",
+    "8. Юзер ставит 3 адсета на паузу (или я: ads_update_entity status=PAUSED ×3).",
+    "9. Юзер: создать автоправило в Ads Manager на включение адсетов на время запуска."
   ],
+
+  "proven_video_pipeline": {
+    "note": "ПРОВЕРЕНО на BA/11.12. ads_create_upload_url НЕ раскатан на аккаунте (ошибка rollout) — НЕ использовать. Рабочий путь: скачать из Drive в песочницу → залить через ads_creative_upload_media в режиме URL с ПРЯМОЙ usercontent-ссылкой (Meta её принимает, хотя обычные share-ссылки Drive — нет).",
+    "step_1_enumerate": "Узнать file_id файлов в Drive-папке: curl -sL 'https://drive.google.com/drive/folders/<FOLDER_ID>' -A 'Mozilla/5.0' -o f.html, затем grep -oE '\"[A-Za-z0-9_-]{33}\"' f.html | sort -u (ID папки отбросить). Имя файла придёт в Content-Disposition при скачивании.",
+    "step_2_download": "curl -sL 'https://drive.usercontent.google.com/download?id=<FILE_ID>&export=download&confirm=t' -o vids/<name>. Проверить file (ISO Media / QuickTime), размер.",
+    "step_3_upload": "ads_creative_upload_media(upload_source=URL, media_type=VIDEO, media_url='https://drive.usercontent.google.com/download?id=<FILE_ID>&export=download&confirm=t', name='<язык>'). Вернёт video_id (status uploading).",
+    "step_4_wait": "ads_get_ad_videos(video_ids=[...], fields=['id','status']) — ждать video_status=ready перед использованием в объявлении. Короткие ролики готовы за <1 мин.",
+    "note_masks_reuse": "Если нужные маски уже на аккаунте (ads_get_ad_videos по title, напр. tamil3_pack3) — переиспользовать их video_id, не заливать заново."
+  },
 
   "campaign_template": {
     "buying_type": "AUCTION",

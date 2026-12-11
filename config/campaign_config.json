@@ -206,7 +206,9 @@
 
   "standard_creatives": {
     "rotation": "SEQUENTIAL",
-    "current_pack": 2,
+    "current_pack": 3,
+    "current_pack_note": "Указатель на СЛЕДУЮЩИЙ пак. История: PL(09.12)→pack3; BA/Суставы(11.12)→pack2. Следующий залив→pack3. После каждого залива сдвигать 1→2→3→1.",
+    "video_folders_note": "ВНИМАНИЕ: имена видеофайлов в Drive-папках НЕ всегда совпадают с номером пака (в папке pack 1 лежали ролики set-2: tamil2/hindi2/...). Это не ломает залив — маски переиспользуются по языку, тексты/ссылки берутся из нужного пака. При заливе просто энумерировать папку из заявки (см. runbook proven_video_pipeline) и заливать что есть.",
     "packs": {
       "1": {
         "video_folder": "https://drive.google.com/drive/folders/1aPt4v3Km9ixwnYD_hgc2_m5Oc2QBWcGu",
@@ -303,7 +305,7 @@
       "rule": "Выбирать доступную на кабинете фанку (ads_get_ad_account_pages / ads_get_user_pages) с НАИМЕНЬШИМ числом созданных НАМИ кампаний. Перед запуском проверить, приняты ли на ней правила (leadgen_tos_accepted + при необходимости page-backed IG). Если что-то не принято — ЗАРАНЕЕ написать юзеру и прислать ссылку на принятие правил (https://www.facebook.com/legal/leadgen/tos), а для IG — попросить сделать 'Use Facebook Page'.",
       "start_fanpage": "Carolyn Reyes 1551065754750031 — на неё уже успешно залились, правила+IG готовы.",
       "launch_counts": {
-        "1551065754750031": {"name": "Carolyn Reyes", "campaigns_by_us": 1}
+        "1551065754750031": {"name": "Carolyn Reyes", "campaigns_by_us": 2, "launches": ["PL 09.12", "BA/Суставы 11.12"]}
       },
       "launch_counts_note": "Счётчик кампаний, созданных нами на каждой фанке. Увеличивать после каждого залива. Использовать для выбора наименее залитой."
     }
