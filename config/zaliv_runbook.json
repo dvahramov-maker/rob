@@ -180,8 +180,8 @@
     "12_no_touch_ui_languages": "Тумблер 'Languages' в UI (перевод объявления) — НЕ наш механизм, оставлять OFF. Окно 'Manage languages' не редактировать (несовместимо с asset_feed_spec)."
   },
 
-  "locale_ids": {"Tamil": 48, "Hindi": 46, "Indonesian": 25, "Japanese": 11, "Polish": 15, "Russian": 17, "Bosnian": 55, "Croatian": 38, "Serbian": 42},
-  "locale_ids_note": "Polish=15, НЕ 17! 17 = Russian. Bosnian=55 (подтверждено в UI на BA/11.12). Slovak sk_SK=33 (прислал юзер на SK/11.12, сверить в UI перед публикацией). Croatian=38, Serbian=42 (не проверены в UI). ID нового ГЕО-языка: спросить нейронку + сверить визуально в UI 'Manage languages'.",
+  "locale_ids": {"Tamil": 48, "Hindi": 46, "Indonesian": 25, "Japanese": 11, "Polish": 15, "Russian": 17, "Bosnian": 55, "Croatian": 38, "Serbian": 42, "Slovak": 33, "Lithuanian": 40},
+  "locale_ids_note": "Polish=15, НЕ 17! 17 = Russian. Bosnian=55 (подтверждено в UI на BA/11.12). Slovak sk_SK=33 (прислал юзер на SK/11.12, сверить в UI перед публикацией). Lithuanian lt_LT=40 (прислал юзер на LT/11.12, сверить в UI перед публикацией). Croatian=38, Serbian=42 (не проверены в UI). ID нового ГЕО-языка: спросить нейронку + сверить визуально в UI 'Manage languages'.",
 
   "manual_ui_gates_before_publish": {
     "note": "ВСЕГДА предупреждать юзера: после создания объявлений через API в UI остаются 2 ручных гейта (в active_errors НЕ видны). На КАЖДОМ объявлении перед публикацией:",
