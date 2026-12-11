@@ -1,25 +1,25 @@
 {
-  "version": "3.0",
-  "updated": "2026-12-10",
-  "source_of_truth": "залив_языками.md — туториал коллеги. Этот рунбук приведён в соответствие с ним. Версия 2.1 была НЕВЕРНОЙ (советовала НЕ использовать optimization_type LANGUAGE, descriptions, call_to_action_types; is_dynamic_creative true) — всё исправлено.",
-  "description": "Залив с языковой маскировкой через asset_feed_spec + optimization_type: LANGUAGE. Кампания + 3 адсета + 3 объявления (по 5 языков). Ручной шаг — только автоправило.",
+  "version": "4.0",
+  "updated": "2026-12-11",
+  "source_of_truth": "ПРОВЕРЕНО НА РЕАЛЬНОМ ЗАЛИВЕ (PL/Суставы, аккаунт 1823886398649628, объявление 120257130130150221 опубликовано ACTIVE). Версии 2.1 и 3.0 содержали неверные детали. Эта версия описывает структуру, которая реально публикуется автоматически через API.",
+  "description": "Залив с языковой маскировкой через asset_feed_spec + optimization_type: LANGUAGE. Кампания + 3 адсета + 3 объявления (по 5 языков). Ручной шаг — только автоправило (+ разовый провижининг page-backed IG на новой фан-странице).",
 
   "execution_order": [
     "1. Загрузить 5 видео (ads_creative_upload_media ×5) — по одному на язык",
     "2. Создать кампанию (ads_create_campaign) — OUTCOME_LEADS, PAUSED",
     "3. Адсет 1 (ads_create_ad_set) — targeting, pixel+Lead, destination_type WEBSITE, is_dynamic_creative false",
-    "4. Объявление 1 (ads_create_ad) — asset_feed_spec с 5 языками, body/title ГЕО = primary_text 1",
+    "4. Объявление 1 (ads_create_ad) — asset_feed_spec с 5 языками (см. ad_creative_template)",
     "5. Адсет 2 + объявление 2 (body/title ГЕО = primary_text 2)",
     "6. Адсет 3 + объявление 3 (body/title ГЕО = primary_text 3)",
-    "7. Опубликовать (ads_activate_entity на campaign, object_ids = campaign + все адсеты + все объявления)",
-    "8. Поставить 3 адсета на паузу (ads_update_entity ×3)",
+    "7. Опубликовать (ads_activate_entity). С правильной структурой публикуется автоматически.",
+    "8. Поставить 3 адсета на паузу (ads_update_entity status=PAUSED ×3)",
     "9. Юзеру: создать custom rule (автоправило) в Ads Manager на время запуска"
   ],
 
   "campaign_template": {
     "buying_type": "AUCTION",
     "objective": "OUTCOME_LEADS",
-    "objective_note": "OUTCOME_LEADS или OUTCOME_SALES — по воронке (туториал стр.129). НЕ OUTCOME_TRAFFIC.",
+    "objective_note": "OUTCOME_LEADS (проверено). OUTCOME_SALES — альтернатива по воронке. НЕ OUTCOME_TRAFFIC.",
     "special_ad_categories": [],
     "status": "PAUSED",
     "status_note": "Создаём в PAUSED, публикуем через ads_activate_entity"
@@ -29,7 +29,7 @@
     "is_dynamic_creative": false,
     "is_dynamic_creative_note": "false при optimization_type LANGUAGE. Нельзя изменить после создания адсета!",
     "destination_type": "WEBSITE",
-    "destination_type_note": "Ставить WEBSITE при создании. Нельзя изменить после.",
+    "destination_type_note": "Ставить WEBSITE при создании. Нельзя изменить после. Это убирает принудительную instant-форму leads-кампании.",
     "optimization_goal": "OFFSITE_CONVERSIONS",
     "billing_event": "IMPRESSIONS",
     "daily_budget": 2000,
@@ -53,18 +53,22 @@
     "DO_NOT_SET": [
       "bid_strategy — default = LOWEST_COST_WITHOUT_CAP (Highest volume)",
       "start_time — не трогать дату запуска",
-      "publisher_platforms — Advantage+ placements по умолчанию",
-      "instagram_user_id — Instagram = Use Facebook Page"
+      "publisher_platforms — Advantage+ placements по умолчанию"
     ]
   },
 
   "ad_creative_template": {
-    "note": "asset_feed_spec с optimization_type LANGUAGE. 5 языков. Между 3 адсетами отличается только body/title ГЕО-языка (primary_text из ТЗ).",
+    "note": "asset_feed_spec с optimization_type LANGUAGE. 5 языков. ПРОВЕРЕННАЯ структура, публикуется автоматически.",
     "object_story_spec": {
-      "page_id": "<FAN_PAGE_ID>"
+      "page_id": "<FAN_PAGE_ID>",
+      "instagram_user_id": "<PAGE_BACKED_IG_ID>",
+      "threads_user_id": "<THREADS_ID>",
+      "identity_note": "instagram_user_id + threads_user_id ОБЯЗАТЕЛЬНЫ, иначе объявление молча зависает в EDITING (гейт Instagram identity НЕ виден в active_errors). Коннектор НЕ принимает instagram_actor_id. Для новой страницы провижинить page-backed IG один раз вручную ('Use Facebook Page' в Ads Manager → Publish), затем прочитать ID из object_story_spec через API и переиспользовать. Готовые ID страниц — в campaign_config.json → page_backed_ig."
     },
     "asset_feed_spec": {
       "optimization_type": "LANGUAGE",
+      "ad_formats": ["SINGLE_VIDEO"],
+      "ad_formats_note": "ОБЯЗАТЕЛЬНО. Без него комбинированный дефолт даёт ошибку 1885374.",
       "videos": [
         {"video_id": "<VIDEO_1>", "adlabels": [{"name": "language_1"}]},
         {"video_id": "<VIDEO_2>", "adlabels": [{"name": "language_2"}]},
@@ -87,13 +91,13 @@
         {"text": "<ГЕО headline из ТЗ>", "adlabels": [{"name": "language_5"}]}
       ],
       "descriptions": [
-        {"text": " ", "adlabels": [{"name": "language_1"}]},
-        {"text": " ", "adlabels": [{"name": "language_2"}]},
-        {"text": " ", "adlabels": [{"name": "language_3"}]},
-        {"text": " ", "adlabels": [{"name": "language_4"}]},
-        {"text": " ", "adlabels": [{"name": "language_5"}]}
+        {"text": "<Tamil короткое описание>", "adlabels": [{"name": "language_1"}]},
+        {"text": "<Hindi короткое описание>", "adlabels": [{"name": "language_2"}]},
+        {"text": "<Indonesian короткое описание>", "adlabels": [{"name": "language_3"}]},
+        {"text": "<Japanese короткое описание>", "adlabels": [{"name": "language_4"}]},
+        {"text": "<ГЕО короткое описание>", "adlabels": [{"name": "language_5"}]}
       ],
-      "descriptions_note": "Пробел ' ' как placeholder, если в пакете нет описаний. Нужны ВСЕ 5 (count = числу правил).",
+      "descriptions_note": "ОБЯЗАТЕЛЬНЫ реальные НЕПУСТЫЕ тексты на каждый язык (НЕ пробел ' ' — пустую строку Meta отклоняет, ошибка 1885817). Можно короткую производную от title.",
       "link_urls": [
         {"website_url": "<Tamil Amazon>", "display_url": "amazon.com", "adlabels": [{"name": "language_1"}]},
         {"website_url": "<Hindi Amazon>", "display_url": "amazon.com", "adlabels": [{"name": "language_2"}]},
@@ -101,23 +105,17 @@
         {"website_url": "<Japanese Amazon>", "display_url": "amazon.com", "adlabels": [{"name": "language_4"}]},
         {"website_url": "<ГЕО Keitaro URL из ТЗ>", "display_url": "amazon.com", "adlabels": [{"name": "language_5"}]}
       ],
-      "call_to_action_types": [
-        {"value": "LEARN_MORE", "adlabels": [{"name": "language_1"}]},
-        {"value": "LEARN_MORE", "adlabels": [{"name": "language_2"}]},
-        {"value": "LEARN_MORE", "adlabels": [{"name": "language_3"}]},
-        {"value": "LEARN_MORE", "adlabels": [{"name": "language_4"}]},
-        {"value": "LEARN_MORE", "adlabels": [{"name": "language_5"}]}
-      ],
-      "call_to_action_types_note": "ОБЪЕКТНЫЙ формат {value, adlabels}, по одному на язык. НЕ плоский массив строк — даёт ошибку 100.",
+      "call_to_action_types": ["LEARN_MORE"],
+      "call_to_action_types_note": "ПЛОСКИЙ массив строк, ОДИН на всех. НЕ объектный формат, НЕ call_to_actions. Ссылку на язык даёт link_urls + link_url_label.",
       "asset_customization_rules": [
         {
+          "is_default": true,
           "customization_spec": {"locales": [48]},
           "video_label": {"name": "language_1"},
           "body_label": {"name": "language_1"},
           "title_label": {"name": "language_1"},
           "description_label": {"name": "language_1"},
-          "link_url_label": {"name": "language_1"},
-          "call_to_action_type_label": {"name": "language_1"}
+          "link_url_label": {"name": "language_1"}
         },
         {
           "customization_spec": {"locales": [46]},
@@ -125,8 +123,7 @@
           "body_label": {"name": "language_2"},
           "title_label": {"name": "language_2"},
           "description_label": {"name": "language_2"},
-          "link_url_label": {"name": "language_2"},
-          "call_to_action_type_label": {"name": "language_2"}
+          "link_url_label": {"name": "language_2"}
         },
         {
           "customization_spec": {"locales": [25]},
@@ -134,8 +131,7 @@
           "body_label": {"name": "language_3"},
           "title_label": {"name": "language_3"},
           "description_label": {"name": "language_3"},
-          "link_url_label": {"name": "language_3"},
-          "call_to_action_type_label": {"name": "language_3"}
+          "link_url_label": {"name": "language_3"}
         },
         {
           "customization_spec": {"locales": [11]},
@@ -143,8 +139,7 @@
           "body_label": {"name": "language_4"},
           "title_label": {"name": "language_4"},
           "description_label": {"name": "language_4"},
-          "link_url_label": {"name": "language_4"},
-          "call_to_action_type_label": {"name": "language_4"}
+          "link_url_label": {"name": "language_4"}
         },
         {
           "customization_spec": {"locales": ["<GEO_LOCALE_ID>"]},
@@ -152,50 +147,61 @@
           "body_label": {"name": "language_5"},
           "title_label": {"name": "language_5"},
           "description_label": {"name": "language_5"},
-          "link_url_label": {"name": "language_5"},
-          "call_to_action_type_label": {"name": "language_5"}
+          "link_url_label": {"name": "language_5"}
         }
-      ]
+      ],
+      "rules_note": "Правило 0 (тамильская маска) = is_default:true + customization_spec.locales:[48] ОДНОВРЕМЕННО. Это даёт и обязательный дефолт (иначе 2490266), и ИМЕНОВАННЫЙ язык по умолчанию для UI (иначе при публикации ошибка 'default language'). Остальные 4 — свой locale, без is_default."
     },
     "url_tags": "utm_code=dimasik777",
     "contextual_multi_ads": {"enroll_status": "OPT_OUT"}
   },
 
   "critical_rules": {
-    "1_cta_format": "call_to_action_types = массив ОБЪЕКТОВ {value, adlabels}, по одному на язык (count = числу правил). НЕ плоский массив строк — это была причина ошибки 100.",
-    "2_asset_counts": "Все типы ассетов (videos, bodies, titles, descriptions, link_urls, call_to_action_types) — одинаковое число = числу правил (5).",
-    "3_no_is_default": "НЕ использовать is_default. У КАЖДОГО правила свой customization_spec.locales (включая Tamil = 48).",
-    "4_all_labels": "Каждое правило содержит ВСЕ label-ы: video_label, body_label, title_label, description_label, link_url_label, call_to_action_type_label.",
-    "5_object_story_spec": "Передавать object_story_spec { page_id } вместе с asset_feed_spec.",
-    "6_dynamic_creative": "is_dynamic_creative: false на адсете (при optimization_type LANGUAGE).",
-    "7_attribution": "Всегда 3 типа атрибуции по 1 дню: CLICK_THROUGH, VIEW_THROUGH, ENGAGED_VIDEO_VIEW.",
-    "8_multi_advertiser": "contextual_multi_ads.enroll_status = OPT_OUT.",
-    "9_instagram": "Use Facebook Page — НЕ ставить instagram_user_id.",
-    "10_destination": "destination_type WEBSITE при создании адсета (нельзя изменить после)."
+    "1_cta_format": "call_to_action_types = ПЛОСКИЙ ['LEARN_MORE'], один на всех. НЕ объекты, НЕ call_to_actions, НЕ call_to_action_type_label в правилах.",
+    "2_ad_formats": "asset_feed_spec.ad_formats = ['SINGLE_VIDEO'] — ОБЯЗАТЕЛЬНО (иначе 1885374 при комбинированном дефолте).",
+    "3_default_rule": "РОВНО одно правило is_default:true И с customization_spec.locales:[48] (тамильская маска). Без дефолта → 2490266. Дефолт без locale → UI-ошибка 'default language' при публикации.",
+    "4_descriptions": "descriptions ОБЯЗАТЕЛЬНЫ, реальный непустой текст на каждый язык (не ' '). Иначе 1885817.",
+    "5_labels": "В каждом правиле: video_label, body_label, title_label, description_label, link_url_label. БЕЗ call_to_action_type_label.",
+    "6_asset_counts": "videos, bodies, titles, descriptions, link_urls — по 5 (= числу языков). call_to_action_types — один плоский.",
+    "7_object_story_spec": "page_id + instagram_user_id (page-backed IG) + threads_user_id. Без IG — молчаливое зависание в EDITING.",
+    "8_dynamic_creative": "is_dynamic_creative: false на адсете.",
+    "9_attribution": "3 типа атрибуции по 1 дню: CLICK_THROUGH, VIEW_THROUGH, ENGAGED_VIDEO_VIEW.",
+    "10_destination": "destination_type WEBSITE при создании адсета.",
+    "11_locale_verify": "ВСЕГДА проверять ID ГЕО-locale через GET /search?type=adlocale. Polish=15 (НЕ 17 — это Russian!).",
+    "12_no_touch_ui_languages": "Тумблер 'Languages' в UI (перевод объявления) — НЕ наш механизм, оставлять OFF. Окно 'Manage languages' не редактировать (несовместимо с asset_feed_spec)."
   },
 
-  "locale_ids": {"Tamil": 48, "Hindi": 46, "Indonesian": 25, "Japanese": 11, "Polish": 17},
-  "locale_ids_note": "ID нового ГЕО-языка: GET /search?type=adlocale&q=<язык> через Marketing API.",
+  "locale_ids": {"Tamil": 48, "Hindi": 46, "Indonesian": 25, "Japanese": 11, "Polish": 15, "Russian": 17},
+  "locale_ids_note": "Polish=15, НЕ 17! 17 = Russian (проверено). ID нового ГЕО-языка: GET /search?type=adlocale&q=<язык>.",
 
   "language_structure": {
     "total": 5,
-    "stubs": ["Tamil(48)", "Hindi(46)", "Indonesian(25)", "Japanese(11)"],
+    "stubs": ["Tamil(48, дефолт-маска)", "Hindi(46)", "Indonesian(25)", "Japanese(11)"],
     "geo": "<язык ГЕО> — единственный с оригинальным креативом/текстом из ТЗ, меняется каждый залив",
-    "note": "4 заглушки (одинаковые из пакета) + 1 ГЕО-язык. У каждого свой locale, без is_default."
+    "masking_logic": "Дефолт = тамильская маска → модератор Meta (англ. локаль) видит маску. ГЕО по своему locale → реальный оффер.",
+    "note": "4 заглушки (одинаковые из пакета) + 1 ГЕО-язык."
   },
 
   "publishing_sequence": {
-    "step_1": "ads_activate_entity на campaign (object_ids = campaign + все адсеты + все объявления)",
-    "step_2": "Дождаться пока status станет live",
-    "step_3": "ads_update_entity ×3: status=PAUSED на каждый адсет",
-    "step_4": "Юзеру: создать custom rule в Ads Manager на время запуска"
+    "step_1": "ads_activate_entity на объявление (и/или кампанию). С правильной структурой публикуется автоматически (status ACTIVE / effective_status PENDING_REVIEW).",
+    "step_2": "Проверить live: ads_get_ad_entities object_state=live. Если объявление не появляется и висит в EDITING при active_errors:[] — проверить Instagram identity (instagram_user_id) и default language.",
+    "step_3": "ads_update_entity status=PAUSED на каждый адсет",
+    "step_4": "Юзеру: создать custom rule (автоправило) в Ads Manager на время запуска"
+  },
+
+  "publish_troubleshooting": {
+    "stuck_in_EDITING_no_errors": "active_errors:[] но объявление не выходит в live → UI-гейт не виден в API. Чаще всего: нет page-backed IG (instagram_user_id) ИЛИ дефолт без именованного locale. Провижинить IG вручную + сделать дефолт is_default+locale[48].",
+    "error_1885374": "ad_formats: добавить ['SINGLE_VIDEO'] в asset_feed_spec.",
+    "error_2490266": "Missing Default Rule: добавить правило is_default:true.",
+    "error_1885817": "Too Few News Feed Link Descriptions: добавить непустые descriptions на каждый язык + description_label.",
+    "error_100_cta": "call_to_action_types должен быть плоским ['LEARN_MORE'], не объектами."
   },
 
   "cleanup_if_error": {
     "note": "Чистка без поломки аккаунта",
     "steps": [
       "Опубликованную кампанию: ads_update_entity status=DELETED → ads_activate_entity (публикует удаление)",
-      "Неопубликованный драфт (новая кампания): ads_update_entity discard_draft_changes=true (preview → повтор с confirmation_token)"
+      "Неопубликованный драфт: ads_update_entity discard_draft_changes=true (preview → повтор с confirmation_token)"
     ]
   }
 }

@@ -40,15 +40,17 @@
     "creative_type_note": "asset_feed_spec с optimization_type: LANGUAGE + asset_customization_rules. Адсет: is_dynamic_creative: false.",
     "optimization_type": "LANGUAGE",
     "optimization_type_note": "КЛЮЧЕВОЙ параметр! Добавлять в asset_feed_spec. Без него Languages toggle = Off в UI.",
-    "call_to_action_types": [{"value": "LEARN_MORE", "adlabels": [{"name": "language_N"}]}],
-    "call_to_action_types_note": "ОБЯЗАТЕЛЬНО объектный формат {value, adlabels}, ПО ОДНОМУ на каждый язык (count = числу правил, обычно 5). НЕ плоский массив строк — он даёт ошибку 100, т.к. call_to_action_type_label в правилах ссылается на несуществующие метки. value='LEARN_MORE' для всех.",
-    "descriptions_placeholder": " ",
-    "descriptions_note": "Обязательно включать descriptions в asset_feed_spec с пробелом как placeholder + description_label в каждом rule.",
+    "call_to_action_types": ["LEARN_MORE"],
+    "call_to_action_types_note": "ПЛОСКИЙ массив строк ['LEARN_MORE'] — ПРОВЕРЕНО РАБОТАЕТ (коннектор требует именно так). НЕ объектный формат {value, adlabels} — коннектор его отклоняет. Ссылку на каждый язык даёт link_urls + link_url_label в правилах, а НЕ call_to_actions / call_to_action_type_label.",
+    "ad_formats": ["SINGLE_VIDEO"],
+    "ad_formats_note": "ОБЯЗАТЕЛЬНО ad_formats:['SINGLE_VIDEO'] в asset_feed_spec. Без него комбинированное дефолтное правило (is_default+locale) даёт ошибку 1885374 'An asset feed can have exactly one ad format'.",
+    "descriptions_required": true,
+    "descriptions_note": "ОБЯЗАТЕЛЬНО реальный НЕПУСТОЙ текст-описание на каждый язык + description_label в каждом rule. НЕ пробел ' ' — пустую строку Meta отклоняет (ошибка 1885817 'Too Few News Feed Link Descriptions'). Короткая фраза на языке (можно производную от title).",
     "display_url": "amazon.com",
     "display_url_note": "Добавлять display_url в каждый link_url в asset_feed_spec",
     "url_tags": "utm_code=dimasik777",
-    "instagram_user_id": "DO_NOT_SET",
-    "instagram_note": "Use Facebook Page = НЕ ставить instagram_user_id вообще",
+    "instagram_user_id": "SET_PAGE_BACKED_IG",
+    "instagram_note": "ОБЯЗАТЕЛЬНО передавать instagram_user_id (page-backed IG) + threads_user_id в object_story_spec, иначе объявление молча зависает в EDITING (гейт 'Instagram identity' НЕ попадает в active_errors). Коннектор НЕ принимает instagram_actor_id. На НОВОЙ фан-странице page-backed IG провижинится ОДИН раз вручную: открыть объявление в Ads Manager → блок Identity → 'Use Facebook Page' → опубликовать. После этого прочитать object_story_spec через API (появятся instagram_user_id + threads_user_id) и переиспользовать их в будущих заливах на этой странице.",
     "multi_advertiser_ads": {"contextual_multi_ads": {"enroll_status": "OPT_OUT"}},
     "advantage_plus_creative": "DO_NOT_SET",
     "advantage_plus_creative_note": "НЕ ставить degrees_of_freedom_spec — большинство ключей невалидны для asset_feed_spec креативов.",
@@ -56,19 +58,20 @@
     "browser_addons_note": "API default = None когда нет lead_gen_form_id. Не нужно специальное поле.",
     "creative_structure": {
       "object_story_spec": "ОБЯЗАТЕЛЬНО передавать { page_id } вместе с asset_feed_spec",
-      "asset_feed_spec_fields": ["optimization_type", "videos", "bodies", "titles", "descriptions", "link_urls", "call_to_action_types", "asset_customization_rules"],
-      "rule_labels": ["body_label", "title_label", "description_label", "video_label", "link_url_label", "call_to_action_type_label"],
-      "rule_labels_note": "Каждый rule содержит ВСЕ label-ы (включая call_to_action_type_label) + свой customization_spec.locales. image_label — если картинки, video_label — если видео. НЕ использовать is_default — у КАЖДОГО правила явная локаль (по туториалу коллеги).",
-      "asset_count_rule": "Все типы ассетов (videos/images, bodies, titles, descriptions, link_urls, call_to_action_types) — ОДИНАКОВОЕ число вариантов = числу правил. 5 правил → по 5 каждого ассета.",
+      "asset_feed_spec_fields": ["optimization_type", "ad_formats", "videos", "bodies", "titles", "descriptions", "link_urls", "call_to_action_types", "asset_customization_rules"],
+      "rule_labels": ["video_label", "body_label", "title_label", "description_label", "link_url_label"],
+      "rule_labels_note": "Каждый rule содержит: video_label, body_label, title_label, description_label, link_url_label + свой customization_spec.locales. НЕ использовать call_to_action_type_label (CTA задаётся плоским call_to_action_types на уровне фида, один на всех).",
+      "asset_count_rule": "Все типы ассетов (videos/images, bodies, titles, descriptions, link_urls) — ОДИНАКОВОЕ число вариантов = числу языков (обычно 5). call_to_action_types — один плоский ['LEARN_MORE'].",
+      "default_rule_note": "ПРОВЕРЕНО: нужно РОВНО одно правило с is_default:true. Без дефолта → ошибка 2490266 'Missing Default Rule'. is_default БЕЗ locale → валидация ок, но UI при публикации требует 'default language' (объявление не публикуется). РЕШЕНИЕ: дефолтное правило = is_default:true + customization_spec.locales:[48] ОДНОВРЕМЕННО (тамильский-маска как ИМЕНОВАННЫЙ дефолт) + ad_formats:['SINGLE_VIDEO'] на фиде. Эта комбинация публикуется автоматически через API.",
       "min_rules": 2,
       "recommended_rules": 5,
-      "our_rules": "5 языков, у каждого свой locale (без is_default): Tamil(48) + Hindi(46) + Indonesian(25) + Japanese(11) + GEO-язык"
+      "our_rules": "5 языков: Tamil(48, is_default+locale) + Hindi(46) + Indonesian(25) + Japanese(11) + GEO-язык(свой locale). Маскировка: дефолт=Tamil → модератор Meta видит маску; ГЕО по своему locale видит реальный оффер."
     }
   },
 
   "languages": {
     "default_language": "Tamil",
-    "default_language_note": "Tamil = одна из заглушек, locale 48. По туториалу коллеги НЕ ставится is_default — у Tamil своя явная локаль, как и у остальных.",
+    "default_language_note": "Tamil = маска, locale 48. Ставится как is_default:true + customization_spec.locales:[48] ОДНОВРЕМЕННО (именованный дефолт). Модератор Meta (англ. локаль) попадает на дефолт → видит тамильскую маску.",
     "added_standard": ["Hindi", "Indonesian", "Japanese"],
     "added_standard_note": "Заглушки — всегда одинаковые креативы/тексты/ссылки из пакетов",
     "added_geo": "Язык ГЕО из ТЗ",
@@ -80,9 +83,10 @@
       "Hindi": 46,
       "Indonesian": 25,
       "Japanese": 11,
-      "Polish": 17
+      "Polish": 15,
+      "Russian": 17
     },
-    "locale_ids_note": "ID нового ГЕО-языка: GET /search?type=adlocale&q=<язык> через Marketing API."
+    "locale_ids_note": "ВНИМАНИЕ: Polish=15, НЕ 17! 17 = Russian (проверено UI Meta: хардкод Polish=17 реально показывал объявление русскоязычным, а поляки видели маску). ВСЕГДА проверять ID нового ГЕО-языка через GET /search?type=adlocale&q=<язык>, НЕ угадывать."
   },
 
   "structure": {
@@ -314,5 +318,16 @@
       "ua-king-videoselfie-1": {"accounts": ["2256471075192778", "1823886398649628"], "name": "秦风唐猫-3 / 广州陵想贸易-3"}
     },
     "note": "Работаем через MCP коннекторы. Выбор коннектора зависит от рекламного аккаунта."
+  },
+
+  "page_backed_ig": {
+    "note": "Провижиненные page-backed Instagram (+ threads) для страниц. Переиспользовать в object_story_spec, чтобы объявление не зависало в EDITING. Для новой страницы — провижинить один раз вручную ('Use Facebook Page'), затем прочитать ID через API.",
+    "1551065754750031": {
+      "page_name": "Carolyn Reyes",
+      "account": "1823886398649628",
+      "connector": "ua-king-videoselfie-1",
+      "instagram_user_id": "17841412637615301",
+      "threads_user_id": "17841480847426665"
+    }
   }
 }
