@@ -13,8 +13,8 @@
     "optimization_goal": "OFFSITE_CONVERSIONS",
     "billing_event": "IMPRESSIONS",
     "conversion_event": "Lead",
-    "bid_strategy": "DO_NOT_SET",
-    "bid_strategy_note": "Default = LOWEST_COST_WITHOUT_CAP (Highest volume). НЕ менять, НЕ устанавливать.",
+    "bid_strategy": "LOWEST_COST_WITHOUT_CAP",
+    "bid_strategy_note": "ЯВНО ставить LOWEST_COST_WITHOUT_CAP (= Highest volume, БЕЗ bid_amount). ВНИМАНИЕ: на кабинетах Bluefocus (коннектор ua-king-old-6) UI-дефолт адсета = 'Cost per result goal' (COST_CAP), НЕ Highest volume — НЕ полагаться на дефолт, передавать bid_strategy явно. На LT/11.12 адсеты вышли с 'Cost per result goal', юзер правил вручную (возможно из-за этого не встал автоматически Use Facebook Page).",
     "attribution_spec": [
       {"event_type": "CLICK_THROUGH", "window_days": 1},
       {"event_type": "VIEW_THROUGH", "window_days": 1},
@@ -102,9 +102,12 @@
 
   "naming_convention": {
     "campaign": "{GEO_CODE}/{DD.MM}/{stream_name}",
-    "adset": "{GEO_CODE}/{DD.MM}/{stream_name}{adset_number}",
-    "example_campaign": "HU/08.12/креатив",
-    "example_adsets": ["HU/08.12/креатив1", "HU/08.12/креатив2", "HU/08.12/креатив3"]
+    "adset": "{campaign_name} {N}",
+    "adset_note": "ПРАВИЛО (подтверждено юзером на LT/11.12): имя адсета = ПОЛНОЕ имя кампании + пробел + индекс 1/2/3 (ровно как у объявлений). НЕ обрезать stream_name, НЕ опускать индекс. Напр. кампания 'LT/11.12/суставы КК Врач' → адсеты 'LT/11.12/суставы КК Врач 1', '...2', '...3'. (На SK/11.12 я ошибочно зафиксировал 'адсет = имя кампании без индекса' — это НЕВЕРНО, индекс обязателен.)",
+    "ad": "{campaign_name} {N}",
+    "example_campaign": "LT/11.12/суставы КК Врач",
+    "example_adsets": ["LT/11.12/суставы КК Врач 1", "LT/11.12/суставы КК Врач 2", "LT/11.12/суставы КК Врач 3"],
+    "example_ads": ["LT/11.12/суставы КК Врач 1", "LT/11.12/суставы КК Врач 2", "LT/11.12/суставы КК Врач 3"]
   },
 
   "verticals": {

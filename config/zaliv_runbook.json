@@ -8,7 +8,7 @@
     "1. ВИДЕО: получить 5 роликов на аккаунт (см. proven_video_pipeline) — 4 маски нужного пака + 1 ГЕО-видео из папки заявки",
     "2. ЯЗЫК ГЕО: получить locale ID (спросить нейронку промтом, см. locale_ids; визуально сверить в UI после сборки)",
     "3. Создать кампанию (ads_create_campaign) — OUTCOME_LEADS, AUCTION, special_ad_categories [], ABO (без бюджета на кампании), hide_ui true",
-    "4. Создать 3 адсета (ads_create_ad_set) — одинаковые: OFFSITE_CONVERSIONS, WEBSITE, pixel+LEAD, таргет ГЕО, age 50-65, advantage_audience 0 (HARD_AGE_REQUIREMENT), attribution 3×1день, daily_budget 2000, is_dynamic_creative false. quality/volume-выбор НЕ выскакивает. ⚠️ НАЗВАНИЕ АДСЕТА = ТОЧНО название кампании (все 3 адсета называются как кампания, напр. 'SK/11.12/суставы КК Врач'), БЕЗ индексов 1/2/3 — индекс только у объявлений.",
+    "4. Создать 3 адсета (ads_create_ad_set) — одинаковые: OFFSITE_CONVERSIONS, WEBSITE, pixel+LEAD, таргет ГЕО, age 50-65, advantage_audience 0 (HARD_AGE_REQUIREMENT), attribution 3×1день, daily_budget 2000, is_dynamic_creative false, bid_strategy LOWEST_COST_WITHOUT_CAP (Highest volume — ЯВНО, см. adset_template). ⚠️ НАЗВАНИЕ АДСЕТА = ПОЛНОЕ имя кампании + пробел + индекс 1/2/3 (ровно как у объявлений), напр. 'LT/11.12/суставы КК Врач 1', '...2', '...3'. (На SK/11.12 было ошибочно записано 'без индекса' — НЕВЕРНО, индекс ОБЯЗАТЕЛЕН.)",
     "5. Создать 3 объявления (ads_create_ad) — asset_feed_spec 5 языков; отличаются ТОЛЬКО body языка_5 (primary_text 1/2/3). Маск-ссылки — чистые amazon.com/dp/<ASIN>. ГЕО-ссылка — оффер из заявки. url_tags='utm_code=dimasik777' кладём прямо в креатив при создании (проверено SK/11.12 — сохраняется). ОБЯЗАТЕЛЬНО tracking_specs=[{\"action.type\":[\"offsite_conversion\"],\"fb_pixel\":[\"<PIXEL_ID заявки>\"]}]. ⚠️ ОБЯЗАТЕЛЬНО глушить рекомендации FB: advantage_plus_creative_defaults='OFF' + advantage_plus_creative_opt_out_features=['inline_comment','image_brightness_and_contrast','enhance_cta'] — иначе 'Enhance CTA' остаётся ВКЛ по дефолту (на SK/11.12 юзер выключал вручную). Если нужна фанка с готовым page-backed IG (campaign_config.page_backed_ig) — передать instagram_user_id в object_story_spec, чтобы не было гейта Identity.",
     "6. (если url_tags не зашился на шаге 5) запасной путь: ads_update_entity, полный креатив + url_tags. Обычно НЕ нужен — url_tags идёт в креатив при создании.",
     "7. Отдать юзеру на ручные правки UI-гейтов (см. manual_ui_gates_before_publish): на КАЖДОМ объявлении Identity→Use Facebook Page (если не передан instagram_user_id), Browser add-ons→None. Пиксель НЕ трогаем. Рекомендации FB уже выключены на шаге 5. Затем юзер жмёт Publish.",
@@ -35,6 +35,8 @@
   },
 
   "adset_template": {
+    "bid_strategy": "LOWEST_COST_WITHOUT_CAP",
+    "bid_strategy_note": "ЯВНО ставить LOWEST_COST_WITHOUT_CAP (= Highest volume, БЕЗ bid_amount). На кабинетах Bluefocus (ua-king-old-6) UI-дефолт адсета = 'Cost per result goal' (COST_CAP) — НЕ полагаться на дефолт, передавать явно. На LT/11.12 адсеты вышли с 'Cost per result goal', юзер правил вручную (возможно из-за этого не встал автоматически Use Facebook Page).",
     "is_dynamic_creative": false,
     "is_dynamic_creative_note": "false при optimization_type LANGUAGE. Нельзя изменить после создания адсета!",
     "destination_type": "WEBSITE",
@@ -60,7 +62,6 @@
     },
     "advantage_audience_off_reason": "HARD_AGE_REQUIREMENT",
     "DO_NOT_SET": [
-      "bid_strategy — default = LOWEST_COST_WITHOUT_CAP (Highest volume)",
       "start_time — не трогать дату запуска",
       "publisher_platforms — Advantage+ placements по умолчанию"
     ]
