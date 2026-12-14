@@ -1,8 +1,8 @@
 {
   "campaign_defaults": {
     "buying_type": "AUCTION",
-    "objective": "OUTCOME_SALES",
-    "objective_note": "НОВЫЙ ДЕФОЛТ с 11.12: OUTCOME_SALES (оставляем optimization_goal OFFSITE_CONVERSIONS + promoted_object пиксель + custom_event_type LEAD). Причина смены: на OUTCOME_LEADS UI на уровне объявления ПРИНУДИТЕЛЬНО подставляет 'Instant form (suggested)' в Browser add-ons даже при destination_type=WEBSITE — приходится вручную ставить None на каждом объявлении (подтверждено юзером PL/BA/SK/LT/PT: после API-сборки None НЕ стоял, ставил руками). objective НЕЛЬЗЯ изменить после создания кампании, но каждый залив = новая кампания, поэтому смена дефолта НЕ требует перезаливов. На OUTCOME_SALES Instant form не предлагается → Browser add-ons = None по умолчанию, ручной гейт уходит. ПРОВЕРИТЬ НА СБОРКЕ: коннектор должен принять custom_event_type=LEAD под SALES (обычно да). Если отклонит — fallback OUTCOME_TRAFFIC (без формы/гейта, но оптимизация по клику/LPV, не по пиксель-конверсии) и предупредить юзера. Прошлые заливы PL/BA/SK/LT/PT/TR собраны на OUTCOME_LEADS (immutable, остаются как есть). destination_type=WEBSITE всё равно ОБЯЗАТЕЛЕН. НЕ откатывать на LEADS без запроса.",
+    "objective": "OUTCOME_LEADS",
+    "objective_note": "ДЕФОЛТ: OUTCOME_LEADS (optimization_goal OFFSITE_CONVERSIONS + promoted_object пиксель + custom_event_type LEAD + destination_type WEBSITE). ИСТОРИЯ: 11.12 пробовали сменить дефолт на OUTCOME_SALES, чтобы убрать ручной None-гейт (на LEADS редактор UI принудительно подставляет 'Instant form (suggested)' даже при destination_type=WEBSITE). НО 14.12 ПОДТВЕРЖДЕНО (ошибка 100 на ads_create_ad_set): под OUTCOME_SALES + WEBSITE Meta ОТКЛОНЯЕТ custom_event_type=LEAD — SALES поддерживает только ADD_PAYMENT_INFO/ADD_TO_CART/ADD_TO_WISHLIST/COMPLETE_REGISTRATION/CONTENT_VIEW/DONATE/INITIATED_CHECKOUT/PURCHASE/SEARCH/START_TRIAL/SUBSCRIBE/OTHER. Наш оффер шлёт событие Lead → оптимизировать по нему можно ТОЛЬКО на OUTCOME_LEADS. Поэтому вернулись на LEADS. Цена: None в Browser add-ons остаётся РУЧНЫМ гейтом на каждом объявлении (фикс коллеги destination_type=WEBSITE гейт НЕ убирает — проверено live на TR). objective НЕЛЬЗЯ изменить после создания кампании; каждый залив = новая кампания. Прошлые заливы PL/BA/SK/LT/PT/TR тоже на LEADS.",
     "special_ad_categories": [],
     "budget_sharing": false
   },
@@ -55,7 +55,7 @@
     "advantage_plus_creative": "DO_NOT_SET",
     "advantage_plus_creative_note": "НЕ ставить degrees_of_freedom_spec — большинство ключей невалидны для asset_feed_spec креативов.",
     "browser_addons": "NONE",
-    "browser_addons_note": "С 11.12 РЕШЕНО сменой дефолта objective на OUTCOME_SALES (см. campaign_defaults.objective_note). Предыстория: 'Browser add-ons' — не отдельное поле API, а UI-отображение того, прикреплена ли к креативу лид-форма/Messenger/WhatsApp/Call/Instant Experience. На OUTCOME_LEADS редактор Ads Manager ПРИНУДИТЕЛЬНО подсвечивает 'Instant form (suggested)' даже при destination_type=WEBSITE (проверено live: TR-адсет имеет destination_type=WEBSITE, гейт всё равно был) → юзер ставил None руками на каждом объявлении (PL/BA/SK/LT/PT/TR). Текст кнопки (LEARN_MORE vs SEE_DETAILS) на это НЕ влияет. objective нельзя менять после создания, но каждый залив = новая кампания → перешли на OUTCOME_SALES: там Instant form не предлагается, Browser add-ons=None по умолчанию, гейт ушёл. Старые LEADS-кампании остаются ручным гейтом.",
+    "browser_addons_note": "РУЧНОЙ ГЕЙТ (не автоматизируется). 'Browser add-ons' — не отдельное поле API, а UI-отображение того, прикреплена ли к креативу лид-форма/Messenger/WhatsApp/Call/Instant Experience. На OUTCOME_LEADS редактор Ads Manager ПРИНУДИТЕЛЬНО подсвечивает 'Instant form (suggested)' даже при destination_type=WEBSITE (проверено live: TR-адсет имеет destination_type=WEBSITE, гейт всё равно был) → в драфте надо вручную ставить None на каждом объявлении (PL/BA/SK/LT/PT/TR/ES). Текст кнопки (LEARN_MORE vs SEE_DETAILS) на это НЕ влияет. Фикс коллеги (destination_type=WEBSITE) гейт НЕ убирает. Обход через OUTCOME_SALES НЕ годится: SALES не поддерживает событие Lead (ошибка 100, подтв. 14.12). Вывод: на LEADS None ставится руками из драфта — заложить в чек-лист проверки.",
     "creative_structure": {
       "object_story_spec": "ОБЯЗАТЕЛЬНО передавать { page_id } вместе с asset_feed_spec",
       "asset_feed_spec_fields": ["optimization_type", "ad_formats", "videos", "bodies", "titles", "descriptions", "link_urls", "call_to_action_types", "asset_customization_rules"],
@@ -213,8 +213,8 @@
 
   "standard_creatives": {
     "rotation": "SEQUENTIAL",
-    "current_pack": 1,
-    "current_pack_note": "Указатель на СЛЕДУЮЩИЙ пак. История: PL(09.12)→pack3; BA/Суставы(11.12)→pack2; SK/Суставы(11.12)→pack3; LT/Суставы(11.12)→pack1; PT/Суставы(11.12)→pack2; TR/Суставы(11.12)→pack3. Следующий залив→pack1. После каждого залива сдвигать 1→2→3→1.",
+    "current_pack": 2,
+    "current_pack_note": "Указатель на СЛЕДУЮЩИЙ пак. История: PL(09.12)→pack3; BA/Суставы(11.12)→pack2; SK/Суставы(11.12)→pack3; LT/Суставы(11.12)→pack1; PT/Суставы(11.12)→pack2; TR/Суставы(11.12)→pack3; ES/Суставы КК Врач(14.12, old-6 1732991727733230)→pack1. Следующий залив→pack2. После каждого залива сдвигать 1→2→3→1.",
     "video_folders_note": "ВНИМАНИЕ: имена видеофайлов в Drive-папках НЕ всегда совпадают с номером пака (в папке pack 1 лежали ролики set-2: tamil2/hindi2/...). Это не ломает залив — маски переиспользуются по языку, тексты/ссылки берутся из нужного пака. При заливе просто энумерировать папку из заявки (см. runbook proven_video_pipeline) и заливать что есть.",
     "packs": {
       "1": {
@@ -305,7 +305,7 @@
       "masks_languages": "фиксированы: Tamil=48 (дефолт-маска) + Hindi=46 + Indonesian=25 + Japanese=11; 5-й = ГЕО-язык с реальным оффером",
       "geo_locale": "проверить ID через GET /search?type=adlocale (Polish=15, НЕ 17)",
       "budget": "$20/день на адсет (2000 центов), ABO",
-      "structure": "кампания OUTCOME_SALES (дефолт с 11.12; OUTCOME_LEADS на заливах до 11.12) + 3 адсета (отличаются только primary text) + по 1 объявлению на 5 языков",
+      "structure": "кампания OUTCOME_LEADS (SALES не поддерживает событие Lead — подтверждено 14.12) + 3 адсета (отличаются только primary text) + по 1 объявлению на 5 языков",
       "schedule": "НЕ спрашивать — автоправило и тайминг на юзере, start_time не трогаем"
     },
     "fanpage_selection": {
@@ -313,7 +313,7 @@
       "start_fanpage": "Carolyn Reyes 1551065754750031 — на неё уже успешно залились, правила+IG готовы.",
       "launch_counts": {
         "1551065754750031": {"name": "Carolyn Reyes", "connector": "ua-king-videoselfie-1", "campaigns_by_us": 2, "launches": ["PL 09.12", "BA/Суставы 11.12"]},
-        "104430442761792": {"name": "Raymere Nicole Connor", "connector": "ua-king-old-6", "account": "1732991727733230", "campaigns_by_us": 2, "launches": ["SK/Суставы 11.12", "LT/Суставы 11.12"]},
+        "104430442761792": {"name": "Raymere Nicole Connor", "connector": "ua-king-old-6", "account": "1732991727733230", "campaigns_by_us": 3, "launches": ["SK/Суставы 11.12", "LT/Суставы 11.12", "ES/Суставы КК Врач 14.12"]},
         "104344466104360": {"name": "Hunter Grace Pilla", "connector": "ua-king-old-6", "account": "2256471075192778", "campaigns_by_us": 2, "launches": ["PT/Суставы 11.12", "TR/Суставы 11.12"]}
       },
       "launch_counts_note": "Счётчик кампаний, созданных нами на каждой фанке. Увеличивать после каждого залива. Использовать для выбора наименее залитой."
