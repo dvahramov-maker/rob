@@ -94,9 +94,10 @@
       "Turkish": 19,
       "Spanish": 7,
       "French": 9,
-      "Spanish_LatAm": 23
+      "Spanish_LatAm": 23,
+      "Macedonian": 79
     },
-    "locale_ids_note": "ВНИМАНИЕ: Polish=15, НЕ 17! 17 = Russian. Bosnian=55 (ПОДТВЕРЖДЕНО в UI Meta на заливе BA/11.12). Slovak(sk_SK)=33 (прислал юзер на SK/11.12 — сверить в UI 'Manage languages' перед публикацией, пока НЕ подтверждён визуально). Lithuanian(lt_LT)=40 (прислал юзер на LT/11.12 — сверить в UI). Portuguese(pt_PT)=31 (прислал юзер на PT/11.12 — сверить в UI). Croatian=38, Serbian=42 — совпали со старой таблицей FbDevWiki, но в UI НЕ проверялись. Spanish(es_ES)=7 и French(fr_FR)=9 прислал юзер (ES 14.12 и FR 14.12). Spanish_LatAm(es_LA)=23 прислал юзер (EC/Эквадор 14.12). ВСЕГДА проверять ID нового ГЕО-языка (спросить нейронку + визуально сверить в UI 'Manage languages'), НЕ угадывать."
+    "locale_ids_note": "ВНИМАНИЕ: Polish=15, НЕ 17! 17 = Russian. Bosnian=55 (ПОДТВЕРЖДЕНО в UI Meta на заливе BA/11.12). Slovak(sk_SK)=33 (прислал юзер на SK/11.12 — сверить в UI 'Manage languages' перед публикацией, пока НЕ подтверждён визуально). Lithuanian(lt_LT)=40 (прислал юзер на LT/11.12 — сверить в UI). Portuguese(pt_PT)=31 (прислал юзер на PT/11.12 — сверить в UI). Croatian=38, Serbian=42 — совпали со старой таблицей FbDevWiki, но в UI НЕ проверялись. Spanish(es_ES)=7 и French(fr_FR)=9 прислал юзер (ES 14.12 и FR 14.12). Spanish_LatAm(es_LA)=23 прислал юзер (EC/Эквадор 14.12). Macedonian(mk_MK)=79 прислал юзер (MK/Македония 14.12) — принят Meta в asset_feed_spec (active_errors []), сверить в UI 'Manage languages'. ВСЕГДА проверять ID нового ГЕО-языка (спросить нейронку + визуально сверить в UI 'Manage languages'), НЕ угадывать."
   },
 
   "structure": {
@@ -223,8 +224,8 @@
 
   "standard_creatives": {
     "rotation": "SEQUENTIAL",
-    "current_pack": 3,
-    "current_pack_note": "Указатель на СЛЕДУЮЩИЙ пак. История: PL(09.12)→pack3; BA/Суставы(11.12)→pack2; SK/Суставы(11.12)→pack3; LT/Суставы(11.12)→pack1; PT/Суставы(11.12)→pack2; TR/Суставы(11.12)→pack3; ES/Суставы КК Врач(14.12, old-6 1732991727733230)→pack1; FR/Суставы КК Врач(14.12, old-6 1732991727733230)→pack2; HR/Суставы КК Врач(14.12, old-3 2334473117288477)→pack3; DE/Суставы КК Врач(14.12, old-3 2334473117288477)→pack1; EC/Суставы КК Врач(14.12, old-3 2066987663883214)→pack2. Следующий залив→pack3. После каждого залива сдвигать 1→2→3→1.",
+    "current_pack": 1,
+    "current_pack_note": "Указатель на СЛЕДУЮЩИЙ пак. История: PL(09.12)→pack3; BA/Суставы(11.12)→pack2; SK/Суставы(11.12)→pack3; LT/Суставы(11.12)→pack1; PT/Суставы(11.12)→pack2; TR/Суставы(11.12)→pack3; ES/Суставы КК Врач(14.12, old-6 1732991727733230)→pack1; FR/Суставы КК Врач(14.12, old-6 1732991727733230)→pack2; HR/Суставы КК Врач(14.12, old-3 2334473117288477)→pack3; DE/Суставы КК Врач(14.12, old-3 2334473117288477)→pack1; EC/Суставы КК Врач(14.12, old-3 2066987663883214)→pack2; MK/Суставы КК Врач(14.12, old-3 2066987663883214)→pack3. Следующий залив→pack1. После каждого залива сдвигать 1→2→3→1.",
     "video_folders_note": "ВНИМАНИЕ: имена видеофайлов в Drive-папках НЕ всегда совпадают с номером пака (в папке pack 1 лежали ролики set-2: tamil2/hindi2/...). Это не ломает залив — маски переиспользуются по языку, тексты/ссылки берутся из нужного пака. При заливе просто энумерировать папку из заявки (см. runbook proven_video_pipeline) и заливать что есть.",
     "packs": {
       "1": {
@@ -326,8 +327,8 @@
         "104430442761792": {"name": "Raymere Nicole Connor", "connector": "ua-king-old-6", "account": "1732991727733230", "campaigns_by_us": 3, "launches": ["SK/Суставы 11.12", "LT/Суставы 11.12", "ES/Суставы КК Врач 14.12"]},
         "104344466104360": {"name": "Hunter Grace Pilla", "connector": "ua-king-old-6", "account": "2256471075192778", "campaigns_by_us": 2, "launches": ["PT/Суставы 11.12", "TR/Суставы 11.12"]},
         "104513772752787": {"name": "Megan Giordano Kyle", "connector": "ua-king-old-6", "account": "1732991727733230", "campaigns_by_us": 1, "launches": ["FR/Суставы КК Врач 14.12"], "page_backed_ig": "НЕ провижинен — на FR/14.12 инст ставился вручную (Use Facebook Page); после публикации прочитать IG-id из object_story_spec и записать в page_backed_ig"},
-        "1123309117540031": {"name": "Grant Bryant", "connector": "ua-king-old-3", "account": "2334473117288477", "campaigns_by_us": 2, "launches": ["HR/Суставы КК Врач 14.12 (каб 2334473117288477)", "EC/Суставы КК Врач 14.12 (каб 2066987663883214)"], "page_backed_ig": "НЕ провижинен — на HR/14.12 и EC/14.12 инст ставится вручную (Use Facebook Page); после публикации прочитать IG-id из object_story_spec и записать в page_backed_ig. ВНИМАНИЕ: page-backed IG привязан к странице, но provision идёт на уровне кабинета — HR на каб 2334473117288477, EC на каб 2066987663883214 (разные кабинеты одной страницы)"},
-        "1122917887577608": {"name": "Boss Family", "connector": "ua-king-old-3", "account": "2334473117288477", "campaigns_by_us": 1, "launches": ["DE/Суставы КК Врач 14.12"], "page_backed_ig": "НЕ провижинен — на DE/14.12 инст ставится вручную (Use Facebook Page); после публикации прочитать IG-id из object_story_spec и записать"}
+        "1123309117540031": {"name": "Grant Bryant", "connector": "ua-king-old-3", "account": "2334473117288477", "campaigns_by_us": 2, "launches": ["HR/Суставы КК Врач 14.12 (каб 2334473117288477)", "EC/Суставы КК Врач 14.12 (каб 2066987663883214)"], "page_backed_ig": "ПРОВИЖИНЕН 14.12. instagram_user_id=17841453968538598 (одинаков на обоих кабинетах, см. раздел page_backed_ig). На следующих заливах передавать в object_story_spec."},
+        "1122917887577608": {"name": "Boss Family", "connector": "ua-king-old-3", "accounts": ["2334473117288477", "2066987663883214"], "campaigns_by_us": 2, "launches": ["DE/Суставы КК Врач 14.12 (каб 2334473117288477)", "MK/Суставы КК Врач 14.12 (каб 2066987663883214)"], "page_backed_ig": "ПРОВИЖИНЕН 14.12. instagram_user_id=17841475798497260 (см. раздел page_backed_ig). Передан в object_story_spec на заливе MK (каб 2066987663883214) — проверить, не завис ли в EDITING; если завис, сделать Use Facebook Page на Boss Family на этом кабе. На следующих заливах передавать в object_story_spec."}
       },
       "launch_counts_note": "Счётчик кампаний, созданных нами на каждой фанке. Увеличивать после каждого залива. Использовать для выбора наименее залитой."
     }
@@ -350,7 +351,8 @@
     {"name": "Lead pixel (videoselfie)", "id": "4578724519061863", "connector": "ua-king-videoselfie-1"},
     {"name": "HR SUST", "id": "1214571341010705", "connector": "ua-king-old-3", "account": "2334473117288477", "note": "Создан юзером 14.12 для залива HR. На момент залива не отображался в ads_get_datasets аккаунта (свежесозданный), но доступен и принят Meta в promoted_object."},
     {"name": "DE SUST", "id": "1144064121734285", "connector": "ua-king-old-3", "account": "2334473117288477", "note": "Создан юзером 14.12 для залива DE. Свежесозданный, принят Meta в promoted_object."},
-    {"name": "EC SUST", "id": "1916274626218158", "connector": "ua-king-old-3", "account": "2066987663883214", "note": "Создан юзером 14.12 для залива EC/Эквадор. Свежесозданный, принят Meta в promoted_object (active_errors [])."}
+    {"name": "EC SUST", "id": "1916274626218158", "connector": "ua-king-old-3", "account": "2066987663883214", "note": "Создан юзером 14.12 для залива EC/Эквадор. Свежесозданный, принят Meta в promoted_object (active_errors [])."},
+    {"name": "MK SUST", "id": "965970283264856", "connector": "ua-king-old-3", "account": "2066987663883214", "note": "Создан юзером 14.12 для залива MK/Македония. Проверен через ads_get_dataset_details: is_active=true, бизнес 1071884712217046. Принят Meta в promoted_object (active_errors [])."}
   ],
 
   "creative_exchange": {
@@ -396,6 +398,22 @@
       "instagram_user_id": "17841427749706419",
       "threads_user_id": null,
       "verified": "Прочитан из креатива после публикации SK/Суставы 11.12 (юзер сделал 'Use Facebook Page'). На СЛЕДУЮЩЕМ заливе на Raymere передавать instagram_user_id в object_story_spec, чтобы не зависало в EDITING и не делать гейт вручную. threads_user_id не прочитан — при необходимости взять из object_story_spec."
+    },
+    "1123309117540031": {
+      "page_name": "Grant Bryant",
+      "connector": "ua-king-old-3",
+      "accounts": ["2334473117288477", "2066987663883214"],
+      "instagram_user_id": "17841453968538598",
+      "threads_user_id": null,
+      "verified": "Прочитан из креативов после публикации HR/14.12 (каб 2334473117288477) и EC/14.12 (каб 2066987663883214) — юзер сделал 'Use Facebook Page'. IG-id ОДИНАКОВ на обоих кабинетах (page-backed IG привязан к странице, не к кабинету). На следующих заливах на Grant Bryant передавать instagram_user_id в object_story_spec. threads_user_id не вернулся в object_story_spec — при необходимости взять оттуда."
+    },
+    "1122917887577608": {
+      "page_name": "Boss Family",
+      "account": "2334473117288477",
+      "connector": "ua-king-old-3",
+      "instagram_user_id": "17841475798497260",
+      "threads_user_id": null,
+      "verified": "Прочитан из креатива после публикации DE/14.12 (каб 2334473117288477) — юзер сделал 'Use Facebook Page'. На следующих заливах на Boss Family передавать instagram_user_id в object_story_spec. threads_user_id не вернулся — при необходимости взять из object_story_spec."
     }
   }
 }
