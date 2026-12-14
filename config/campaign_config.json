@@ -207,6 +207,11 @@
         "id": "1580813613472911",
         "connector": "ua-king-old-3",
         "note": "НЕ ЛЬЁМСЯ. Запрет установил юзер 14.12. Нет привязанного бизнеса И нет способа оплаты (payment method). Не выбирать этот кабинет ни при ротации, ни при явном заливе."
+      },
+      {
+        "id": "1395076239259608",
+        "connector": "ua-king-25",
+        "note": "НЕ ЛЬЁМСЯ. EUR, нет привязанного бизнеса, has_payment_method=FALSE (как 1580813613472911). Виден через ua-king-25, но не использовать."
       }
     ],
     "primary_account": "1732991727733230",
@@ -378,6 +383,17 @@
           "2066987663883214": "呈满电子商务-2"
         },
         "note": "Подключён 14.12. USD, offset 100, min_daily_budget 100. 1580813613472911 ТАКЖЕ виден через этот коннектор, но в do_not_use (нет оплаты) — НЕ использовать."
+      },
+      "ua-king-25": {
+        "accounts": ["2179323799687830", "1609679200639326", "2241350580149738", "1039432658531544"],
+        "name": "金饭碗科技 (Hong Kong Cifnews, business 141116910633456)",
+        "accounts_detail": {
+          "2179323799687830": "金饭碗科技-3",
+          "1609679200639326": "金饭碗科技-2",
+          "2241350580149738": "金饭碗科技-1",
+          "1039432658531544": "kanghuangqi-2"
+        },
+        "note": "Подключён 14.12 (юзер назвал 'новый соц king-25'). Проверен: 4 usable аккаунта — все ACTIVE, is_ads_mcp_enabled=true, is_queryable=true, has_payment_method=true, USD, offset 100, min_daily_budget 100, бизнес Hong Kong Cifnews 141116910633456. 5-й аккаунт 1395076239259608 (EUR, без бизнеса, has_payment_method=FALSE) — в do_not_use. Доступно 10 фанок (ads_get_user_pages): Huỳnh Nữ, Đường Kim, Huỳnh Băng, Khương Hợp, Đậu Cầm, Chrissy Kennedy Gregory, Chris Jake Megan, Sydney Regan Katie, Cann Danz Ryan, Emily Kay Molly. На аккаунтах видны шаренные активные пиксели (TR SUST, RS SUST, PL HEMOR, PL PROST, KE SUST, FR NEDERZ, SL SUST) из бизнесов 2030005174326840 и 2109505792852061 — при заливе пиксель берёт юзер из заявки."
       }
     },
     "note": "Работаем через MCP коннекторы. Выбор коннектора зависит от рекламного аккаунта."
