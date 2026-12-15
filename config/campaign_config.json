@@ -261,6 +261,33 @@
       "title_byte_lesson": "ВАЖНО (урок 15.12): Meta лимит title (headline) = 255 БАЙТ (ошибка 1885835 'Asset Title Has Too Many Bytes'). Тамильский headline=primary_text = 273 байта → превышает. ФИКС: тамильский title укорочен до первой фразы 'எங்கள் கடையில் ஸ்டைலான மற்றும் வசதியான வீட்டு டோஸ்டர்கள் கிடைக்கின்றன!' (194 байта), тело (body) осталось полным. На будущих pack4-заливах укорачивать тамильский title сразу (хинди 209 б, македонский 162 б — под лимитом, ок).",
       "dsa": "НЕ требуется (BA не EU)",
       "status": "DRAFT, все 7 сущностей VALIDATED / active_errors []. ad1 сначала получил ошибку 255-байт по тамильскому title → исправлен через ads_update_entity. Ждёт публикации и ручных гейтов юзером."
+    },
+    "fr_15_12_sustavy_king23": {
+      "campaign_id": "120257403003470309",
+      "campaign_name": "FR/15.12/КК Врач",
+      "account": "2363063537780680",
+      "connector": "ua-king-alena-23 (соц king 23)",
+      "business": "朵真网络科技-2 (USD; датасеты/пиксели business 1067277019483885)",
+      "vertical": "Суставы (ALL пол, возраст 50-65)",
+      "targeting_special": "Суставы дефолт: все полы, age_min 50, age_max 65. advantage_audience_off_reason HARD_AGE_REQUIREMENT. FR = EU → DSA auto-fill (dsa_beneficiary/payor подставились автоматически из бизнеса '脸谱网中国区总代理').",
+      "fanpage": "Giang Duyên 185154490274559 (выбрана по ротации least-used by_us=0; единственная из 4 промоутбл-страниц каба с leadgen_tos TRUE)",
+      "instagram_user_id": "НЕ провижинен — объявления с page_id без instagram_user_id → на публикации Use Facebook Page на Giang Duyên, затем записать IG-id сюда",
+      "pixel": "1736388487908619 (FR SUST, business 1067277019483885) — задан юзером (сменил с 1526742466105989 ES SUST на 1736388487908619 FR SUST + поправил ссылку оффера); верифицирован is_active true",
+      "pack": "pack4 (on-demand) — current_pack НЕ сдвигался",
+      "geo_language": "French (locale 9)",
+      "locale_note": "НЕТ коллизии: французский (9) не входит в 6 масок pack4 → полные 7 локалей: Tamil(48 деф-маска) + Hindi(46) + Indonesian(25) + Japanese(11) + Arabic(28) + Macedonian(79) + French(9 ГЕО).",
+      "videos": {"fr_geo": "1224571223562980", "tamil": "3050442148625151", "hindi": "1729653355452772", "indonesian": "1390970926323261", "japanese": "2268338047077112", "arabic": "1820202620109168", "macedonian": "2367230827396235"},
+      "video_note": "Новый каб → все 7 видео перезалиты (account-scoped). 6 масок pack4 из папки 1faPwM_nwMoGZG5JCOuN-PGtyTlh9zCjh (file_ids: tamil4=1xPRITyfme0TB2OzSgLAAfBtIst5NslZg, hindi4=15M23_RtvJn0TqvjGIR944-3LpxFT5trk, indonesian4=1uprEA4rGk9shLxNgKEDqEdcI8dSnAn1C, japanese4=1S4DplKDdjDGniG1ZiJRgNNHIHyalrsMK, arabic=1SeFkqPDlaZjd1ZAwjGnLeCqBdK_cX0_Z, macedonian=1v4kNr3_lPf9boDT-sLgAEmVR3xTgVHoQ) + FR ГЕО из дефолтной папки (1zDcyrYxQrrnqExjLLFa6yLyiD5HOaQTw, file_id FR.mp4=1YG4eo2IqpRipNtqGhoe4wxqEw-__i5w7).",
+      "offer": "https://vitali-news.top/kfVjfMk9?ad_id={{ad.id}}&fbpx=1736388487908619",
+      "headline_fr": "En savoir plus 👉",
+      "description_fr": "Articulations saines — remède naturel",
+      "tamil_title_note": "Тамильский title укорочен до 194 байт (урок title_byte_lesson: лимит 255 байт) — применено СРАЗУ при создании. active_errors [] на всех 3 ads, link-required НЕ возник.",
+      "adsets": ["120257403005360309", "120257403005420309", "120257403005440309"],
+      "ads": ["120257403030600309", "120257403039110309", "120257403048820309"],
+      "ads_bodies_fr": "ad1→текст1, ad2→текст2, ad3→текст3 (оффер и ГЕО-язык одинаковы, различается только французский primary text; маски идентичны на всех объявлениях)",
+      "dsa": "auto-fill (FR = EU, подставился бизнес каба)",
+      "min_budget_note": "min_daily_budget на кабах king-23 = 100, USD offset 100. daily_budget 2000 = $20.",
+      "status": "DRAFT, все 7 сущностей VALIDATED / active_errors [] (подтверждено ads_get_ad_entities draft: validation_status VALIDATED, publish_error null). Ждёт публикации и ручных гейтов юзером (Use Facebook Page, Browser add-ons None, Automatic scrolling OFF)."
     }
   },
 
