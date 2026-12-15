@@ -217,7 +217,7 @@
       "business": "684085081667854 脸谱网中国区总代理 (каб 朵真网络科技-3) — тот же каб, что IT/15.12",
       "vertical": "Суставы (ALL пол, age_min 50, age_max 65). ВНИМАНИЕ: в заявке поле 'Вертикаль' стояло 'Суставы', но я заподозрил простатит по домену оффера vitali-news.top. Проверка сняла подозрение: тексты про колени/суставы (Knie/Gelenke/Knieschmerz), пиксель называется 'DE sust', вертикаль Суставы — всё сошлось. Урок: домен оффера НЕ индикатор вертикали, смотреть по текстам+пикселю.",
       "fanpage": "Đào Anh 185542980225291 (выбрана по ротации least-used by_us=0; после IT/15.12 у Đặng Mi by_us=1. Все 3 страницы каба leadgen_tos=true)",
-      "instagram_user_id": "НЕ провижинен — объявления с page_id без instagram_user_id → на публикации Use Facebook Page на Đào Anh, затем прочитать IG-id и записать сюда",
+      "instagram_user_id": "17841449133124491 (провижинился со страницы Đào Anh при публикации с Use Facebook Page; одинаковый на всех 3 креативах — прочитан из ads_get_creatives 15.12)",
       "pixel": "1473618587648997 (DE sust, business датасетов 1067277019483885; верифицирован is_active true, создан 15.12)",
       "pack": "pack4 (on-demand) — current_pack НЕ сдвигался",
       "geo_language": "German (locale 5, de_DE — прислал юзер 15.12)",
@@ -233,7 +233,7 @@
       "ads_bodies_de": "ad1→текст1 (adset ...990503), ad2→текст2 (adset ...190503), ad3→текст3 (adset ...420503). Оффер и ГЕО-язык одинаковы, различается только немецкий primary text; маски идентичны. ad3 в первом batch-вызове вышел NOT_ATTEMPTED (лимит времени) → досоздан отдельным вызовом.",
       "dsa": "auto-fill (脸谱网中国区总代理, DE = EU)",
       "min_budget_note": "min_daily_budget king-23 = 100, USD offset 100. daily_budget 2000 = $20.",
-      "status": "DRAFT, все 7 сущностей VALIDATED / active_errors [] / publish_error null (подтверждено ads_get_ad_entities draft). Ждёт публикации и ручных гейтов юзером (Use Facebook Page / Identity, Browser add-ons None, Automatic scrolling off)."
+      "status": "ОПУБЛИКОВАНО юзером 15.12 (Use Facebook Page на Đào Anh сделан). Все 3 объявления LIVE, effective_status IN_PROCESS (на модерации Meta). Креативы: ad1=1202161295585089, ad2=2569162250161071, ad3=4785268471794287. IG-id подтянулся 17841449133124491."
     },
     "fr_15_12": {
       "campaign_id": "120254355403350730",
