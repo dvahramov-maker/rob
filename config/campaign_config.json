@@ -130,6 +130,34 @@
     }
   },
 
+  "languages_variant_pack4_launches": {
+    "description": "Заливы с ЯЗЫКОВЫМ МАСКИНГОМ на пакете pack4 (on-demand, по явному запросу юзера; НЕ из авто-ротации current_pack, поэтому current_pack НЕ сдвигается). pack4 = 7 языков: 6 масок Hamilton Beach (Tamil=48 дефолт, Hindi=46, Indonesian=25 длинный текст, Japanese=11, Arabic=28, Macedonian=79) + ГЕО-язык. Структура — inline asset_feed_spec через ads_create_ad (old-6 singular): optimization_type LANGUAGE, ad_formats [SINGLE_VIDEO], 7 videos/bodies/titles/descriptions/link_urls с adlabels, call_to_action_types [SEE_DETAILS], asset_customization_rules (Tamil is_default:true locales [48]; остальные по locale id). object_story_spec: page_id + instagram_user_id. url_tags utm_code=dimasik777 на верхнем уровне creative. Адсет is_dynamic_creative false. БЕЗ degrees_of_freedom_spec (невалидно для asset_feed_spec; advantage_plus_creative_defaults игнорируется — поэтому automatic scrolling ОСТАЁТСЯ ручным гейтом). contextual_multi_ads OPT_OUT.",
+    "fr_15_12": {
+      "campaign_id": "120254355403350730",
+      "campaign_name": "FR/15.12/Суставы КК Врач (языки pack4)",
+      "account": "1732991727733230",
+      "connector": "ua-king-old-6",
+      "business": "Bluefocus",
+      "fanpage": "Raymere Nicole Connor 104430442761792 (единственная страница на old-6 1732991727733230 с подтверждённым page-backed IG)",
+      "instagram_user_id": "17841427749706419",
+      "threads_user_id": "НЕ известен для Raymere",
+      "pixel": "1679201393580935 (FR SUST, old-6, business Bluefocus 1069380622537804)",
+      "pack": "pack4 (on-demand) — current_pack НЕ сдвигался",
+      "geo_language": "French (locale 9)",
+      "videos": {"fr": "1133846316157317", "tamil": "1170366208737869", "hindi": "2034486524623805", "indonesian": "1194019586647297", "japanese": "1792527148522162", "arabic": "1915445709626038", "macedonian": "29416234864671251"},
+      "video_note": "Видео account-scoped — перезалиты на old-6 из pack4-папки (1faPwM_nwMoGZG5JCOuN-PGtyTlh9zCjh) + FR из дефолтной папки. file_ids: FR=1YG4eo2IqpRipNtqGhoe4wxqEw-__i5w7, tamil4=1xPRITyfme0TB2OzSgLAAfBtIst5NslZg, hindi4=15M23_RtvJn0TqvjGIR944-3LpxFT5trk, indonesian4=1uprEA4rGk9shLxNgKEDqEdcI8dSnAn1C, japanese4=1S4DplKDdjDGniG1ZiJRgNNHIHyalrsMK, arabic=1SeFkqPDlaZjd1ZAwjGnLeCqBdK_cX0_Z, macedonian=1v4kNr3_lPf9boDT-sLgAEmVR3xTgVHoQ",
+      "offer": "https://heal-zentiv.top/ddLB259c?ad_id={{ad.id}}&fbpx=1679201393580935",
+      "headline_fr": "En savoir plus 👉",
+      "description_fr": "Articulations saines — recette naturelle",
+      "adsets": ["120254355422710730", "120254355423210730", "120254355424070730"],
+      "ads": ["120254355448140730", "120254355502230730", "120254355519050730"],
+      "ads_bodies_fr": "ad1→текст1, ad2→текст2, ad3→текст3 (оффер и ГЕО-язык одинаковы, различается только фр. primary text; маски идентичны на всех объявлениях)",
+      "dsa": "auto-fill Bluefocus (FR = EU)",
+      "status": "DRAFT, все 7 сущностей VALIDATED / active_errors []. Ждёт публикации и ручных гейтов юзером.",
+      "relocated_from": "ИЗНАЧАЛЬНО строился на кабинете 1823886398649628 (ua-king-videoselfie-1, пиксель FR SUST 1827374844977420) — тот кабинет выдал account-level restriction (ошибка 1404078 'account is restricted') и security-block объявления (1885260). Юзер решил перелить на другой кабинет → выбрал old-6 1732991727733230 (оффер не меняли, т.к. пиксель тоже FR SUST). На 1823886398649628 остались неопубликованные драфты (campaign 120257202452070221) — НЕ наши рабочие, кабинет заброшен."
+    }
+  },
+
   "structure": {
     "adsets_per_campaign": 3,
     "ads_per_adset": 1,
@@ -261,7 +289,7 @@
     "rotation": "SEQUENTIAL",
     "current_pack": 3,
     "pack4_on_demand_note": "pack4 — ОТДЕЛЬНЫЙ пак, введён юзером 15.12. Используется ТОЛЬКО по ЯВНОМУ запросу юзера, НЕ входит в авто-ротацию 1→2→3→1 и current_pack им НЕ сдвигается. ОТЛИЧИЕ: расширенный набор языков-заглушек — не 4, а 6 фиксированных масок: Tamil(48, дефолт-маска) + Hindi(46) + Indonesian(25) + Japanese(11) + Macedonian(79) + Arabic(28), плюс язык ГЕО с реальным оффером = ИТОГО 7 языков. Все типы ассетов (videos/bodies/titles/descriptions/link_urls) = 7 вариантов. СОДЕРЖИМОЕ ПОЛУЧЕНО 15.12 — записано в packs.4 (6 масок Hamilton Beach + video_folder). display_url pack4 = hamiltonbeach.com (переопределяет amazon.com). description на каждый язык генерить коротким при заливе (непустой, иначе ошибка 1885817). ГЕО-язык (7-й) — реальный оффер из ТЗ.",
-    "current_pack_note": "Указатель на СЛЕДУЮЩИЙ пак. История: PL(09.12)→pack3; BA/Суставы(11.12)→pack2; SK/Суставы(11.12)→pack3; LT/Суставы(11.12)→pack1; PT/Суставы(11.12)→pack2; TR/Суставы(11.12)→pack3; ES/Суставы КК Врач(14.12, old-6 1732991727733230)→pack1; FR/Суставы КК Врач(14.12, old-6 1732991727733230)→pack2; HR/Суставы КК Врач(14.12, old-3 2334473117288477)→pack3; DE/Суставы КК Врач(14.12, old-3 2334473117288477)→pack1; EC/Суставы КК Врач(14.12, old-3 2066987663883214)→pack2; MK/Суставы КК Врач(14.12, old-3 2066987663883214)→pack3; BG/Суставы КК Врач(14.12, king-25 2179323799687830)→pack1; XK/Суставы КК Врач(14.12, king-25 2179323799687830)→pack2. Следующий залив→pack3. После каждого залива сдвигать 1→2→3→1. ВНИМАНИЕ: залив FR/15.12 (old-6 1732991727733230) сделан в варианте БЕЗ ЯЗЫКОВ (см. no_languages_variant) — пакеты/маски НЕ использовались, поэтому current_pack НЕ сдвигался (остаётся 3).",
+    "current_pack_note": "Указатель на СЛЕДУЮЩИЙ пак. История: PL(09.12)→pack3; BA/Суставы(11.12)→pack2; SK/Суставы(11.12)→pack3; LT/Суставы(11.12)→pack1; PT/Суставы(11.12)→pack2; TR/Суставы(11.12)→pack3; ES/Суставы КК Врач(14.12, old-6 1732991727733230)→pack1; FR/Суставы КК Врач(14.12, old-6 1732991727733230)→pack2; HR/Суставы КК Врач(14.12, old-3 2334473117288477)→pack3; DE/Суставы КК Врач(14.12, old-3 2334473117288477)→pack1; EC/Суставы КК Врач(14.12, old-3 2066987663883214)→pack2; MK/Суставы КК Врач(14.12, old-3 2066987663883214)→pack3; BG/Суставы КК Врач(14.12, king-25 2179323799687830)→pack1; XK/Суставы КК Врач(14.12, king-25 2179323799687830)→pack2. Следующий залив→pack3. После каждого залива сдвигать 1→2→3→1. ВНИМАНИЕ: залив FR/15.12 (old-6 1732991727733230) сделан в варианте БЕЗ ЯЗЫКОВ (см. no_languages_variant) — пакеты/маски НЕ использовались, поэтому current_pack НЕ сдвигался (остаётся 3). ВНИМАНИЕ 2: второй залив FR/15.12 (old-6 1732991727733230, см. languages_variant_pack4_launches) сделан С ЯЗЫКАМИ на pack4 — но pack4 это on-demand пак по запросу юзера, НЕ из авто-ротации, поэтому current_pack тоже НЕ сдвигался (остаётся 3).",
     "video_folders_note": "ВНИМАНИЕ: имена видеофайлов в Drive-папках НЕ всегда совпадают с номером пака (в папке pack 1 лежали ролики set-2: tamil2/hindi2/...). Это не ломает залив — маски переиспользуются по языку, тексты/ссылки берутся из нужного пака. При заливе просто энумерировать папку из заявки (см. runbook proven_video_pipeline) и заливать что есть.",
     "packs": {
       "1": {
@@ -395,7 +423,7 @@
       "start_fanpage": "Carolyn Reyes 1551065754750031 — на неё уже успешно залились, правила+IG готовы.",
       "launch_counts": {
         "1551065754750031": {"name": "Carolyn Reyes", "connector": "ua-king-videoselfie-1", "campaigns_by_us": 2, "launches": ["PL 09.12", "BA/Суставы 11.12"]},
-        "104430442761792": {"name": "Raymere Nicole Connor", "connector": "ua-king-old-6", "account": "1732991727733230", "campaigns_by_us": 3, "launches": ["SK/Суставы 11.12", "LT/Суставы 11.12", "ES/Суставы КК Врач 14.12"]},
+        "104430442761792": {"name": "Raymere Nicole Connor", "connector": "ua-king-old-6", "account": "1732991727733230", "campaigns_by_us": 4, "launches": ["SK/Суставы 11.12", "LT/Суставы 11.12", "ES/Суставы КК Врач 14.12", "FR/Суставы КК Врач 15.12 (языки pack4, каб 1732991727733230)"], "page_backed_ig": "ПРОВИЖИНЕН. instagram_user_id=17841427749706419 (см. раздел page_backed_ig). Передан в object_story_spec на заливе FR/15.12 pack4."},
         "104344466104360": {"name": "Hunter Grace Pilla", "connector": "ua-king-old-6", "account": "2256471075192778", "campaigns_by_us": 2, "launches": ["PT/Суставы 11.12", "TR/Суставы 11.12"]},
         "104513772752787": {"name": "Megan Giordano Kyle", "connector": "ua-king-old-6", "account": "1732991727733230", "campaigns_by_us": 1, "launches": ["FR/Суставы КК Врач 14.12"], "page_backed_ig": "НЕ провижинен — на FR/14.12 инст ставился вручную (Use Facebook Page); после публикации прочитать IG-id из object_story_spec и записать в page_backed_ig"},
         "1123309117540031": {"name": "Grant Bryant", "connector": "ua-king-old-3", "account": "2334473117288477", "campaigns_by_us": 2, "launches": ["HR/Суставы КК Врач 14.12 (каб 2334473117288477)", "EC/Суставы КК Врач 14.12 (каб 2066987663883214)"], "page_backed_ig": "ПРОВИЖИНЕН 14.12. instagram_user_id=17841453968538598 (одинаков на обоих кабинетах, см. раздел page_backed_ig). На следующих заливах передавать в object_story_spec."},
