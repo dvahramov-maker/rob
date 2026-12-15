@@ -367,6 +367,11 @@
         "id": "1395076239259608",
         "connector": "ua-king-25",
         "note": "НЕ ЛЬЁМСЯ. EUR, нет привязанного бизнеса, has_payment_method=FALSE (как 1580813613472911). Виден через ua-king-25, но не использовать."
+      },
+      {
+        "id": "212000424409048",
+        "connector": "ua-king-alena-23",
+        "note": "НЕ ЛЬЁМСЯ. Запрет установил юзер 15.12. Каб в бане/флаге: account_status=DISABLED, is_ads_mcp_enabled=FALSE, is_queryable=FALSE ('flagged because of unusual activity, all ads paused'). Виден через ua-king-alena-23 (соц king 23), но не использовать ни при ротации, ни при явном заливе."
       }
     ],
     "primary_account": "1732991727733230",
