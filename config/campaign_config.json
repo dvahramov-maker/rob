@@ -178,6 +178,28 @@
       "dsa": "НЕ требуется (TR не EU)",
       "status": "DRAFT, все 7 сущностей VALIDATED / active_errors []. Ждёт публикации и ручных гейтов юзером.",
       "rebuilt_from": "ИЗНАЧАЛЬНО этот залив был построен на pack3 (5 языков, камп 52607104642303). Юзер попросил 'переделай все на пак 4' → старая pack3-кампания 52607104642303 полностью удалена через discard_draft_changes, собрана заново на pack4 (7 языков)."
+    },
+    "bg_15_12": {
+      "campaign_id": "52607114340703",
+      "campaign_name": "BG/15.12/Суставы КК Врач (языки pack4)",
+      "account": "2256471075192778",
+      "connector": "ua-king-old-6",
+      "business": "Bluefocus (秦风唐猫-3)",
+      "fanpage": "Klinger Brady Mallorie 104347772770529 (выбрана по ротации least-used; leadgen_tos ✅)",
+      "instagram_user_id": "НЕ провижинен на кабе 2256471075192778 (первый залив Klinger на этом кабе; IG провижинится per-cab) — объявления с page_id без instagram_user_id → на публикации Use Facebook Page на Klinger, затем записать IG-id сюда",
+      "pixel": "1198151346120893 (BG SUST, business Bluefocus 1069380622537804) — задан юзером; создан 15.12, верифицирован is_active true",
+      "pack": "pack4 (on-demand) — current_pack НЕ сдвигался",
+      "geo_language": "Bulgarian (locale 37 — из таблицы locale_ids; та же локаль у BG-залива 14.12; Meta приняла active_errors [])",
+      "videos": {"bg": "2442550056149947", "tamil": "2625064434638095", "hindi": "1500546878187897", "indonesian": "1733339635022072", "japanese": "1575026987739600", "arabic": "1773988374238049", "macedonian": "1706395317780430"},
+      "video_note": "6 масок pack4 переиспользованы с TR-залива (видео account-scoped, уже на кабе 2256471075192778). BG ГЕО-видео залито отдельно из дефолтной папки (1zDcyrYxQrrnqExjLLFa6yLyiD5HOaQTw, file_id BG.mp4=1q7B_S3NS9pSMOI2CbxmkR3gynvARSbw1).",
+      "offer": "https://heal-zentiv.top/kGWjKysP?ad_id={{ad.id}}&fbpx=1198151346120893",
+      "headline_bg": "Научете повече 👉",
+      "description_bg": "Здрави стави — природна рецепта",
+      "adsets": ["52607114665103", "52607114679703", "52607114684303"],
+      "ads": ["52607114968903", "52607116975103", "52607118180703"],
+      "ads_bodies_bg": "ad1→текст1, ad2→текст2, ad3→текст3 (оффер и ГЕО-язык одинаковы, различается только болгарский primary text; маски идентичны на всех объявлениях)",
+      "dsa": "auto-fill Bluefocus/Bluefocus (BG = EU)",
+      "status": "DRAFT, все 7 сущностей VALIDATED / active_errors []. Ждёт публикации и ручных гейтов юзером."
     }
   },
 
@@ -453,7 +475,7 @@
         "1122917887577608": {"name": "Boss Family", "connector": "ua-king-old-3", "accounts": ["2334473117288477", "2066987663883214"], "campaigns_by_us": 2, "launches": ["DE/Суставы КК Врач 14.12 (каб 2334473117288477)", "MK/Суставы КК Врач 14.12 (каб 2066987663883214)"], "page_backed_ig": "ПРОВИЖИНЕН 14.12. instagram_user_id=17841475798497260 (см. раздел page_backed_ig). Передан в object_story_spec на заливе MK (каб 2066987663883214) — проверить, не завис ли в EDITING; если завис, сделать Use Facebook Page на Boss Family на этом кабе. На следующих заливах передавать в object_story_spec."},
         "116330747358949": {"name": "Đậu Cầm", "connector": "ua-king-25", "account": "2179323799687830", "campaigns_by_us": 1, "launches": ["BG/Суставы КК Врач 14.12 (каб 2179323799687830)"], "page_backed_ig": "НЕ провижинен (первый залив на king-25). Объявления созданы с page_id без instagram_user_id → на публикации сделать Use Facebook Page на Đậu Cầm на кабе 2179323799687830, затем прочитать IG-id из object_story_spec и записать в page_backed_ig."},
         "116277293998110": {"name": "Đường Kim", "connector": "ua-king-25", "account": "2179323799687830", "campaigns_by_us": 1, "launches": ["XK/Суставы КК Врач 14.12 (каб 2179323799687830)"], "page_backed_ig": "НЕ провижинен (первый залив на Đường Kim). Объявления созданы с page_id без instagram_user_id → на публикации сделать Use Facebook Page на Đường Kim на кабе 2179323799687830, затем прочитать IG-id из object_story_spec и записать в page_backed_ig."},
-        "104347772770529": {"name": "Klinger Brady Mallorie", "connector": "ua-king-old-6", "account": "1732991727733230", "campaigns_by_us": 1, "launches": ["FR/Суставы КК Врач 15.12 (каб 1732991727733230, БЕЗ ЯЗЫКОВ)"], "page_backed_ig": "НЕ провижинен (первый залив на Klinger). Объявления созданы с page_id без instagram_user_id → на публикации сделать Use Facebook Page на Klinger на кабе 1732991727733230, затем прочитать IG-id из object_story_spec и записать в page_backed_ig."},
+        "104347772770529": {"name": "Klinger Brady Mallorie", "connector": "ua-king-old-6", "account": "1732991727733230", "campaigns_by_us": 2, "launches": ["FR/Суставы КК Врач 15.12 (каб 1732991727733230, БЕЗ ЯЗЫКОВ)", "BG/Суставы КК Врач 15.12 (каб 2256471075192778, камп 52607114340703, pack4, языки)"], "page_backed_ig": "НЕ провижинен (per-cab). На кабе 1732991727733230 и на кабе 2256471075192778 объявления созданы с page_id без instagram_user_id → на публикации сделать Use Facebook Page на Klinger на соответствующем кабе, затем прочитать IG-id из object_story_spec и записать сюда."},
         "104565576080743": {"name": "Grace Griffin Allison", "connector": "ua-king-old-6", "account": "2256471075192778", "campaigns_by_us": 1, "launches": ["TR/Суставы КК Врач 15.12 (каб 2256471075192778, камп 52607107720303, pack4, языки; изначальная pack3-версия камп 52607104642303 удалена через discard_draft_changes)"], "page_backed_ig": "НЕ провижинен (первый залив на Grace Griffin Allison). Объявления созданы с page_id без instagram_user_id → на публикации сделать Use Facebook Page на Grace Griffin Allison на кабе 2256471075192778, затем прочитать IG-id из object_story_spec и записать сюда."}
       },
       "launch_counts_note": "Счётчик кампаний, созданных нами на каждой фанке. Увеличивать после каждого залива. Использовать для выбора наименее залитой. ВАЖНО (king-25, урок BG/14.12): фанку брать ТОЛЬКО из ads_get_ad_account_pages (промоутабельные на кабинете) — страница из ads_get_user_pages, которой нет в account-pages, даёт ошибку 1815645 'Mismatching Promotable Object' при создании объявления. На каб 2179323799687830 промоутабельны только 3 вьетнамские страницы: Đậu Cầm 116330747358949, Đường Kim 116277293998110, Khương Hợp 116319184007149 (все leadgen_tos_accepted=false — для OFFSITE_CONVERSIONS не блокер). Chrissy Kennedy Gregory 165886413274664 видна в user_pages, но НЕ привязана к кабинету — НЕ использовать."
