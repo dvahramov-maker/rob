@@ -150,9 +150,10 @@
       "Bulgarian": 37,
       "Albanian": 87,
       "Arabic": 28,
-      "Italian": 10
+      "Italian": 10,
+      "German": 5
     },
-    "locale_ids_note": "ВНИМАНИЕ: Polish=15, НЕ 17! 17 = Russian. Bosnian=55 (ПОДТВЕРЖДЕНО в UI Meta на заливе BA/11.12). Slovak(sk_SK)=33 (прислал юзер на SK/11.12 — сверить в UI 'Manage languages' перед публикацией, пока НЕ подтверждён визуально). Lithuanian(lt_LT)=40 (прислал юзер на LT/11.12 — сверить в UI). Portuguese(pt_PT)=31 (прислал юзер на PT/11.12 — сверить в UI). Croatian=38, Serbian=42 — совпали со старой таблицей FbDevWiki, но в UI НЕ проверялись. Spanish(es_ES)=7 и French(fr_FR)=9 прислал юзер (ES 14.12 и FR 14.12). Spanish_LatAm(es_LA)=23 прислал юзер (EC/Эквадор 14.12). Macedonian(mk_MK)=79 прислал юзер (MK/Македония 14.12) — принят Meta в asset_feed_spec (active_errors []), сверить в UI 'Manage languages'. Bulgarian(bg_BG)=37 прислал юзер (BG/Болгария 14.12) — принят Meta в asset_feed_spec (active_errors []), сверить в UI 'Manage languages'. Albanian(sq_AL)=87 прислал юзер (XK/Косово 14.12) — принят Meta в asset_feed_spec (active_errors []), сверить в UI 'Manage languages'. Arabic(ar_AR)=28 прислал юзер 15.12 как НОВЫЙ язык-заглушку для pack4 (ещё не проверен в asset_feed_spec — сверить в UI при первом заливе pack4). Macedonian(mk_MK)=79 теперь используется И как ГЕО-язык, И как язык-заглушка в pack4. ВСЕГДА проверять ID нового ГЕО-языка (спросить нейронку + визуально сверить в UI 'Manage languages'), НЕ угадывать. Italian(it_IT)=10 прислал юзер 15.12 (залив IT/Простатит) — принят Meta в asset_feed_spec (active_errors [], publish_error null); fbdevwiki умер (домен отдаёт мусор), сверить в UI 'Manage languages' при первом показе."
+    "locale_ids_note": "ВНИМАНИЕ: Polish=15, НЕ 17! 17 = Russian. Bosnian=55 (ПОДТВЕРЖДЕНО в UI Meta на заливе BA/11.12). Slovak(sk_SK)=33 (прислал юзер на SK/11.12 — сверить в UI 'Manage languages' перед публикацией, пока НЕ подтверждён визуально). Lithuanian(lt_LT)=40 (прислал юзер на LT/11.12 — сверить в UI). Portuguese(pt_PT)=31 (прислал юзер на PT/11.12 — сверить в UI). Croatian=38, Serbian=42 — совпали со старой таблицей FbDevWiki, но в UI НЕ проверялись. Spanish(es_ES)=7 и French(fr_FR)=9 прислал юзер (ES 14.12 и FR 14.12). Spanish_LatAm(es_LA)=23 прислал юзер (EC/Эквадор 14.12). Macedonian(mk_MK)=79 прислал юзер (MK/Македония 14.12) — принят Meta в asset_feed_spec (active_errors []), сверить в UI 'Manage languages'. Bulgarian(bg_BG)=37 прислал юзер (BG/Болгария 14.12) — принят Meta в asset_feed_spec (active_errors []), сверить в UI 'Manage languages'. Albanian(sq_AL)=87 прислал юзер (XK/Косово 14.12) — принят Meta в asset_feed_spec (active_errors []), сверить в UI 'Manage languages'. Arabic(ar_AR)=28 прислал юзер 15.12 как НОВЫЙ язык-заглушку для pack4 (ещё не проверен в asset_feed_spec — сверить в UI при первом заливе pack4). Macedonian(mk_MK)=79 теперь используется И как ГЕО-язык, И как язык-заглушка в pack4. ВСЕГДА проверять ID нового ГЕО-языка (спросить нейронку + визуально сверить в UI 'Manage languages'), НЕ угадывать. Italian(it_IT)=10 прислал юзер 15.12 (залив IT/Простатит) — принят Meta в asset_feed_spec (active_errors [], publish_error null); fbdevwiki умер (домен отдаёт мусор), сверить в UI 'Manage languages' при первом показе. German(de_DE)=5 прислал юзер 15.12 (залив DE/Суставы) — принят Meta в asset_feed_spec (active_errors [], publish_error null); немецкий НЕ входит в 6 масок pack4 → нет коллизии, полные 7 локалей; сверить в UI 'Manage languages' при показе."
   },
 
   "no_languages_variant": {
@@ -207,6 +208,32 @@
       "exclude_geo": "targeting.excluded_geo_locations: regions Puglia 1853 + Sicilia 1855 (база IT из таблицы) + zips IT:22060 + IT:22044, location_types [home,recent]. ЗАЯВКА прислала 6 ZIP, но Meta ОТКЛОНИЛА IT:22061 (Campione d'Italia) и IT:23041 (Livigno) = ошибка 100 'Invalid zip code' (этих индексов нет в базе таргетинга Meta; формат верный — 22060/22044 прошли). Убраны из адсетов. Campione d'Italia и Livigno ПОКА НЕ исключены — ждём от юзера альтернативный ключ (город/регион) либо дроп. ВПРЕДЬ: ZIP-исключения проверять на 'Invalid zip code', анклавы/спец-зоны Meta часто не знает по почтовому индексу.",
       "dsa": "auto-fill (脸谱网中国区总代理, IT = EU)",
       "status": "DRAFT, все 7 сущностей VALIDATED / active_errors [] / publish_error null. Ждёт публикации и ручных гейтов юзером (None в Browser add-ons, Automatic scrolling off, Use Facebook Page / Identity)."
+    },
+    "de_15_12_sustavy": {
+      "campaign_id": "120253179234230503",
+      "campaign_name": "DE/15.12/КК Врач",
+      "account": "1762927865007787",
+      "connector": "ua-king-alena-23 (king-23)",
+      "business": "684085081667854 脸谱网中国区总代理 (каб 朵真网络科技-3) — тот же каб, что IT/15.12",
+      "vertical": "Суставы (ALL пол, age_min 50, age_max 65). ВНИМАНИЕ: в заявке поле 'Вертикаль' стояло 'Суставы', но я заподозрил простатит по домену оффера vitali-news.top. Проверка сняла подозрение: тексты про колени/суставы (Knie/Gelenke/Knieschmerz), пиксель называется 'DE sust', вертикаль Суставы — всё сошлось. Урок: домен оффера НЕ индикатор вертикали, смотреть по текстам+пикселю.",
+      "fanpage": "Đào Anh 185542980225291 (выбрана по ротации least-used by_us=0; после IT/15.12 у Đặng Mi by_us=1. Все 3 страницы каба leadgen_tos=true)",
+      "instagram_user_id": "НЕ провижинен — объявления с page_id без instagram_user_id → на публикации Use Facebook Page на Đào Anh, затем прочитать IG-id и записать сюда",
+      "pixel": "1473618587648997 (DE sust, business датасетов 1067277019483885; верифицирован is_active true, создан 15.12)",
+      "pack": "pack4 (on-demand) — current_pack НЕ сдвигался",
+      "geo_language": "German (locale 5, de_DE — прислал юзер 15.12)",
+      "locale_note": "НЕТ коллизии: немецкий (5) не входит в 6 масок pack4 → полные 7 локалей: Tamil(48 деф-маска)+Hindi(46)+Indonesian(25)+Japanese(11)+Arabic(28)+Macedonian(79)+German(5 ГЕО).",
+      "videos": {"de": "1830096438248595", "tamil": "4653105138292590", "hindi": "1108560588866482", "indonesian": "1722684679563344", "japanese": "1648096913735284", "arabic": "1444938971043506", "macedonian": "1468796375465807"},
+      "video_note": "Новый ГЕО на кабе → все 7 видео перезалиты (account-scoped). 6 масок pack4 из папки 1faPwM_nwMoGZG5JCOuN-PGtyTlh9zCjh + DE ГЕО из дефолтной папки (1zDcyrYxQrrnqExjLLFa6yLyiD5HOaQTw, file_id DE.mp4=1RJSz3fSO57URc7F-0nCdccwOJYb8_FAK). Ошибка 389/1363057 'Unable to fetch video file from URL' — ПЛАВАЮЩАЯ (не привязана к файлу): в первом заходе упал tamil, во втором хинди; перезалив того же file_id проходит. Урок: при 389 просто перезаливать тот же файл.",
+      "offer": "https://vitali-news.top/4jD7zjhV?ad_id={{ad.id}}&fbpx=1473618587648997",
+      "headline_de": "Mehr erfahren 👉",
+      "description_de": "Gesunde Gelenke — natürliches Mittel",
+      "exclude_geo": "ПУСТО. DE нет в таблице исключений (adset_defaults.excluded_geo_locations_by_geo: только PT/ES/IN/IT), в заявке Exclude пуст → базовых исключений не добавлял (не угадываю для гео вне таблицы).",
+      "adsets": ["120253179240990503", "120253179241190503", "120253179241420503"],
+      "ads": ["120253179256550503", "120253179256540503", "120253179278350503"],
+      "ads_bodies_de": "ad1→текст1 (adset ...990503), ad2→текст2 (adset ...190503), ad3→текст3 (adset ...420503). Оффер и ГЕО-язык одинаковы, различается только немецкий primary text; маски идентичны. ad3 в первом batch-вызове вышел NOT_ATTEMPTED (лимит времени) → досоздан отдельным вызовом.",
+      "dsa": "auto-fill (脸谱网中国区总代理, DE = EU)",
+      "min_budget_note": "min_daily_budget king-23 = 100, USD offset 100. daily_budget 2000 = $20.",
+      "status": "DRAFT, все 7 сущностей VALIDATED / active_errors [] / publish_error null (подтверждено ads_get_ad_entities draft). Ждёт публикации и ручных гейтов юзером (Use Facebook Page / Identity, Browser add-ons None, Automatic scrolling off)."
     },
     "fr_15_12": {
       "campaign_id": "120254355403350730",
