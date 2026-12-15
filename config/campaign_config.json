@@ -6,7 +6,7 @@
     "3_title_255_bytes": "Лимит title (headline) Meta = 255 БАЙТ (не символов!), ошибка 1885835. В pack4 тамильский headline=primary_text = 273 байта → превышает. ВПРЕДЬ: на pack4-заливах тамильский title укорачивать СРАЗУ до ≤255 байт (тело body оставлять полным). Проверять байты всех масок перед созданием.",
     "4_language_ad_link_required": "LANGUAGE-объявление (asset_feed_spec) может при ревалидации Meta застрять с ошибкой 2061015 'The link field is required', даже если при создании было active_errors []. Переобновление креатива через ads_update_entity НЕ чинит. ФИКС: discard_draft_changes + пересоздать объявление заново. НЕ тратить время на апдейт.",
     "5_huge_create_ad_response": "ads_create_ad с полным 7-локальным asset_feed_spec возвращает ответ >250KB (превышает лимит токенов) — он сохраняется в файл. НЕ пугаться: объявление создаётся; ad_id/status/active_errors доставать regex-ом из сохранённого файла.",
-    "6_default_geo_exclusions": "ОБЯЗАТЕЛЬНО (установил юзер 15.12): на ЛЮБОМ заливе, на любом ГЕО, АВТОМАТИЧЕСКИ добавлять в targeting каждого адсета excluded_geo_locations = Балеары (key 1017) + Канары (key 1026), location_types [home, recent] (см. adset_defaults.excluded_geo_locations). Не ждать, что это будет в заявке — ставить всегда по умолчанию. Если юзер прислал доп. exclude в заявке — добавить сверх базовых. ОШИБКА 15.12: собрал ES/15.12 (king-23) без этих исключений, т.к. поле Exclude в заявке было пустое — юзер указал, что базовые exclude нужны ВСЕГДА."
+    "6_default_geo_exclusions": "ОБЯЗАТЕЛЬНО (установил юзер 15.12): на КАЖДОМ заливе АВТОМАТИЧЕСКИ подставлять в targeting каждого адсета excluded_geo_locations из ТАБЛИЦЫ ПО ГЕО (adset_defaults.excluded_geo_locations_by_geo). У каждой страны СВОЙ набор (НЕ один общий!): PT=Madeira 3017+Azores 3028; ES=Balearic 1017+Islas Canarias 1026; IT=Puglia 1853+Sicilia 1855; IN=Andaman&Nicobar 1723+Lakshadweep 1734+Nagaland 1739+Sikkim 1747+Arunachal 1748+Mizoram 1749 (regions) + Ladakh 2676196 (medium_geo_areas, ОТДЕЛЬНО!). location_types ВСЕГДА [home, recent]. Ставить ВСЕГДА, даже если поле Exclude в заявке пустое; доп. exclude из заявки — СВЕРХ набора. Ключи НЕ угадывать — если ГЕО нет в таблице, спросить юзера (он пришлёт из assets/fb-regions.json). ОШИБКА 15.12: собрал ES/15.12 (king-23) без исключений, т.к. поле Exclude было пустое — юзер указал, что базовые exclude нужны ВСЕГДА, и прислал полную таблицу ключей."
   },
 
   "campaign_defaults": {
@@ -36,14 +36,45 @@
     "age_max": 65,
     "targeting_automation": {"advantage_audience": 0},
     "advantage_audience_off_reason": "HARD_AGE_REQUIREMENT (age_min > 25)",
-    "excluded_geo_locations": {
-      "regions": [
-        {"key": 1017, "name": "Balearic Islands", "country": "ES"},
-        {"key": 1026, "name": "Islas Canarias", "country": "ES"}
-      ],
-      "location_types": ["home", "recent"]
+    "excluded_geo_locations_by_geo": {
+      "_note": "ОБЯЗАТЕЛЬНОЕ ПОСТОЯННОЕ ПРАВИЛО (установил юзер 15.12, ключи прислал из assets/fb-regions.json): исключения ПО ГЕО (у каждой страны свой набор, НЕ один общий). При создании КАЖДОГО адсета на заливе АВТОМАТИЧЕСКИ подставлять набор для этого ГЕО в targeting.excluded_geo_locations, location_types ВСЕГДА [home, recent], БЕЗ напоминания, даже если поле Exclude в заявке пустое. Если юзер прислал доп. exclude в заявке — добавить СВЕРХ набора по ГЕО. Ключи НЕ угадывать: если ГЕО нет в таблице ниже — спросить юзера (он пришлёт из assets/fb-regions.json), не ставить ничего от себя. Формат: regions=[{\"key\":N}] идут в excluded_geo_locations.regions; medium_geo_areas идут ОТДЕЛЬНО в excluded_geo_locations.medium_geo_areas (НЕ в regions!). ИСКЛЮЧЕНИЕ: кампании, которые юзер проставляет вручную (напр. ES/15.12 king-23) — там он сам.",
+      "PT": {
+        "regions": [
+          {"key": 3017, "name": "Madeira"},
+          {"key": 3028, "name": "Azores"}
+        ],
+        "location_types": ["home", "recent"]
+      },
+      "ES": {
+        "regions": [
+          {"key": 1017, "name": "Balearic Islands"},
+          {"key": 1026, "name": "Islas Canarias"}
+        ],
+        "location_types": ["home", "recent"]
+      },
+      "IN": {
+        "regions": [
+          {"key": 1723, "name": "Andaman and Nicobar Islands"},
+          {"key": 1734, "name": "Lakshadweep"},
+          {"key": 1739, "name": "Nagaland"},
+          {"key": 1747, "name": "Sikkim"},
+          {"key": 1748, "name": "Arunachal Pradesh"},
+          {"key": 1749, "name": "Mizoram"}
+        ],
+        "medium_geo_areas": [
+          {"key": 2676196, "name": "Ladakh"}
+        ],
+        "medium_geo_areas_note": "Ladakh (2676196) идёт в excluded_geo_locations.medium_geo_areas, НЕ в regions — отдельный массив внутри excluded_geo_locations.",
+        "location_types": ["home", "recent"]
+      },
+      "IT": {
+        "regions": [
+          {"key": 1853, "name": "Puglia"},
+          {"key": 1855, "name": "Sicilia"}
+        ],
+        "location_types": ["home", "recent"]
+      }
     },
-    "excluded_geo_locations_note": "ОБЯЗАТЕЛЬНОЕ ПОСТОЯННОЕ ПРАВИЛО (установил юзер 15.12): на ЛЮБОМ ГЕО ВСЕГДА исключаем одни и те же регионы — Балеарские острова (key 1017) и Канарские острова / Islas Canarias (key 1026), location_types [home, recent]. Проставлять АВТОМАТИЧЕСКИ в targeting каждого адсета при создании (поле excluded_geo_locations), БЕЗ напоминания, даже если в заявке поле Exclude пустое. Юзер может дополнительно прислать свои exclude в заявке — тогда добавить их СВЕРХ этих базовых. Подтверждено: на прошлом ES/14.12 (каб old-6 1732991727733230) эти два региона стояли во всех 3 адсетах. ВНИМАНИЕ: это испанские регионы — Meta принимает region key в excluded_geo_locations независимо от таргет-страны (глобальные ID). Если на не-ES гео Meta отклонит эти key — зафиксировать здесь и уточнить у юзера, но по умолчанию ставить всегда. ИСКЛЮЧЕНИЕ: кампании, которые юзер проставляет вручную (напр. ES/15.12 king-23) — там он сам.",
     "placements": "ADVANTAGE_PLUS_DEFAULT",
     "placements_note": "НЕ устанавливать publisher_platforms — Advantage+ по умолчанию",
     "is_dynamic_creative": false,
