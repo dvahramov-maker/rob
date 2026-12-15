@@ -260,7 +260,7 @@
   "standard_creatives": {
     "rotation": "SEQUENTIAL",
     "current_pack": 3,
-    "pack4_on_demand_note": "pack4 — ОТДЕЛЬНЫЙ пак, введён юзером 15.12. Используется ТОЛЬКО по ЯВНОМУ запросу юзера, НЕ входит в авто-ротацию 1→2→3→1 и current_pack им НЕ сдвигается. ОТЛИЧИЕ: расширенный набор языков-заглушек — не 4, а 6 фиксированных масок: Tamil(48, дефолт-маска) + Hindi(46) + Indonesian(25) + Japanese(11) + Macedonian(79) + Arabic(28), плюс язык ГЕО с реальным оффером = ИТОГО 7 языков. Все типы ассетов (videos/bodies/titles/descriptions/link_urls) = 7 вариантов. ВНИМАНИЕ: содержимое масок pack4 (video_folder + на каждый из 6 языков-заглушек website_url/headline/primary_text/description) юзер пришлёт при первом заливе pack4 — НЕ придумывать от себя. Для новых заглушек Macedonian и Arabic нужны их маска-тексты/ссылки (Amazon) и непустой description на каждый (иначе ошибка 1885817).",
+    "pack4_on_demand_note": "pack4 — ОТДЕЛЬНЫЙ пак, введён юзером 15.12. Используется ТОЛЬКО по ЯВНОМУ запросу юзера, НЕ входит в авто-ротацию 1→2→3→1 и current_pack им НЕ сдвигается. ОТЛИЧИЕ: расширенный набор языков-заглушек — не 4, а 6 фиксированных масок: Tamil(48, дефолт-маска) + Hindi(46) + Indonesian(25) + Japanese(11) + Macedonian(79) + Arabic(28), плюс язык ГЕО с реальным оффером = ИТОГО 7 языков. Все типы ассетов (videos/bodies/titles/descriptions/link_urls) = 7 вариантов. СОДЕРЖИМОЕ ПОЛУЧЕНО 15.12 — записано в packs.4 (6 масок Hamilton Beach + video_folder). display_url pack4 = hamiltonbeach.com (переопределяет amazon.com). description на каждый язык генерить коротким при заливе (непустой, иначе ошибка 1885817). ГЕО-язык (7-й) — реальный оффер из ТЗ.",
     "current_pack_note": "Указатель на СЛЕДУЮЩИЙ пак. История: PL(09.12)→pack3; BA/Суставы(11.12)→pack2; SK/Суставы(11.12)→pack3; LT/Суставы(11.12)→pack1; PT/Суставы(11.12)→pack2; TR/Суставы(11.12)→pack3; ES/Суставы КК Врач(14.12, old-6 1732991727733230)→pack1; FR/Суставы КК Врач(14.12, old-6 1732991727733230)→pack2; HR/Суставы КК Врач(14.12, old-3 2334473117288477)→pack3; DE/Суставы КК Врач(14.12, old-3 2334473117288477)→pack1; EC/Суставы КК Врач(14.12, old-3 2066987663883214)→pack2; MK/Суставы КК Врач(14.12, old-3 2066987663883214)→pack3; BG/Суставы КК Врач(14.12, king-25 2179323799687830)→pack1; XK/Суставы КК Врач(14.12, king-25 2179323799687830)→pack2. Следующий залив→pack3. После каждого залива сдвигать 1→2→3→1. ВНИМАНИЕ: залив FR/15.12 (old-6 1732991727733230) сделан в варианте БЕЗ ЯЗЫКОВ (см. no_languages_variant) — пакеты/маски НЕ использовались, поэтому current_pack НЕ сдвигался (остаётся 3).",
     "video_folders_note": "ВНИМАНИЕ: имена видеофайлов в Drive-папках НЕ всегда совпадают с номером пака (в папке pack 1 лежали ролики set-2: tamil2/hindi2/...). Это не ломает залив — маски переиспользуются по языку, тексты/ссылки берутся из нужного пака. При заливе просто энумерировать папку из заявки (см. runbook proven_video_pipeline) и заливать что есть.",
     "packs": {
@@ -331,6 +331,41 @@
           "website_url": "https://www.amazon.com/dp/B07PZY11WN?ref=emc_s_m_5_i_atc&th=1",
           "headline": "素晴らしいトースターが入荷しました",
           "primary_text": "素晴らしいトースターが入荷しました"
+        }
+      },
+      "4": {
+        "video_folder": "https://drive.google.com/drive/folders/1faPwM_nwMoGZG5JCOuN-PGtyTlh9zCjh",
+        "display_url": "hamiltonbeach.com",
+        "pack4_note": "ON-DEMAND пак (только по явному запросу юзера, НЕ в авто-ротации 1→2→3, current_pack не сдвигает). 6 языков-заглушек (маски Hamilton Beach) + язык ГЕО = 7 языков. display_url=hamiltonbeach.com (ПЕРЕОПРЕДЕЛЯЕТ ad_defaults.display_url=amazon.com). headline=primary_text (один текст на язык, как в паках 1-3). description генерить коротким на каждый язык при заливе (непустой, иначе ошибка 1885817). Видео-маски — 6 роликов в video_folder (энумерировать как обычно, см. runbook); ГЕО-видео из дефолтной папки по коду страны.",
+        "Tamil": {
+          "website_url": "https://hamiltonbeach.com/contemporary-2-slice-toaster-steel-blue-22977j",
+          "headline": "எங்கள் கடையில் ஸ்டைலான மற்றும் வசதியான வீட்டு டோஸ்டர்கள் கிடைக்கின்றன! விரைந்து ஆர்டர் செய்யுங்கள்!",
+          "primary_text": "எங்கள் கடையில் ஸ்டைலான மற்றும் வசதியான வீட்டு டோஸ்டர்கள் கிடைக்கின்றன! விரைந்து ஆர்டர் செய்யுங்கள்!"
+        },
+        "Hindi": {
+          "website_url": "https://hamiltonbeach.com/2-slice-toaster-sandstone-22913",
+          "headline": "हमारे स्टोर में स्टाइलिश और आरामदायक घरेलू टोस्टर उपलब्ध हैं! जल्दी ऑर्डर करें!",
+          "primary_text": "हमारे स्टोर में स्टाइलिश और आरामदायक घरेलू टोस्टर उपलब्ध हैं! जल्दी ऑर्डर करें!"
+        },
+        "Indonesian": {
+          "website_url": "https://hamiltonbeach.com/2-slice-toaster-red-22914",
+          "headline": "Toaster rumah tangga yang stylish dan nyaman tersedia di toko kami! Pesan sekarang!",
+          "primary_text": "Toaster rumah tangga yang stylish dan nyaman tersedia di toko kami! Pesan sekarang!"
+        },
+        "Japanese": {
+          "website_url": "https://hamiltonbeach.com/extra-wide-slot-2-slice-toaster-22633g",
+          "headline": "当店ではスタイリッシュで使いやすい家庭用トースターを取り揃えています！お早めにご注文ください！",
+          "primary_text": "当店ではスタイリッシュで使いやすい家庭用トースターを取り揃えています！お早めにご注文ください！"
+        },
+        "Arabic": {
+          "website_url": "https://hamiltonbeach.com/2-slice-toaster-with-extra-wide-slots-22217",
+          "headline": "محامص الخبز المنزلية الأنيقة والمريحة متوفرة في متجرنا! سارع بالطلب!",
+          "primary_text": "محامص الخبز المنزلية الأنيقة والمريحة متوفرة في متجرنا! سارع بالطلب!"
+        },
+        "Macedonian": {
+          "website_url": "https://hamiltonbeach.com/2-slice-toaster-with-extra-wide-slots-white-22218",
+          "headline": "Стилни и удобни домашни тостери се достапни во нашата продавница! Побрзајте да нарачате!",
+          "primary_text": "Стилни и удобни домашни тостери се достапни во нашата продавница! Побрзајте да нарачате!"
         }
       }
     }
