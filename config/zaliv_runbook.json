@@ -3,7 +3,6 @@
   "updated": "2026-12-11",
   "source_of_truth": "ПРОВЕРЕНО НА РЕАЛЬНОМ ЗАЛИВЕ END-TO-END (PL/Суставы, аккаунт 1823886398649628, страница Carolyn Reyes 1551065754750031, объявление 120257130130150221 опубликовано ACTIVE, модерация пройдена). page-backed IG ('Use Facebook Page') на этой странице теперь подхватывается сам. Версии 2.1 и 3.0 содержали неверные детали. Эта версия описывает структуру, которая реально публикуется автоматически через API.",
   "description": "Залив с языковой маскировкой через asset_feed_spec + optimization_type: LANGUAGE. Кампания + 3 адсета + 3 объявления (по 5 языков). Ручной шаг — только автоправило (+ разовый провижининг page-backed IG на новой фан-странице).",
-
   "execution_order": [
     "1. ВИДЕО: получить 5 роликов на аккаунт (см. proven_video_pipeline) — 4 маски нужного пака + 1 ГЕО-видео из папки заявки",
     "2. ЯЗЫК ГЕО: получить locale ID (спросить нейронку промтом, см. locale_ids; визуально сверить в UI после сборки)",
@@ -15,7 +14,6 @@
     "8. Юзер ставит 3 адсета на паузу (или я: ads_update_entity status=PAUSED ×3).",
     "9. Юзер: создать автоправило в Ads Manager на включение адсетов на время запуска."
   ],
-
   "proven_video_pipeline": {
     "note": "ПРОВЕРЕНО на BA/11.12. ads_create_upload_url НЕ раскатан на аккаунте (ошибка rollout) — НЕ использовать. Рабочий путь: скачать из Drive в песочницу → залить через ads_creative_upload_media в режиме URL с ПРЯМОЙ usercontent-ссылкой (Meta её принимает, хотя обычные share-ссылки Drive — нет).",
     "step_1_enumerate": "Узнать file_id файлов в Drive-папке: curl -sL 'https://drive.google.com/drive/folders/<FOLDER_ID>' -A 'Mozilla/5.0' -o f.html, затем grep -oE '\"[A-Za-z0-9_-]{33}\"' f.html | sort -u (ID папки отбросить). Имя файла придёт в Content-Disposition при скачивании.",
@@ -24,7 +22,6 @@
     "step_4_wait": "ads_get_ad_videos(video_ids=[...], fields=['id','status']) — ждать video_status=ready перед использованием в объявлении. Короткие ролики готовы за <1 мин.",
     "note_masks_reuse": "Если нужные маски уже на аккаунте (ads_get_ad_videos по title, напр. tamil3_pack3) — переиспользовать их video_id, не заливать заново."
   },
-
   "campaign_template": {
     "buying_type": "AUCTION",
     "objective": "OUTCOME_LEADS",
@@ -33,7 +30,6 @@
     "status": "PAUSED",
     "status_note": "Создаём в PAUSED, публикуем через ads_activate_entity"
   },
-
   "adset_template": {
     "bid_strategy": "LOWEST_COST_WITHOUT_CAP",
     "bid_strategy_note": "ЯВНО ставить LOWEST_COST_WITHOUT_CAP (= Highest volume, БЕЗ bid_amount). На кабинетах Bluefocus (ua-king-old-6) UI-дефолт адсета = 'Cost per result goal' (COST_CAP) — НЕ полагаться на дефолт, передавать явно. На LT/11.12 адсеты вышли с 'Cost per result goal', юзер правил вручную (возможно из-за этого не встал автоматически Use Facebook Page).",
@@ -50,15 +46,30 @@
       "custom_event_type": "LEAD"
     },
     "attribution_spec": [
-      {"event_type": "CLICK_THROUGH", "window_days": 1},
-      {"event_type": "VIEW_THROUGH", "window_days": 1},
-      {"event_type": "ENGAGED_VIDEO_VIEW", "window_days": 1}
+      {
+        "event_type": "CLICK_THROUGH",
+        "window_days": 1
+      },
+      {
+        "event_type": "VIEW_THROUGH",
+        "window_days": 1
+      },
+      {
+        "event_type": "ENGAGED_VIDEO_VIEW",
+        "window_days": 1
+      }
     ],
     "targeting": {
-      "geo_locations": {"countries": ["<GEO_CODE>"]},
+      "geo_locations": {
+        "countries": [
+          "<GEO_CODE>"
+        ]
+      },
       "age_min": 50,
       "age_max": 65,
-      "targeting_automation": {"advantage_audience": 0}
+      "targeting_automation": {
+        "advantage_audience": 0
+      }
     },
     "advantage_audience_off_reason": "HARD_AGE_REQUIREMENT",
     "DO_NOT_SET": [
@@ -66,7 +77,6 @@
       "publisher_platforms — Advantage+ placements по умолчанию"
     ]
   },
-
   "ad_creative_template": {
     "note": "asset_feed_spec с optimization_type LANGUAGE. 5 языков. ПРОВЕРЕННАЯ структура, публикуется автоматически.",
     "object_story_spec": {
@@ -77,95 +87,350 @@
     },
     "asset_feed_spec": {
       "optimization_type": "LANGUAGE",
-      "ad_formats": ["SINGLE_VIDEO"],
+      "ad_formats": [
+        "SINGLE_VIDEO"
+      ],
       "ad_formats_note": "ОБЯЗАТЕЛЬНО. Без него комбинированный дефолт даёт ошибку 1885374.",
       "videos": [
-        {"video_id": "<VIDEO_1>", "adlabels": [{"name": "language_1"}]},
-        {"video_id": "<VIDEO_2>", "adlabels": [{"name": "language_2"}]},
-        {"video_id": "<VIDEO_3>", "adlabels": [{"name": "language_3"}]},
-        {"video_id": "<VIDEO_4>", "adlabels": [{"name": "language_4"}]},
-        {"video_id": "<VIDEO_GEO>", "adlabels": [{"name": "language_5"}]}
+        {
+          "video_id": "<VIDEO_1>",
+          "adlabels": [
+            {
+              "name": "language_1"
+            }
+          ]
+        },
+        {
+          "video_id": "<VIDEO_2>",
+          "adlabels": [
+            {
+              "name": "language_2"
+            }
+          ]
+        },
+        {
+          "video_id": "<VIDEO_3>",
+          "adlabels": [
+            {
+              "name": "language_3"
+            }
+          ]
+        },
+        {
+          "video_id": "<VIDEO_4>",
+          "adlabels": [
+            {
+              "name": "language_4"
+            }
+          ]
+        },
+        {
+          "video_id": "<VIDEO_GEO>",
+          "adlabels": [
+            {
+              "name": "language_5"
+            }
+          ]
+        }
       ],
       "bodies": [
-        {"text": "<Tamil>", "adlabels": [{"name": "language_1"}]},
-        {"text": "<Hindi>", "adlabels": [{"name": "language_2"}]},
-        {"text": "<Indonesian>", "adlabels": [{"name": "language_3"}]},
-        {"text": "<Japanese>", "adlabels": [{"name": "language_4"}]},
-        {"text": "<ГЕО primary_text из ТЗ>", "adlabels": [{"name": "language_5"}]}
+        {
+          "text": "<Tamil>",
+          "adlabels": [
+            {
+              "name": "language_1"
+            }
+          ]
+        },
+        {
+          "text": "<Hindi>",
+          "adlabels": [
+            {
+              "name": "language_2"
+            }
+          ]
+        },
+        {
+          "text": "<Indonesian>",
+          "adlabels": [
+            {
+              "name": "language_3"
+            }
+          ]
+        },
+        {
+          "text": "<Japanese>",
+          "adlabels": [
+            {
+              "name": "language_4"
+            }
+          ]
+        },
+        {
+          "text": "<ГЕО primary_text из ТЗ>",
+          "adlabels": [
+            {
+              "name": "language_5"
+            }
+          ]
+        }
       ],
       "titles": [
-        {"text": "<Tamil>", "adlabels": [{"name": "language_1"}]},
-        {"text": "<Hindi>", "adlabels": [{"name": "language_2"}]},
-        {"text": "<Indonesian>", "adlabels": [{"name": "language_3"}]},
-        {"text": "<Japanese>", "adlabels": [{"name": "language_4"}]},
-        {"text": "<ГЕО headline из ТЗ>", "adlabels": [{"name": "language_5"}]}
+        {
+          "text": "<Tamil>",
+          "adlabels": [
+            {
+              "name": "language_1"
+            }
+          ]
+        },
+        {
+          "text": "<Hindi>",
+          "adlabels": [
+            {
+              "name": "language_2"
+            }
+          ]
+        },
+        {
+          "text": "<Indonesian>",
+          "adlabels": [
+            {
+              "name": "language_3"
+            }
+          ]
+        },
+        {
+          "text": "<Japanese>",
+          "adlabels": [
+            {
+              "name": "language_4"
+            }
+          ]
+        },
+        {
+          "text": "<ГЕО headline из ТЗ>",
+          "adlabels": [
+            {
+              "name": "language_5"
+            }
+          ]
+        }
       ],
       "descriptions": [
-        {"text": "<Tamil короткое описание>", "adlabels": [{"name": "language_1"}]},
-        {"text": "<Hindi короткое описание>", "adlabels": [{"name": "language_2"}]},
-        {"text": "<Indonesian короткое описание>", "adlabels": [{"name": "language_3"}]},
-        {"text": "<Japanese короткое описание>", "adlabels": [{"name": "language_4"}]},
-        {"text": "<ГЕО короткое описание>", "adlabels": [{"name": "language_5"}]}
+        {
+          "text": "<Tamil короткое описание>",
+          "adlabels": [
+            {
+              "name": "language_1"
+            }
+          ]
+        },
+        {
+          "text": "<Hindi короткое описание>",
+          "adlabels": [
+            {
+              "name": "language_2"
+            }
+          ]
+        },
+        {
+          "text": "<Indonesian короткое описание>",
+          "adlabels": [
+            {
+              "name": "language_3"
+            }
+          ]
+        },
+        {
+          "text": "<Japanese короткое описание>",
+          "adlabels": [
+            {
+              "name": "language_4"
+            }
+          ]
+        },
+        {
+          "text": "<ГЕО короткое описание>",
+          "adlabels": [
+            {
+              "name": "language_5"
+            }
+          ]
+        }
       ],
       "descriptions_note": "ОБЯЗАТЕЛЬНЫ реальные НЕПУСТЫЕ тексты на каждый язык (НЕ пробел ' ' — пустую строку Meta отклоняет, ошибка 1885817). Можно короткую производную от title.",
       "link_urls": [
-        {"website_url": "<Tamil Amazon>", "display_url": "amazon.com", "adlabels": [{"name": "language_1"}]},
-        {"website_url": "<Hindi Amazon>", "display_url": "amazon.com", "adlabels": [{"name": "language_2"}]},
-        {"website_url": "<Indonesian Amazon>", "display_url": "amazon.com", "adlabels": [{"name": "language_3"}]},
-        {"website_url": "<Japanese Amazon>", "display_url": "amazon.com", "adlabels": [{"name": "language_4"}]},
-        {"website_url": "<ГЕО Keitaro URL из ТЗ>", "display_url": "amazon.com", "adlabels": [{"name": "language_5"}]}
+        {
+          "website_url": "<Tamil Amazon>",
+          "display_url": "amazon.com",
+          "adlabels": [
+            {
+              "name": "language_1"
+            }
+          ]
+        },
+        {
+          "website_url": "<Hindi Amazon>",
+          "display_url": "amazon.com",
+          "adlabels": [
+            {
+              "name": "language_2"
+            }
+          ]
+        },
+        {
+          "website_url": "<Indonesian Amazon>",
+          "display_url": "amazon.com",
+          "adlabels": [
+            {
+              "name": "language_3"
+            }
+          ]
+        },
+        {
+          "website_url": "<Japanese Amazon>",
+          "display_url": "amazon.com",
+          "adlabels": [
+            {
+              "name": "language_4"
+            }
+          ]
+        },
+        {
+          "website_url": "<ГЕО Keitaro URL из ТЗ>",
+          "display_url": "amazon.com",
+          "adlabels": [
+            {
+              "name": "language_5"
+            }
+          ]
+        }
       ],
-      "call_to_action_types": ["SEE_DETAILS"],
+      "call_to_action_types": [
+        "SEE_DETAILS"
+      ],
       "call_to_action_types_note": "ПЛОСКИЙ массив строк, ОДИН на всех. НЕ объектный формат, НЕ call_to_actions. Юзер выбрал SEE_DETAILS вместо LEARN_MORE (надпись кнопки, на None-гейт НЕ влияет). SEE_DETAILS ПРОВЕРЕН на TR/11.12 (принят, active_errors []). Запасной — LEARN_MORE. Ссылку на язык даёт link_urls + link_url_label.",
       "asset_customization_rules": [
         {
           "is_default": true,
-          "customization_spec": {"locales": [48]},
-          "video_label": {"name": "language_1"},
-          "body_label": {"name": "language_1"},
-          "title_label": {"name": "language_1"},
-          "description_label": {"name": "language_1"},
-          "link_url_label": {"name": "language_1"}
+          "customization_spec": {
+            "locales": [
+              48
+            ]
+          },
+          "video_label": {
+            "name": "language_1"
+          },
+          "body_label": {
+            "name": "language_1"
+          },
+          "title_label": {
+            "name": "language_1"
+          },
+          "description_label": {
+            "name": "language_1"
+          },
+          "link_url_label": {
+            "name": "language_1"
+          }
         },
         {
-          "customization_spec": {"locales": [46]},
-          "video_label": {"name": "language_2"},
-          "body_label": {"name": "language_2"},
-          "title_label": {"name": "language_2"},
-          "description_label": {"name": "language_2"},
-          "link_url_label": {"name": "language_2"}
+          "customization_spec": {
+            "locales": [
+              46
+            ]
+          },
+          "video_label": {
+            "name": "language_2"
+          },
+          "body_label": {
+            "name": "language_2"
+          },
+          "title_label": {
+            "name": "language_2"
+          },
+          "description_label": {
+            "name": "language_2"
+          },
+          "link_url_label": {
+            "name": "language_2"
+          }
         },
         {
-          "customization_spec": {"locales": [25]},
-          "video_label": {"name": "language_3"},
-          "body_label": {"name": "language_3"},
-          "title_label": {"name": "language_3"},
-          "description_label": {"name": "language_3"},
-          "link_url_label": {"name": "language_3"}
+          "customization_spec": {
+            "locales": [
+              25
+            ]
+          },
+          "video_label": {
+            "name": "language_3"
+          },
+          "body_label": {
+            "name": "language_3"
+          },
+          "title_label": {
+            "name": "language_3"
+          },
+          "description_label": {
+            "name": "language_3"
+          },
+          "link_url_label": {
+            "name": "language_3"
+          }
         },
         {
-          "customization_spec": {"locales": [11]},
-          "video_label": {"name": "language_4"},
-          "body_label": {"name": "language_4"},
-          "title_label": {"name": "language_4"},
-          "description_label": {"name": "language_4"},
-          "link_url_label": {"name": "language_4"}
+          "customization_spec": {
+            "locales": [
+              11
+            ]
+          },
+          "video_label": {
+            "name": "language_4"
+          },
+          "body_label": {
+            "name": "language_4"
+          },
+          "title_label": {
+            "name": "language_4"
+          },
+          "description_label": {
+            "name": "language_4"
+          },
+          "link_url_label": {
+            "name": "language_4"
+          }
         },
         {
-          "customization_spec": {"locales": ["<GEO_LOCALE_ID>"]},
-          "video_label": {"name": "language_5"},
-          "body_label": {"name": "language_5"},
-          "title_label": {"name": "language_5"},
-          "description_label": {"name": "language_5"},
-          "link_url_label": {"name": "language_5"}
+          "customization_spec": {
+            "locales": [
+              "<GEO_LOCALE_ID>"
+            ]
+          },
+          "video_label": {
+            "name": "language_5"
+          },
+          "body_label": {
+            "name": "language_5"
+          },
+          "title_label": {
+            "name": "language_5"
+          },
+          "description_label": {
+            "name": "language_5"
+          },
+          "link_url_label": {
+            "name": "language_5"
+          }
         }
       ],
       "rules_note": "Правило 0 (тамильская маска) = is_default:true + customization_spec.locales:[48] ОДНОВРЕМЕННО. Это даёт и обязательный дефолт (иначе 2490266), и ИМЕНОВАННЫЙ язык по умолчанию для UI (иначе при публикации ошибка 'default language'). Остальные 4 — свой locale, без is_default."
     },
     "url_tags": "utm_code=dimasik777",
-    "contextual_multi_ads": {"enroll_status": "OPT_OUT"}
+    "contextual_multi_ads": {
+      "enroll_status": "OPT_OUT"
+    }
   },
-
   "critical_rules": {
     "1_cta_format": "call_to_action_types = ПЛОСКИЙ массив строк, один на всех (['SEE_DETAILS'] с PT/11.12; раньше ['LEARN_MORE'] — обе рабочие, SEE_DETAILS если коннектор примет). НЕ объекты, НЕ call_to_actions, НЕ call_to_action_type_label в правилах.",
     "2_ad_formats": "asset_feed_spec.ad_formats = ['SINGLE_VIDEO'] — ОБЯЗАТЕЛЬНО (иначе 1885374 при комбинированном дефолте).",
@@ -183,13 +448,29 @@
     "14_names_on_create": "Имена адсетов/объявлений задавать СРАЗУ по naming_convention = полное имя кампании + ' ' + индекс (1/2/3), напр. 'MK/16.12/Прост жес 2'. НЕ обрезать до 'MK — 2'. Сверять имена ВСЕХ сущностей перед финалом.",
     "15_geo_video_fresh": "ГЕО-видео ВСЕГДА брать заново из ТЕКУЩЕЙ общей папки Drive по названию потока. НИКОГДА не переиспользовать file_id/video_id из записи прошлого залива — там свой свежий файл (MK: 'MK прост.mp4', не 'MK.mp4' с прошлого). Юзер правил это 3 раза.",
     "16_no_lead_gen_in_cta": "В креативе ТОЛЬКО call_to_action_types:['SEE_DETAILS'] (плоский), БЕЗ call_to_actions с lead_gen_form_id. Если объявление словило code 100 'lead_gen_form_id must be a valid Lead Gen Data id' — discard_draft_changes + пересоздать чистым (апдейтом не чинить).",
-    "17_parallel_sessions": "НЕ вести один залив из двух сессий одновременно: на MK/16.12 вторая сессия создала дубль-объявления на неправильном видео, обрезанные имена адсетов и вписала lead_gen_form_id — час правок. Если замечен коммит/изменения от параллельной сессии на том же кабе — сверить ВЕСЬ драфт (имена, bid_strategy, видео, active_errors) и предупредить юзера закрыть вторую сессию."
+    "17_parallel_sessions": "НЕ вести один залив из двух сессий одновременно: на MK/16.12 вторая сессия создала дубль-объявления на неправильном видео, обрезанные имена адсетов и вписала lead_gen_form_id — час правок. Если замечен коммит/изменения от параллельной сессии на том же кабе — сверить ВЕСЬ драфт (имена, bid_strategy, видео, active_errors) и предупредить юзера закрыть вторую сессию.",
+    "18_title_bytes": "Лимит title (headline) = 255 БАЙТ (не символов), ошибка 1885835. Tamil в pack4 из полного body = 273 байта → укорачивать Tamil title до первого предложения (≤255 байт) СРАЗУ. Проверять байты всех title ПЕРЕД КАЖДЫМ create И recreate (при пересоздании discard'нутого объявления не собирать title из полного body заново).",
+    "19_mask_script_purity": "Тексты масок проверять на mojibake / смесь алфавитов перед созданием: в кириллической маске (Macedonian) не должно быть латинских букв в словах, и наоборот. Было 'нарачate!' вместо 'нарачате!'. Ловить визуально похожие глифы a/а e/е o/о c/с: внутри слов целевого алфавита не должно быть ASCII-букв."
   },
-
-  "locale_ids": {"Tamil": 48, "Hindi": 46, "Indonesian": 25, "Japanese": 11, "Polish": 15, "Russian": 17, "Bosnian": 55, "Croatian": 38, "Serbian": 42, "Slovak": 33, "Lithuanian": 40, "Portuguese": 31, "Turkish": 19, "Spanish": 7, "French": 9},
+  "locale_ids": {
+    "Tamil": 48,
+    "Hindi": 46,
+    "Indonesian": 25,
+    "Japanese": 11,
+    "Polish": 15,
+    "Russian": 17,
+    "Bosnian": 55,
+    "Croatian": 38,
+    "Serbian": 42,
+    "Slovak": 33,
+    "Lithuanian": 40,
+    "Portuguese": 31,
+    "Turkish": 19,
+    "Spanish": 7,
+    "French": 9
+  },
   "locale_ids_note": "Polish=15, НЕ 17! 17 = Russian. Bosnian=55 (подтверждено в UI на BA/11.12). Slovak sk_SK=33 (прислал юзер на SK/11.12, сверить в UI). Lithuanian lt_LT=40 (прислал юзер на LT/11.12, сверить в UI). Portuguese pt_PT=31 (прислал юзер на PT/11.12, сверить в UI). Croatian=38, Serbian=42 (не проверены в UI). Spanish es_ES=7 (ES 14.12) и French fr_FR=9 (FR 14.12) — прислал юзер. ID нового ГЕО-языка: спросить нейронку + сверить визуально в UI 'Manage languages'.",
   "geo_exclude_regions_note": "Если в заявке есть 'Exclude ГЕО' на уровне РЕГИОНОВ (напр. PT: Madeira, Azores) — ключи Meta берём из assets/fb-regions.json и вшиваем в targeting.excluded_geo_locations.regions=[{key}] (medium_geo_areas для помеченных, напр. Ladakh) во ВСЕ 3 адсета при создании. Страна целиком — в geo_locations.countries как обычно. Известные ключи: PT Madeira=3017/Azores=3028; ES Balearic=1017/Canarias=1026; IN Andaman=1723/Lakshadweep=1734/Nagaland=1739/Sikkim=1747/Arunachal=1748/Mizoram=1749/Ladakh=2676196(medium_geo_areas); IT Puglia=1853/Sicilia=1855. Если ключа НЕТ в файле: Graph API /search?type=adgeolocation из среды НЕДОСТУПЕН — юзер исключает регион один раз руками в Ads Manager, затем читаем targeting адсета (ads_get_ad_entities) и дописываем key в assets/fb-regions.json.",
-
   "manual_ui_gates_before_publish": {
     "note": "ВСЕГДА предупреждать юзера: после создания объявлений через API в UI остаются 2 ручных гейта (в active_errors НЕ видны). На КАЖДОМ объявлении перед публикацией:",
     "gate_1_instagram_identity": "Identity → дропдаун 'Instagram profile' → выбрать 'Use Facebook Page'. Даже когда instagram_user_id передан в object_story_spec, UI-виджет Identity показывает IG пустым с красной ошибкой. Выбор 'Use Facebook Page' её убирает.",
@@ -198,22 +479,24 @@
     "pixel_is_NOT_a_gate": "Пиксель в Tracking→Website events юзер НЕ выбирает. Оптимизационный пиксель = promoted_object адсета (из заявки). Tracking-пиксель объявления ставим через tracking_specs при ads_create_ad (см. шаг 5). Если tracking_specs не передать — Meta подставит дефолтный пиксель кабинета (в BA/11.12 показало чужой TN SUST), и юзеру пришлось бы править руками. На бэкенде конверсии атрибуцируются всё равно верно (оффер дёргает пиксель через fbpx= в ссылке) — поле в UI это только отображение/отчётность.",
     "not_errors": "Пустой start date — НОРМА (запуск рулит автоправило, адсеты на паузе). 'URL parameters moved to Tracking' — норма (параметры на месте, в блоке Tracking)."
   },
-
   "language_structure": {
     "total": 5,
-    "stubs": ["Tamil(48, дефолт-маска)", "Hindi(46)", "Indonesian(25)", "Japanese(11)"],
+    "stubs": [
+      "Tamil(48, дефолт-маска)",
+      "Hindi(46)",
+      "Indonesian(25)",
+      "Japanese(11)"
+    ],
     "geo": "<язык ГЕО> — единственный с оригинальным креативом/текстом из ТЗ, меняется каждый залив",
     "masking_logic": "Дефолт = тамильская маска → модератор Meta (англ. локаль) видит маску. ГЕО по своему locale → реальный оффер.",
     "note": "4 заглушки (одинаковые из пакета) + 1 ГЕО-язык."
   },
-
   "publishing_sequence": {
     "step_1": "ads_activate_entity на объявление (и/или кампанию). С правильной структурой публикуется автоматически (status ACTIVE / effective_status PENDING_REVIEW).",
     "step_2": "Проверить live: ads_get_ad_entities object_state=live. Если объявление не появляется и висит в EDITING при active_errors:[] — проверить Instagram identity (instagram_user_id) и default language.",
     "step_3": "ads_update_entity status=PAUSED на каждый адсет",
     "step_4": "Юзеру: создать custom rule (автоправило) в Ads Manager на время запуска"
   },
-
   "publish_troubleshooting": {
     "stuck_in_EDITING_no_errors": "active_errors:[] но объявление не выходит в live → UI-гейт не виден в API. Чаще всего: нет page-backed IG (instagram_user_id) ИЛИ дефолт без именованного locale. Провижинить IG вручную + сделать дефолт is_default+locale[48].",
     "error_1885374": "ad_formats: добавить ['SINGLE_VIDEO'] в asset_feed_spec.",
@@ -221,7 +504,6 @@
     "error_1885817": "Too Few News Feed Link Descriptions: добавить непустые descriptions на каждый язык + description_label.",
     "error_100_cta": "call_to_action_types должен быть плоским ['LEARN_MORE'], не объектами."
   },
-
   "cleanup_if_error": {
     "note": "Чистка без поломки аккаунта",
     "steps": [
