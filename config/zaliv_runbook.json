@@ -178,7 +178,12 @@
     "9_attribution": "3 типа атрибуции по 1 дню: CLICK_THROUGH, VIEW_THROUGH, ENGAGED_VIDEO_VIEW.",
     "10_destination": "destination_type WEBSITE при создании адсета.",
     "11_locale_verify": "ВСЕГДА проверять ID ГЕО-locale через GET /search?type=adlocale. Polish=15 (НЕ 17 — это Russian!).",
-    "12_no_touch_ui_languages": "Тумблер 'Languages' в UI (перевод объявления) — НЕ наш механизм, оставлять OFF. Окно 'Manage languages' не редактировать (несовместимо с asset_feed_spec)."
+    "12_no_touch_ui_languages": "Тумблер 'Languages' в UI (перевод объявления) — НЕ наш механизм, оставлять OFF. Окно 'Manage languages' не редактировать (несовместимо с asset_feed_spec).",
+    "13_explicit_bid_strategy": "ОБЯЗАТЕЛЬНО передавать bid_strategy='LOWEST_COST_WITHOUT_CAP' ЯВНО при создании КАЖДОГО адсета (= Highest volume, без bid_amount). Без явного значения (только is_autobid) UI каба показывает дефолт 'Cost per result goal' (COST_CAP) с пустым полем ставки — юзер это видит как ошибку (MK/16.12). Фикс для созданных: ads_update_entity fields {bid_strategy:'LOWEST_COST_WITHOUT_CAP'}.",
+    "14_names_on_create": "Имена адсетов/объявлений задавать СРАЗУ по naming_convention = полное имя кампании + ' ' + индекс (1/2/3), напр. 'MK/16.12/Прост жес 2'. НЕ обрезать до 'MK — 2'. Сверять имена ВСЕХ сущностей перед финалом.",
+    "15_geo_video_fresh": "ГЕО-видео ВСЕГДА брать заново из ТЕКУЩЕЙ общей папки Drive по названию потока. НИКОГДА не переиспользовать file_id/video_id из записи прошлого залива — там свой свежий файл (MK: 'MK прост.mp4', не 'MK.mp4' с прошлого). Юзер правил это 3 раза.",
+    "16_no_lead_gen_in_cta": "В креативе ТОЛЬКО call_to_action_types:['SEE_DETAILS'] (плоский), БЕЗ call_to_actions с lead_gen_form_id. Если объявление словило code 100 'lead_gen_form_id must be a valid Lead Gen Data id' — discard_draft_changes + пересоздать чистым (апдейтом не чинить).",
+    "17_parallel_sessions": "НЕ вести один залив из двух сессий одновременно: на MK/16.12 вторая сессия создала дубль-объявления на неправильном видео, обрезанные имена адсетов и вписала lead_gen_form_id — час правок. Если замечен коммит/изменения от параллельной сессии на том же кабе — сверить ВЕСЬ драфт (имена, bid_strategy, видео, active_errors) и предупредить юзера закрыть вторую сессию."
   },
 
   "locale_ids": {"Tamil": 48, "Hindi": 46, "Indonesian": 25, "Japanese": 11, "Polish": 15, "Russian": 17, "Bosnian": 55, "Croatian": 38, "Serbian": 42, "Slovak": 33, "Lithuanian": 40, "Portuguese": 31, "Turkish": 19, "Spanish": 7, "French": 9},
