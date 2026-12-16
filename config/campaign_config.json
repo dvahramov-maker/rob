@@ -484,10 +484,12 @@
       "headline_it": "Scopri di più 👉",
       "description_it": "Forza maschile — rimedio naturale",
       "adsets": ["120257417543150309", "120257417544930309", "120257417547600309"],
-      "ads": "НЕ СОЗДАНЫ — заблокировано (см. status)",
+      "ads": ["120257418138260309", "120257418165640309", "120257418166300309"],
+      "ads_bodies_it": "ad1 120257418138260309 (adset ...150309)→текст1, ad2 120257418165640309 (adset ...930309)→текст2, ad3 120257418166300309 (adset ...600309)→текст3. Оффер и ГЕО-язык одинаковы, различается только ит. primary text; 6 масок pack4 идентичны. Тексты/маски взяты 1:1 из live it_15_12_prostatit (креативы 1030299006167448/1137153519157794/1709166287273143): текст1='Un metodo casalingo semplice per ritrovare la forza maschile...', текст2='Di nuovo la forza maschile, come a venticinque anni!...', текст3='Questo semplice metodo casalingo vi libererà dalla prostatite...'. title_it 'Scopri di più 👉', description_it 'Forza maschile — rimedio naturale', CTA SEE_DETAILS, url_tags utm_code=dimasik777, contextual_multi_ads OPT_OUT, object_story_spec page_id 185116310278386 (без instagram_user_id → Use Facebook Page на публикации).",
       "exclude_geo": "targeting.excluded_geo_locations: regions Puglia 1853 + Sicilia 1855 + zips IT:22060 + IT:22044, location_types [home,recent] (рабочий сет с it_15_12_prostatit; IT:22061 Campione d'Italia и IT:23041 Livigno Meta отклоняет — НЕ включать). Заявка: 'как на кампании с простатитом на it которую заливали вчера' = it_15_12_prostatit.",
       "dsa": "auto-fill (脸谱网中国区总代理, IT = EU) — подставился на всех 3 адсетах",
-      "status": "НЕЗАВЕРШЁН. Кампания + 3 адсета staged DRAFT, active_errors [] на всех. 3 объявления НЕ созданы: инструмент mcp__ua-king-alena-23__ads_create_ads стабильно возвращает 'Unknown tool' при вызове (и полный, и минимальный payload, и сразу после переподгрузки схемы; при этом campaign/adset/upload/datasets/pages на этом же коннекторе прошли). Сингулярного ads_create_ad на alena-23 нет; ads_create_creative не умеет LANGUAGE-мультилокальный (масочный) креатив — он только inline через asset_feed_spec в ads_create_ads. До компакта на king-23 этот инструмент работал (FR/ES 15.12) → похоже на временный сбой роутинга коннектора. Креативы готовы: /tmp/.../scratchpad/itprost/creative{1,2,3}.json и gen_itprost.py. ДОДЕЛАТЬ: повторить ads_create_ads (3 объявления: adset ...150309→текст1, ...930309→текст2, ...600309→текст3), проверить active_errors []."
+      "status": "DRAFT, все 7 сущностей VALIDATED / active_errors [] / publish_error null (кампания + 3 адсета + 3 объявления, подтверждено ads_get_ad_entities object_state=draft). 3 объявления ДОСОЗДАНЫ 16.12 след. сессией. Ждёт публикации и ручных гейтов юзером (Use Facebook Page / Identity на Nông Khánh, Browser add-ons None, Automatic scrolling OFF). ПОСЛЕ публикации: прочитать IG-id из object_story_spec и записать в instagram_user_id.",
+      "ads_create_tool_note": "РАЗБЛОКИРОВАНО: прошлая сессия звала несуществующий mcp__ua-king-alena-23__ads_create_ads (plural) → 'Unknown tool'. На alena-23 есть СИНГУЛЯРНЫЙ mcp__ua-king-alena-23__ads_create_ad — им и создано (по 1 вызову на объявление, inline asset_feed_spec LANGUAGE). ВПРЕДЬ на king-23/alena-23 использовать singular ads_create_ad."
     },
     "mk_16_12_prostatit_king23": {
       "campaign_id": "120257418258370309",
@@ -510,10 +512,10 @@
         "Не верувате дека простатитисот исчезнува без лекари и аптеки? Едноставен домашен начин, кој веќе им ја врати машката сила на илјадници мажи, ве чека и вас. Пробајте веднаш."
       ],
       "adsets": ["120257418266850309", "120257418267980309", "120257418268270309"],
-      "ads": "НЕ СОЗДАНЫ — ждём ГЕО-видео (заявка пустая) + повторный прогон ads_create_ads",
+      "ads": "НЕ СОЗДАНЫ — ждём ГЕО-видео (заявка пустая) + сборку через singular ads_create_ad",
       "exclude_geo": "НЕТ — заявка Exclude пустая; MK не в таблице исключений → без базовых исключений",
       "dsa": "НЕ требуется — Северная Македония не входит в EU",
-      "status": "НЕЗАВЕРШЁН. Кампания + 3 адсета staged DRAFT, active_errors [] на всех. Блокеры до объявлений: (1) нет ГЕО-видео (поле заявки пустое) — запрошено у юзера; (2) коллизия локали 79 (см. locale_note), решение = 5 масок + MK ГЕО; (3) не выбрана fanpage. ДОДЕЛАТЬ при наличии видео: ротацией выбрать fanpage, собрать 3 объявления (adset ...850309→текст1, ...980309→текст2, ...270309→текст3) через ads_create_ads с 6 локалями, проверить active_errors []."
+      "status": "НЕЗАВЕРШЁН. Кампания + 3 адсета staged DRAFT, active_errors [] на всех. Блокеры до объявлений: (1) нет ГЕО-видео (поле заявки пустое) — запрошено у юзера; (2) коллизия локали 79 (см. locale_note), решение = 5 масок + MK ГЕО; (3) не выбрана fanpage. ДОДЕЛАТЬ при наличии видео: ротацией выбрать fanpage, собрать 3 объявления (adset ...850309→текст1, ...980309→текст2, ...270309→текст3) через singular ads_create_ad (plural ads_create_ads не существует — см. it-запись ads_create_tool_note) с 6 локалями, проверить active_errors []."
     }
   },
 
