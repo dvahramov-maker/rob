@@ -498,12 +498,13 @@
       "connector": "ua-king-alena-23 (king-23)",
       "business": "朵真网络科技-2 (USD; датасеты/пиксели business 1067277019483885)",
       "vertical": "Простатит (муж genders [1], age 45-65, advantage_audience 0 / HARD_AGE_REQUIREMENT)",
-      "fanpage": "НЕ ВЫБРАНА ещё — определить ротацией при сборке объявлений (понадобится вместе с видео).",
+      "fanpage": "Đặng Mi 185583990231621 (выбрана ротацией least-used by_us=0 на этом кабе; leadgen_tos ✅. На кабе: Giang Duyên 185154490274559 by_us=2 (FR+ES), Nông Khánh 185116310278386 by_us=1 (IT), Đặng Mi/Đào Anh по 0 → взял Đặng Mi). БЕЗ instagram_user_id → на публикации Use Facebook Page на Đặng Mi (как на IT), затем записать IG-id.",
       "pixel": "1825911605286074 (PXS PROST, business датасетов 1067277019483885) — верифицирован is_active true 16.12, задан юзером; fbpx оффера совпадает",
       "pack": "pack4 (on-demand) — current_pack НЕ сдвигался",
       "geo_language": "Macedonian (locale 79)",
       "locale_note": "КОЛЛИЗИЯ: македонский (79) — это и ГЕО-локаль, и одна из 6 стандартных масок pack4. Нельзя использовать 79 дважды. Решение: убрать македонскую маску → 5 масок (Tamil 48 деф + Hindi 46 + Indonesian 25 + Japanese 11 + Arabic 28) + Macedonian 79 ГЕО = 6 локалей. (Флагнуто юзеру — можно вместо этого подставить другую 6-ю маску.)",
-      "videos": {"mk_geo": "НЕТ — заявка «Ссылка на креатив ГЕО» пустая, ждём видео от юзера", "tamil": "3050442148625151", "hindi": "1729653355452772", "indonesian": "1390970926323261", "japanese": "2268338047077112", "arabic": "1820202620109168"},
+      "videos": {"mk_geo": "1807143693678109 (ready; залито 16.12 из дефолтной папки 1zDcyrYxQrrnqExjLLFa6yLyiD5HOaQTw, файл MK.mp4 file_id 1gMVgHXppDBi52uvG_6azb9U8Uo90sZCX — тот же что на mk_15_12)", "tamil": "3050442148625151", "hindi": "1729653355452772", "indonesian": "1390970926323261", "japanese": "2268338047077112", "arabic": "1820202620109168"},
+      "video_note": "ГЕО-видео НЕ запрашивать у юзера — брать из дефолтной папки по названию потока (методичка proven_video_pipeline). 5 масок переиспользованы с IT-залива на этом кабе (account-scoped). Македонская маска-тостер НЕ используется (локаль 79 занята ГЕО).",
       "offer": "https://vexavo-report.top/4z9yQ83c?ad_id={{ad.id}}&fbpx=1825911605286074",
       "headline_mk": "Дознај повеќе 👉",
       "primary_texts_mk": [
@@ -512,10 +513,11 @@
         "Не верувате дека простатитисот исчезнува без лекари и аптеки? Едноставен домашен начин, кој веќе им ја врати машката сила на илјадници мажи, ве чека и вас. Пробајте веднаш."
       ],
       "adsets": ["120257418266850309", "120257418267980309", "120257418268270309"],
-      "ads": "НЕ СОЗДАНЫ — ждём ГЕО-видео (заявка пустая) + сборку через singular ads_create_ad",
+      "ads": "НЕ СОЗДАНЫ — ads_create_ads даёт 'Unknown tool' в ЭТОЙ сессии (не починилось /compact). Готовые креативы: /tmp/claude-0/s/764864870419/scratchpad/mkprost/creative{1,2,3}.json + gen_mkprost.py. ДОСОЗДАТЬ В НОВОЙ СЕССИИ (как IT): adset 120257418266850309→creative1/текст1, 120257418267980309→creative2/текст2, 120257418268270309→creative3/текст3; tracking_specs fb_pixel 1825911605286074; hide_ui для multi НЕ нужен; проверить active_errors [].",
       "exclude_geo": "НЕТ — заявка Exclude пустая; MK не в таблице исключений → без базовых исключений",
       "dsa": "НЕ требуется — Северная Македония не входит в EU",
-      "status": "НЕЗАВЕРШЁН. Кампания + 3 адсета staged DRAFT, active_errors [] на всех. Блокеры до объявлений: (1) нет ГЕО-видео (поле заявки пустое) — запрошено у юзера; (2) коллизия локали 79 (см. locale_note), решение = 5 масок + MK ГЕО; (3) не выбрана fanpage. ДОДЕЛАТЬ при наличии видео: ротацией выбрать fanpage, собрать 3 объявления (adset ...850309→текст1, ...980309→текст2, ...270309→текст3) через singular ads_create_ad (plural ads_create_ads не существует — см. it-запись ads_create_tool_note) с 6 локалями, проверить active_errors []."
+      "status": "НЕЗАВЕРШЁН, но ВСЁ готово к досозданию. Кампания + 3 адсета staged DRAFT, active_errors [] на всех. ГЕО-видео залито (1807143693678109 ready), fanpage выбрана (Đặng Mi), 3 креатива сгенерены (scratchpad/mkprost). ЕДИНСТВЕННЫЙ блокер: ads_create_ads = 'Unknown tool' в этой сессии (сбой реестра инструментов, /compact не починил; ровно как было с IT до новой сессии). ДОДЕЛАТЬ В НОВОЙ СЕССИИ: позвать ads_create_ads с 3 креативами из scratchpad/mkprost (маппинг см. поле ads), проверить active_errors []. НЕ активировать — юзер публикует + ручные гейты (Use Facebook Page на Đặng Mi, Browser add-ons None, Automatic scrolling OFF).",
+      "ads_create_tool_note": "ВАЖНО: на alena-23 существует ТОЛЬКО plural mcp__ua-king-alena-23__ads_create_ads (НЕТ singular ads_create_ad — проверено ToolSearch). IT-запись выше ошибочно назвала его 'singular' — по факту прошлая сессия доделала IT именно plural ads_create_ads в свежем реестре. В старой (не перезапущенной) сессии plural стабильно даёт 'Unknown tool' (сбой роутинга коннектора, /compact не чинит) — лечится ТОЛЬКО новой сессией."
     }
   },
 
