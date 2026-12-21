@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <title>Capsule Gastro Balance</title>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="css/comments.css" rel="stylesheet">
+    <link href="css/style_3.css" rel="stylesheet">
+    <link href="css/intlTelInput.css" rel="stylesheet" type="text/css">
+    <link href="images/product.png" rel="icon">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"
+        referrerpolicy="no-referrer"></script>
+
+    <script>
+        start = 120;
+        duration = 600;
+    </script>
+
+    <style>
+        .tv_icons {
+            flex-wrap: wrap;
+        }
+
+        @media screen and (max-width: 500px) {
+            .main_header {
+                font-size: 25px;
+            }
+        }
+
+        @media screen and (max-width: 360px) {
+            .main_header {
+                font-size: 30px;
+            }
+
+            .tv_icons>img {
+                scale: 0.7;
+            }
+        }
+
+        #video {
+            pointer-events: none;
+        }
+
+        .iti {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 class="main_header"> Un nuovo metodo aiuta a liberarsi da stitichezza, gonfiore e intossicazione interna — in soli 7 giorni
+        <span class="green_bg">Guarda il video prima che venga rimosso</span>
+    </h1>
+    <div id="container_video">
+        <div id="close"></div>
+        <div id="open-video">
+            <div>
+                <h4>Clicca per continuare</h4>
+            </div>
+        </div>
+        <div id="popup">
+            <div>
+                <h2>Sono rimaste solo 17 confezioni di Gastro Balance.</h2>
+                <h2>Ordina ora!</h2>
+            </div>
+        </div>
+        <div id="play">
+            <div>
+                <h4>Il video è già iniziato</h4>
+                <h4>Clicca per attivare l'audio!</h4>
+            </div>
+        </div>
+        <span id="oneform"></span>
+        <video autoplay="autoplay" id="video" muted="" playsinline="" preload="metadata">
+            <source src="vid1.mp4">
+        </video>
+        <div id="oneform"></div>
+        <form action="/order.php" method="post" id="order">
+
+            <input type="hidden" name="fbpx" value="{fbpx}">
+            <input type="hidden" name="utm_code" value="{subid}">
+            <input type="hidden" name="cid" value="{campaign_id}">
+            <input type="hidden" name="sid" value="4787">
+            <input type="hidden" name="hash" value="{hash}">
+            <input type="hidden" name="country" value="IT">
+
+            <div class="formFb" id="formFb">
+                <div class="formFb__container">
+                    <p class="formFb__action formFb__text"><b>Affrettati!</b> Le confezioni in promozione si esauriscono in fretta.
+                    </p>
+                    <p class="formFb__counter formFb__text"><b>Aggiornamento:</b> Oggi sono rimaste solo <span
+                            class="form-instock red">17</span> confezioni <span class="js-current-date"></span>.</p>
+                    <div class="formFb__img"><img alt="" loading="eager" src="images/product.png"
+                            style="max-width: 200px;"></div>
+                    <div class="formFb__price">
+                        <p class="formFb__price--txt formFb__text">SCONTO -50%</p>
+                        <span class="formFb__price--p">
+                            <span class="oldPriceAndLabelForLandingInfoApi formFb__price--old"><span
+                                    class="price-old">78</span>
+                                <span class="">EUR</span></span>
+                            <span class="priceAndLabelForLandingInfoApi formFb__price--new"><span
+                                    class="price-new">39</span>
+                                <span class="">EUR</span></span>
+                        </span>
+                    </div>
+                    <div class="formFb__timer">
+                        <p class="formFb__text">L'offerta scade a breve</p>
+                        <div style="color: red;">
+                            <span class="min" id="min" style="font-size: 30px;">10</span>
+                            <span style="font-size: 30px;"> : </span>
+                            <span class="sec" id="sec" style="font-size: 30px;">00</span>
+                        </div>
+                    </div>
+                    <input type="text" placeholder="Inserisci il tuo nome" name="name" required="" autocomplete="name"
+                        style="padding: 10px 30px;">
+                    <input name="phone" type="tel" placeholder="+39 3XX XXX XXXX" required="" autocomplete="tel"
+                        style="padding: 10px 30px; margin-top: 20px;">
+                    <button class="formFb__btn orderGet offer_link" type="submit">ORDINA</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var comments = document.querySelectorAll('.fb-comments-wrapper');
+
+            function fadeInElement(element, duration) {
+                var start = null;
+
+                function step(timestamp) {
+                    if (!start) start = timestamp;
+                    var progress = timestamp - start;
+                    element.style.opacity = progress / duration;
+                    if (progress < duration) {
+                        window.requestAnimationFrame(step);
+                    }
+                }
+                window.requestAnimationFrame(step);
+            }
+
+            function displayCommentsSequentially(index) {
+                if (index >= comments.length) {
+                    return;
+                }
+                var comment = comments[index];
+                comment.style.display = 'block';
+                fadeInElement(comment, 500);
+                if (index > 0) {
+                    comments[index - 1].parentNode.insertBefore(comment, comments[index - 1]);
+                }
+                setTimeout(function () {
+                    displayCommentsSequentially(index + 1);
+                }, 10000);
+            }
+            displayCommentsSequentially(0);
+        });
+    </script>
+
+    <script
+        async=""> const LAZY = document.querySelectorAll('img'); for (let i = 0; i < LAZY.length; i++) { LAZY[i].setAttribute('loading', 'lazy'); } </script>
+    <script>
+        $("a").on("touchend, click", function (e) {
+            e.preventDefault();
+            $('body,html').animate({
+                scrollTop: $('#oneform').offset().top
+            }, 400);
+        });
+    </script>
+    <script>
+        $('[name="name"]').on("input", function () {
+            var val = $(this).val();
+
+            var cleaned = val
+                .replace(/[^\p{L}\s]/gu, "")
+                .replace(/^\s+/, "")
+                .replace(/\s\s+/, " ");
+
+            var parts = cleaned.split(" ");
+            if (parts.length > 2) {
+                cleaned = parts[0] + " " + parts[1];
+            }
+
+            $(this).val(cleaned);
+        });
+
+        $('[name="name"]').on("change blur", function () {
+            $(this).val($(this).val().trim());
+        });
+
+        $('[name="phone"]').on("input change", function (e) {
+            var val = $(this).val();
+            $(this).val(val.replace(/\D/g, ""));
+            $(e.currentTarget).attr("pattern", "[0-9]{6,}");
+        });
+    </script>
+
+    <script src="js/video.js?=v1"></script>
+  <p style="opacity: 0;">{_box}</p>
+</body>
+
+</html>
