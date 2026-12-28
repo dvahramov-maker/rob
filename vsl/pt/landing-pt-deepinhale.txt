@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <title>Deep Inhale</title>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <link href="css/comments.css" rel="stylesheet">
+  <link href="css/style_3.css" rel="stylesheet">
+  <link href="css/intlTelInput.css" rel="stylesheet" type="text/css">
+  <link href="images/product.png" rel="icon">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" referrerpolicy="no-referrer"></script>
+
+  <style>
+    .main_header {
+      font-size: 34px;
+    }
+
+    @media screen and (max-width: 500px) {
+      .main_header {
+        font-size: 19px;
+      }
+    }
+
+    @media screen and (max-width: 360px) {
+      .main_header {
+        font-size: 16px;
+      }
+    }
+
+    #video {
+      pointer-events: none;
+    }
+
+    .iti {
+      width: 100%;
+    }
+  </style>
+
+  <style></style>
+
+  <style></style>
+
+  <style>
+    body {
+
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+
+    }
+
+
+
+    .headimg {
+
+      max-width: 100%;
+
+    }
+
+
+
+    .bg-whitee {
+
+      background-color: #F7F5F5;
+
+      max-width: 100% !important;
+
+      padding-top: 20px;
+
+      padding-bottom: 20px;
+
+    }
+
+
+
+    .video {
+
+      max-width: 1120px;
+
+      margin-top: 30px;
+
+    }
+
+
+
+    .smartplayer-content {
+
+      border: 1px solid #000000 !important;
+
+    }
+
+
+
+    .fb-comments {
+
+      border: 1px solid #e9ebee;
+
+      border-radius: 3px;
+
+      padding: 0 15px;
+
+      padding-bottom: 15px;
+
+      margin: auto;
+
+      position: relative;
+
+      color: #4267b2;
+
+    }
+
+
+
+    .fb-comments-header {
+
+      padding: 15px 0;
+
+      border-bottom: 1px solid #e9ebee;
+
+    }
+
+
+
+    .fb-comments-header span {
+
+      color: #000;
+
+      font-weight: 700;
+
+      font-size: 0.9em;
+
+    }
+
+
+
+    .fb-comments-comment {
+
+      border: none;
+
+      padding: 0;
+
+      margin: 10px 0;
+
+      width: 100%;
+
+    }
+
+
+
+    .fb-comments-reply-wrapper {
+
+      margin-left: 60px;
+
+      border-left: 1px dotted #e9ebee;
+
+      padding-left: 5px;
+
+    }
+
+
+
+    tr,
+
+    td {
+
+      border: none;
+
+      margin: 0;
+
+    }
+
+
+
+    td {
+
+      padding: 2.5px;
+
+    }
+
+
+
+    tr {
+
+      padding: 2.5px 0;
+
+    }
+
+
+
+    .fb-comments-comment-img {
+
+      vertical-align: top;
+
+      width: 48px;
+
+      padding-right: 5px;
+
+    }
+
+
+
+    .fb-comments-comment-img img {
+
+      max-width: 48px;
+
+      border-radius: 25px;
+
+    }
+
+
+
+    .fb-comments-comment-name {
+
+      font-size: 0.85em;
+
+    }
+
+
+
+    .fb-comments-comment-name name {
+
+      color: #365899;
+
+      text-decoration: none;
+
+      font-weight: 700;
+
+      cursor: pointer;
+
+      cursor: hand;
+
+    }
+
+
+
+    .fb-comments-comment-name name:hover {
+
+      text-decoration: underline;
+
+    }
+
+
+
+    .fb-comments-comment-name occupation {
+
+      color: #90949c;
+
+    }
+
+
+
+    .fb-comments-comment-text {
+
+      font-size: 0.9em;
+
+      color: #000;
+
+      border-radius: 21px;
+
+      background-color: #eaebef;
+
+      padding: 10px 20px;
+
+    }
+
+
+
+    .fb-comments-comment-actions like,
+
+    .fb-comments-comment-actions reply {
+
+      font-size: 0.75em;
+
+      color: #4267b2;
+
+      text-decoration: none;
+
+      cursor: pointer;
+
+      cursor: hand;
+
+    }
+
+
+
+    .fb-comments-comment-actions like.liked {
+
+      color: #90949c;
+
+    }
+
+
+
+    .fb-comments-comment-actions like:hover,
+
+    .fb-comments-comment-actions reply:hover {
+
+      text-decoration: underline;
+
+    }
+
+
+
+    .fb-comments-comment-actions likes {
+
+      font-size: 13px;
+
+      background: url(images/reaction-2020alphab.png);
+
+      background-repeat: no-repeat;
+
+      padding-left: 43px;
+
+      padding-right: 6px;
+
+      padding-top: 3px;
+
+      padding-bottom: 2px;
+
+      margin-top: -10px;
+
+      float: right;
+
+      background-color: #fff;
+
+      border: solid #eaebef;
+
+      border-radius: 19px;
+
+    }
+
+
+
+    .fb-comments-comment-actions date {
+
+      font-size: 0.75em;
+
+      color: #90949c;
+
+      text-decoration: none;
+
+      cursor: pointer;
+
+      cursor: hand;
+
+    }
+
+
+
+    .fb-comments-comment-actions date:hover {
+
+      text-decoration: underline;
+
+    }
+
+
+
+    .fb-comments-loadmore {
+
+      background: #4080ff;
+
+      border: 1px solid #4080ff;
+
+      border-radius: 3px;
+
+      box-sizing: border-box;
+
+      color: #fff;
+
+      font-size: 14px;
+
+      padding: 0.875em;
+
+      text-shadow: none;
+
+      width: 100%;
+
+      font-weight: 700;
+
+      cursor: hand;
+
+      cursor: pointer;
+
+    }
+
+
+
+    .fb-reply-input {
+
+      border: 1px solid lightgrey;
+
+      border-radius: 3px;
+
+      width: 100%;
+
+      padding: 5px 7.5px;
+
+      font-size: 0.75em;
+
+      color: #000;
+
+      outline: none;
+
+    }
+
+
+
+    .fb-reply-input:hover,
+
+    .fb-reply-button:hover {
+
+      outline: none;
+
+    }
+
+
+
+    .fb-reply-button {
+
+      background: #4080ff;
+
+      border: 1px solid #4080ff;
+
+      border-radius: 3px;
+
+      box-sizing: border-box;
+
+      color: #fff;
+
+      font-size: 0.75em;
+
+      padding: 5px 7.5px;
+
+      text-shadow: none;
+
+      width: 100%;
+
+      font-weight: 700;
+
+      cursor: hand;
+
+      cursor: pointer;
+
+      outline: none;
+
+    }
+  </style>
+</head>
+ 
+
+
+<body>
+  <h1 class="main_header">«Os inaladores apenas mascaram o problema»: um método caseiro simples limpa os pulmões
+    em 21 dias <span class="green_bg">Veja até ao fim</span></h1>
+  <div id="container_video">
+    <div id="close"></div>
+    <div id="open-video">
+      <div>
+        <h4>Clique para continuar</h4>
+      </div>
+    </div>
+    <div id="play">
+      <div>
+        <h4>O vídeo já começou</h4>
+        <h4>Clique para ativar o som!</h4>
+      </div>
+    </div>
+    <span id="oneform"></span>
+    <video autoplay="autoplay" id="video" muted="" playsinline="" preload="metadata">
+      <source src="video.mp4">
+    </video>
+    <form action="/order.php" method="post" id="order">
+      <input type="hidden" name="fbpx" value="{fbpx}">
+      <input type="hidden" name="utm_code" value="{subid}">
+      <input type="hidden" name="cid" value="{campaign_id}">
+      <input type="hidden" name="sid" value="7315">
+      <input type="hidden" name="hash" value="{hash}">
+      <input type="hidden" name="country" value="PT">
+      <div class="formFb" id="formFb">
+        <div class="formFb__container">
+          <p class="formFb__action formFb__text"><b>Despache-se!</b> As embalagens com desconto esgotam-se depressa.</p>
+          <p class="formFb__counter formFb__text"><b>Hoje, <span class="js-current-date"></span>:</b> restam apenas
+            <span class="form-instock red">17</span> embalagens.</p>
+          <div class="formFb__img"><img alt="Deep Inhale" loading="eager" src="images/product.png"
+              style="max-width:160px"></div>
+          <div class="formFb__price">
+            <p class="formFb__price--txt formFb__text">-50% DESCONTO</p>
+            <span class="formFb__price--p">
+              <span class="oldPriceAndLabelForLandingInfoApi formFb__price--old"><span class="price-old">78</span>
+                <span class="">EUR</span></span>
+              <span class="priceAndLabelForLandingInfoApi formFb__price--new"><span class="price-new">39</span>
+                <span class="">EUR</span></span>
+            </span>
+          </div>
+          <div class="formFb__timer">
+            <p class="formFb__text">A oferta termina em breve</p>
+            <div style="color: red;">
+              <span class="min" id="min" style="font-size: 30px;">10</span>
+              <span style="font-size: 30px;"> : </span>
+              <span class="sec" id="sec" style="font-size: 30px;">00</span>
+            </div>
+          </div>
+          <input type="text" placeholder="O seu nome" name="name" required="" autocomplete="name"
+            style="padding: 10px 30px;">
+          <input name="phone" type="tel" placeholder="+351 9XX XXX XXX" required="" autocomplete="tel"
+            style="padding: 10px 30px; margin-top: 20px;">
+          <button class="formFb__btn orderGet offer_link" type="submit">ENCOMENDAR AGORA</button>
+          <p class="formFb__text" style="margin-top:14px">✔️ <b>Pagamento na entrega</b>: diretamente ao estafeta no
+            momento da receção. Abre, verifica e só depois paga. Sem qualquer pagamento adiantado.</p>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <style>
+    .fb-comments-wrapper {
+      display: none;
+      opacity: 0;
+    }
+  </style>
+  <section class="comments py-4" style="max-width: 900px;margin: 0 auto;">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="fb-comments" style="margin-top: 5px;">
+            <div class="fb-comments-header">
+              <span>Comentários</span>
+            </div>
+            <div class="fb-comments-wrapper" id="6" style="opacity: 1;">
+              <table class="fb-comments-comment">
+                <tbody>
+                  <tr>
+                    <td class="fb-comments-comment-img" rowspan="3"><img loading="eager" src="images/1.jpeg"></td>
+                    <td>
+                      <font class="fb-comments-comment-name">
+                        <name>Maria Silva</name>
+                      </font>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-text">Durante anos não conseguia subir ao segundo andar sem parar e
+                      procurar o inalador. Encomendei com pagamento ao estafeta à porta. Ao fim de uma semana a tosse
+                      matinal quase desapareceu. Enorme gratidão à prof.ª Santos!</td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-actions">
+                      <like>Gosto</like> · <reply>Responder</reply> · <likes>22</likes>
+                      <date>há 2 min</date>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fb-comments-wrapper" id="5" style="opacity: 1;">
+              <table class="fb-comments-comment">
+                <tbody>
+                  <tr>
+                    <td class="fb-comments-comment-img" rowspan="3"><img loading="eager" src="images/2.jpeg"></td>
+                    <td>
+                      <font class="fb-comments-comment-name">
+                        <name>Ana Sousa</name>
+                      </font>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-text">A tosse acordava-me três ou quatro vezes por noite, e os xaropes
+                      só me irritavam o estômago. Logo ao quinto dia senti leveza no peito. Explicação muito clara
+                      e sincera da prof.ª Santos.</td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-actions">
+                      <like>Gosto</like> · <reply>Responder</reply> · <likes>19</likes>
+                      <date>há 3 min</date>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fb-comments-wrapper" id="4" style="opacity: 1;">
+              <table class="fb-comments-comment">
+                <tbody>
+                  <tr>
+                    <td class="fb-comments-comment-img" rowspan="3"><img loading="eager" src="images/3.jpeg"></td>
+                    <td>
+                      <font class="fb-comments-comment-name">
+                        <name>Joaquim Santos</name>
+                      </font>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-text">O meu pai tem 74 anos e fumou a vida toda. Já o preparavam
+                      para o aparelho de oxigénio. Ao fim de três semanas dorme tranquilo sem pieira no peito e vai
+                      sozinho passear ao parque. Produto original, verificámos antes de pagar.</td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-actions">
+                      <like>Gosto</like> · <reply>Responder</reply> · <likes>17</likes>
+                      <date>há 3 min</date>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fb-comments-wrapper" id="1" style="opacity: 1;">
+              <table class="fb-comments-comment">
+                <tbody>
+                  <tr>
+                    <td class="fb-comments-comment-img" rowspan="3"><img loading="eager" src="images/4.jpeg"></td>
+                    <td>
+                      <font class="fb-comments-comment-name">
+                        <name>Carlos Oliveira</name>
+                      </font>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-text">Encomendei para a minha esposa com desconto e pagamento na entrega no Porto.
+                      Chegou em dois dias. Não sobe a tensão nem provoca palpitações como os inaladores.
+                      Literalmente renasceu.</td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-actions">
+                      <like>Gosto</like> · <reply>Responder</reply> · <likes>15</likes>
+                      <date>há 4 min</date>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fb-comments-wrapper" id="2" style="opacity: 1;">
+              <table class="fb-comments-comment">
+                <tbody>
+                  <tr>
+                    <td class="fb-comments-comment-img" rowspan="3"><img loading="eager" src="images/5.jpeg"></td>
+                    <td>
+                      <font class="fb-comments-comment-name">
+                        <name>Fernanda Costa</name>
+                      </font>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-text">Tinha medo do ar frio e do fumo, ficava logo sem fôlego.
+                      Ao fim de 21 dias subo ao terceiro andar com os sacos sem parar. Agradeço de coração!</td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-actions">
+                      <like>Gosto</like> · <reply>Responder</reply> · <likes>12</likes>
+                      <date>há 4 min</date>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fb-comments-wrapper" id="3" style="opacity: 1;">
+              <table class="fb-comments-comment">
+                <tbody>
+                  <tr>
+                    <td class="fb-comments-comment-img" rowspan="3"><img loading="eager" src="images/6.jpeg"></td>
+                    <td>
+                      <font class="fb-comments-comment-name">
+                        <name>António Pereira</name>
+                      </font>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-text">Encomendem à vontade. Só se paga ao estafeta quando
+                      abrem e verificam a encomenda. Recebi o Deep Inhale original. Ainda bem que vi
+                      a entrevista até ao fim.</td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-actions">
+                      <like>Gosto</like> · <reply>Responder</reply> · <likes>9</likes>
+                      <date>há 5 min</date>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fb-comments-wrapper" id="7" style="opacity: 1;">
+              <table class="fb-comments-comment">
+                <tbody>
+                  <tr>
+                    <td class="fb-comments-comment-img" rowspan="3"><img loading="eager" src="images/7.jpeg"></td>
+                    <td>
+                      <font class="fb-comments-comment-name">
+                        <name>Rui Ferreira</name>
+                      </font>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-text">Perguntei na farmácia — não têm, disseram que só se encomenda através
+                      deste site. Encomendei dois ciclos para mim e para a minha esposa, espero que ainda haja
+                      embalagens disponíveis.</td>
+                  </tr>
+                  <tr>
+                    <td class="fb-comments-comment-actions">
+                      <like>Gosto</like> · <reply>Responder</reply> · <likes>8</likes>
+                      <date>há 5 min</date>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var comments = document.querySelectorAll('.fb-comments-wrapper');
+      function fadeInElement(element, duration) {
+        var start = null;
+        function step(timestamp) {
+          if (!start) start = timestamp;
+          var progress = timestamp - start;
+          element.style.opacity = progress / duration;
+          if (progress < duration) window.requestAnimationFrame(step);
+        }
+        window.requestAnimationFrame(step);
+      }
+      function displayCommentsSequentially(index) {
+        if (index >= comments.length) return;
+        var comment = comments[index];
+        comment.style.display = 'block';
+        fadeInElement(comment, 500);
+        if (index > 0) comments[index - 1].parentNode.insertBefore(comment, comments[index - 1]);
+        setTimeout(function () { displayCommentsSequentially(index + 1); }, 10000);
+      }
+      displayCommentsSequentially(0);
+    });
+  </script>
+ <script
+    async=""> const LAZY = document.querySelectorAll('img'); for (let i = 0; i < LAZY.length; i++) { LAZY[i].setAttribute('loading', 'lazy'); } </script>
+  <script>
+    $("a").on("touchend, click", function (e) {
+      e.preventDefault();
+      $('body,html').animate({
+        scrollTop: $('#oneform').offset().top
+      }, 400);
+    });
+  </script>
+  <script>
+    $('[name="name"]').on("input", function () {
+      var val = $(this).val();
+
+      var cleaned = val
+        .replace(/[^\p{L}\s]/gu, "")
+        .replace(/^\s+/, "")
+        .replace(/\s\s+/, " ");
+
+      var parts = cleaned.split(" ");
+      if (parts.length > 2) {
+        cleaned = parts[0] + " " + parts[1];
+      }
+
+      $(this).val(cleaned);
+    });
+
+    $('[name="name"]').on("change blur", function () {
+      $(this).val($(this).val().trim());
+    });
+
+    $('[name="phone"]').on("input change", function (e) {
+      var val = $(this).val();
+      $(this).val(val.replace(/\D/g, ""));
+      $(e.currentTarget).attr("pattern", "[0-9]{6,}");
+    });
+  </script>
+
+
+  <script>
+    document.querySelectorAll('.js-current-date').forEach(function (el) {
+      el.textContent = new Date().toLocaleDateString('mk-MK');
+    });
+  </script>
+  <script src="js/video.js?=v1"></script>
+
+</body>
+
+</html>
